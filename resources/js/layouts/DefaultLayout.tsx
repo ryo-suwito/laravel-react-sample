@@ -16,18 +16,18 @@ const DefaultLayout = (props: Props) => {
 
   return (
     <div className="flex">
-      <Drawer variant="persistent" anchor="left" open={true} className="w-[250px] h-full bg-neutral-light" sx={{ border: 0 }}>
+      <Drawer variant="persistent" anchor="left" open={true} className="w-[230px] h-full bg-neutral-light overflow-hidden" sx={{ border: 0 }}>
         <SidebarMenu />
       </Drawer>
 
       <Box component="main" className="grow space-y-4">
-        <AppBar elevation={0} sx={{ width: 'calc(100% - 250px)', marginLeft: '250px' }}>
+        <AppBar elevation={0} sx={{ width: 'calc(100% - 230px)', marginLeft: '230px' }}>
           <TopNav />
         </AppBar>
 
         <div className="pt-14">
           {/* header section */}
-          <div className="-mt-4 ml-10 flex items-center justify-start">
+          <div className="-mt-4 mx-8 flex items-center justify-start">
             {props.backUrl ? <div>
               <IconButton component="a" href={props.backUrl ?? '#'}>
                 <ArrowBack />

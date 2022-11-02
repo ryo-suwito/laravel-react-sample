@@ -22,6 +22,14 @@ createInertiaApp({
     const root = createRoot(rootElement);
 
     const theme = createTheme({
+      palette: {
+        primary: { main: '#57849c' },
+        secondary: { main: '#94bfb5' },
+        success: { main: '#94bfb5' },
+        info: { main: '#afc2c8' },
+        error: { main: '#b16160' },
+        warning: { main: '#ebb636' },
+      },
       components: {
         MuiPopover: {
           defaultProps: {

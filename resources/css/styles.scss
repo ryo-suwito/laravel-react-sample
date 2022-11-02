@@ -1,8 +1,14 @@
+.MuiDataGrid-columnSeparator {
+  display: none !important;
+}
 .MuiInputBase-root {
   &.no-border {
-    .MuiOutlinedInput-notchedOutline {
+    fieldset {
       border: none;
       border-radius: 10px;
     }
   }
+}
+.MuiButtonBase-root {
+  text-transform: none;
 }
