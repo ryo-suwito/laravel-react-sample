@@ -13,8 +13,7 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return inertia()->render('Dashboard/Index', []);
-});
+Route::get('/', 'DashboardController@index')->name('dashboard.index');
+Route::get('teams', 'TeamController@index')->name('teams.index');
 
 require __DIR__.'/auth.php';

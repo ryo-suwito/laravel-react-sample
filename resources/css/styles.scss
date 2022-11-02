@@ -1,0 +1,8 @@
+.MuiInputBase-root {
+  &.no-border {
+    .MuiOutlinedInput-notchedOutline {
+      border: none;
+      border-radius: 10px;
+    }
+  }
+}

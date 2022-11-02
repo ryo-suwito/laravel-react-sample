@@ -1,0 +1,51 @@
+import { Drawer, AppBar, IconButton, Box } from '@mui/material'
+import { ArrowBack } from '@mui/icons-material'
+import { ReactElement } from 'react'
+import SidebarMenu from './partials/SidebarMenu'
+import TopNav from './partials/TopNav'
+
+interface Props {
+  children: ReactElement,
+  headerText?: string,
+  endHeader?: ReactElement,
+  backUrl?: string,
+}
+
+const DefaultLayout = (props: Props) => {
+
+
+  return (
+    <div className="flex">
+      <Drawer variant="persistent" anchor="left" open={true} className="w-[250px] h-full bg-neutral-light" sx={{ border: 0 }}>
+        <SidebarMenu />
+      </Drawer>
+
+      <Box component="main" className="grow space-y-4">
+        <AppBar elevation={0} sx={{ width: 'calc(100% - 250px)', marginLeft: '250px' }}>
+          <TopNav />
+        </AppBar>
+
+        <div className="pt-14">
+          {/* header section */}
+          <div className="-mt-4 ml-10 flex items-center justify-start">
+            {props.backUrl ? <div>
+              <IconButton component="a" href={props.backUrl ?? '#'}>
+                <ArrowBack />
+              </IconButton>
+            </div> : undefined}
+            <div className="text-[40px] font-bold">{props.headerText ?? 'Header title'}</div>
+
+            {/* additional header */}
+            {props.endHeader ?? undefined}
+          </div>
+
+          <div role="screen-content">
+            {props.children}
+          </div>
+        </div>
+      </Box>
+    </div>
+  )
+}
+
+export default DefaultLayout

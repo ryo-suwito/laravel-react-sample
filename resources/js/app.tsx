@@ -11,6 +11,7 @@ import { CssBaseline } from '@mui/material';
 import { StrictMode } from 'react';
 
 import '../css/app.css';
+import '../css/styles.scss';
 
 const appName = window.document.getElementsByTagName('title')[0]?.innerText || 'Laravel';
 
