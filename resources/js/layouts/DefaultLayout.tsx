@@ -15,7 +15,7 @@ const DefaultLayout = (props: Props) => {
 
 
   return (
-    <div className="flex">
+    <div className="flex h-screen">
       <Drawer variant="persistent" anchor="left" open={true} className="w-[230px] h-full bg-neutral-light overflow-hidden" sx={{ border: 0 }}>
         <SidebarMenu />
       </Drawer>
@@ -33,7 +33,7 @@ const DefaultLayout = (props: Props) => {
                 <ArrowBack />
               </IconButton>
             </div> : undefined}
-            <div className="text-[40px] font-bold">{props.headerText ?? 'Header title'}</div>
+            <div className="text-[40px] text-neutral font-bold">{props.headerText ?? 'Header title'}</div>
 
             {/* additional header */}
             {props.endHeader ?? undefined}

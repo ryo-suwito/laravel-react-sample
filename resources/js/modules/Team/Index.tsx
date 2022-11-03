@@ -17,7 +17,7 @@ const Index = () => {
       sortable: false,
       renderCell: (params: GridRenderCellParams) => (
         <div className="flex items-center justify-start space-x-2">
-          <div className="w-3 h-3 bg-teal rounded-full"></div>
+          <div className="w-3 h-3 bg-success rounded-full"></div>
           <div>{params.row.status}</div>
         </div>
       ),
@@ -29,7 +29,7 @@ const Index = () => {
       sortable: false,
       renderCell: (params: GridRenderCellParams) => (
         <div className="flex items-center justify-start space-x-2">
-          <div className="w-3 h-3 bg-yellow rounded-full"></div>
+          <div className="w-3 h-3 bg-warning rounded-full"></div>
           <div>{params.row.activity_performance}%</div>
         </div>
       ),
@@ -41,7 +41,7 @@ const Index = () => {
       sortable: false,
       renderCell: (params: GridRenderCellParams) => (
         <div className="flex items-center justify-start space-x-2">
-          <div className="w-3 h-3 bg-yellow rounded-full"></div>
+          <div className="w-3 h-3 bg-warning rounded-full"></div>
           <div>{params.row.sales_performance}%</div>
         </div>
       ),
@@ -106,16 +106,16 @@ const Index = () => {
     <DefaultLayout
       headerText={'Teams'}
       endHeader={(
-        <button className="bg-blue ml-10" onClick={() => setHasData(!hasData)}>toggle data</button>
+        <button className="px-2 py-0.5 bg-primary rounded-lg text-white ml-10" onClick={() => setHasData(!hasData)}>toggle data</button>
       )}
     >
       <div className="mx-8 my-5 space-y-5">
         {hasData ? (<>
           <Toolbar className="flex items-center justify-between space-x-4 px-0">
             <div className="grow relative">
-              <Search fontSize="small" className="text-blue-light absolute top-3 left-3" />
+              <Search fontSize="small" className="text-primary absolute top-3 left-3" />
               <input
-                className="w-full pl-10 pr-4 py-2 rounded-lg placeholder:text-blue-light border border-gray-400 focus:outline-blue"
+                className="w-full pl-10 pr-4 py-2 rounded-lg placeholder:text-primary border border-gray-400 focus:outline-primary"
                 placeholder="Search"
               />
             </div>
@@ -146,7 +146,7 @@ const Index = () => {
               <Button className="w-40 bg-primary rounded-lg px-4 py-[9px] text-white hover:bg-primary" startIcon={<Add fontSize="small" />}>
                 <div>{'Add Member'}</div>
               </Button>
-              <Button className="w-40 bg-primary rounded-lg px-4 py-[9px] text-white hover:bg-primary">
+              <Button className="w-40 bg-secondary rounded-lg px-4 py-[9px] text-white hover:bg-secondary">
                 <div>{'Bulk Import'}</div>
               </Button>
             </div>

@@ -12,23 +12,29 @@ import { StrictMode } from 'react';
 
 import '../css/app.css';
 import '../css/styles.scss';
+import { PageProps } from '@inertiajs/inertia';
 
 const appName = window.document.getElementsByTagName('title')[0]?.innerText || 'Laravel';
+
+interface BackendInertiaProps extends PageProps {
+  color_themes?: Record<string, string>,
+}
 
 createInertiaApp({
   title: (title) => `${title} - ${appName}`,
   resolve: (name) => resolvePageComponent<any>(`./modules/${name}.tsx`, import.meta.glob('./modules/**/*.tsx')),
   setup({ el: rootElement, App, props }) {
     const root = createRoot(rootElement);
+    const _props: BackendInertiaProps = props.initialPage.props
 
     const theme = createTheme({
       palette: {
-        primary: { main: '#57849c' },
-        secondary: { main: '#94bfb5' },
-        success: { main: '#94bfb5' },
-        info: { main: '#afc2c8' },
-        error: { main: '#b16160' },
-        warning: { main: '#ebb636' },
+        primary: { main: _props.color_themes?.primary ?? '#57849c' },
+        secondary: { main: _props.color_themes?.secondary ?? '#94bfb5' },
+        success: { main: _props.color_themes?.success ?? '#94bfb5' },
+        info: { main: _props.color_themes?.info ?? '#afc2c8' },
+        error: { main: _props.color_themes?.error ?? '#b16160' },
+        warning: { main: _props.color_themes?.warning ?? '#ebb636' },
       },
       components: {
         MuiPopover: {

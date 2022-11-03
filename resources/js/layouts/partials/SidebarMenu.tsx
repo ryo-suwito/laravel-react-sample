@@ -3,10 +3,10 @@ import route from "ziggy-js"
 
 const SidebarMenu = () => {
   return (
-    <List className="w-full h-full bg-blue-light overflow-hidden">
+    <List className="w-full h-full bg-primary overflow-hidden">
       <ListItem disablePadding  className="m-9 mb-10">
-        <ListItemButton component="a" href={route('dashboard.index')} className="flex items-center space-x-4 hover:bg-transparent">
-          <div className="text-[44px] font-bold">LOGO</div>
+        <ListItemButton component="a" href={route('dashboard.index')} disableRipple className="flex items-center space-x-4 hover:bg-transparent">
+          <div className="text-[44px] text-nuetral-light font-bold">LOGO</div>
         </ListItemButton>
       </ListItem>
       <ListItem disablePadding>

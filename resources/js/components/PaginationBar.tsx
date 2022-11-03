@@ -17,7 +17,7 @@ const PaginationBar = ({
 }: Props) => {
   return (
     <div className="flex items-center justify-between space-x-4">
-      <div className="text-gray-400">{'Showing'} <span className="text-blue font-medium">{1}</span> {'to'} <span className="text-blue font-medium">{50}</span> of <span className="text-blue font-medium">{233}</span> {'results'}</div>
+      <div className="text-gray-400">{'Showing'} <span className="text-primary font-medium">{1}</span> {'to'} <span className="text-primary font-medium">{50}</span> of <span className="text-primary font-medium">{233}</span> {'results'}</div>
       {/* <div>
         <FormControl sx={{ m: 1, minWidth: 80 }} size="small">
           <InputLabel id="per-page">{'Per page'}</InputLabel>

@@ -29,12 +29,12 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        'primary': brandColors.blue,
-        'secondary': brandColors.neutral,
-        'success': brandColors.teal,
-        'info': brandColors.blue_light,
-        'error': brandColors.red,
-        'warning': brandColors.yellow,
+        'primary': "var(--color-primary)",
+        'secondary': "var(--color-secondary)",
+        'success': "var(--color-success)",
+        'info': "var(--color-info)",
+        'error': "var(--color-error)",
+        'warning': "var(--color-warning)",
         'red': brandColors.red,
         'red-light': brandColors.red_light,
         'brown': brandColors.brown,
