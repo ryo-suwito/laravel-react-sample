@@ -12,8 +12,9 @@
     <!-- Scripts -->
     @routes
     @viteReactRefresh
-    @vite(['resources/js/app.tsx', "resources/js/modules/{$page['component']}.tsx"])
+    @vite(['resources/js/app.tsx'])
     @inertiaHead
+    <!--  "resources/js/modules/{$page['component']}.tsx" -->
   </head>
   <body class="font-sans antialiased">
     @inertia
