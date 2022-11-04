@@ -17,8 +17,8 @@ const SidebarMenu = () => {
       </ListItem>
       <ListItem disablePadding>
         <ListItemButton component="a" href={route('teams.index')} disableRipple className="flex items-center space-x-4 hover:bg-transparent hover:font-bold">
-          <div className={`w-3 h-3 rounded-full ${route().current('teams.index') ? 'bg-neutral' : 'bg-white'}`}></div>
-          <div className={`text-lg ${route().current('teams.index') ? 'font-bold': ''}`}>Team</div>
+          <div className={`w-3 h-3 rounded-full ${route().current('teams.*') ? 'bg-neutral' : 'bg-white'}`}></div>
+          <div className={`text-lg ${route().current('teams.*') ? 'font-bold': ''}`}>Team</div>
         </ListItemButton>
       </ListItem>
     </List>

@@ -5,7 +5,7 @@ import './bootstrap.js';
 import { createRoot } from 'react-dom/client';
 import { createInertiaApp } from '@inertiajs/inertia-react';
 import { InertiaProgress } from '@inertiajs/progress';
-import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
+// import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { createTheme, StyledEngineProvider, ThemeProvider } from '@mui/material/styles';
 import { CssBaseline } from '@mui/material';
 import { StrictMode } from 'react';
@@ -13,6 +13,8 @@ import { StrictMode } from 'react';
 import '../css/app.css';
 import '../css/styles.scss';
 import { PageProps } from '@inertiajs/inertia';
+import DefaultLayout from './layouts/DefaultLayout.js';
+// import DefaultLayout from './layouts/DefaultLayout.js';
 
 const appName = window.document.getElementsByTagName('title')[0]?.innerText || 'Laravel';
 
@@ -22,7 +24,27 @@ interface BackendInertiaProps extends PageProps {
 
 createInertiaApp({
   title: (title) => `${title} - ${appName}`,
-  resolve: (name) => resolvePageComponent<any>(`./modules/${name}.tsx`, import.meta.glob('./modules/**/*.tsx')),
+  // resolve: (name) => resolvePageComponent<any>(`./modules/${name}.tsx`, import.meta.glob('./modules/**/*.tsx')),
+  // way to plug layout by default
+  resolve: (name: string) => {
+    const pages = import.meta.glob(`./modules/**/*.tsx`);
+    const importPage = pages[`./modules/${name}.tsx`]
+
+    return importPage().then(module => {
+      const page = module.default;
+
+      if (page.layout === undefined) {
+        page.layout = (InertiaPage) => {
+          return (
+            <DefaultLayout {...InertiaPage.props}>
+              {InertiaPage}
+            </DefaultLayout>
+          )
+        }
+      }
+      return page
+    })
+  },
   setup({ el: rootElement, App, props }) {
     const root = createRoot(rootElement);
     const _props: BackendInertiaProps = props.initialPage.props

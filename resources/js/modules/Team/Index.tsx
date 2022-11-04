@@ -1,5 +1,6 @@
 import DeleteIcon from "@/components/DeleteIcon"
 import EditIcon from "@/components/EditIcon"
+import Header from "@/components/Header"
 import PaginationBar from "@/components/PaginationBar"
 import DefaultLayout from "@/layouts/DefaultLayout"
 import { Inertia } from "@inertiajs/inertia"
@@ -108,12 +109,13 @@ const Index = (props) => {
   }
 
   return (
-    <DefaultLayout
-      headerText={'Teams'}
-      endHeader={(
-        <button className="px-2 py-0.5 bg-primary rounded-lg text-white ml-10" onClick={() => setHasData(!hasData)}>toggle data</button>
-      )}
-    >
+    <>
+      <Header
+        header={'Teams'}
+        endHeader={(
+          <button className="px-2 py-0.5 bg-primary rounded-lg text-white ml-10" onClick={() => setHasData(!hasData)}>toggle data</button>
+        )}
+      />
       <div className="mx-8 my-5 space-y-5">
         {hasData ? (<>
           <Toolbar className="flex items-center justify-between space-x-4 px-0">
@@ -159,7 +161,7 @@ const Index = (props) => {
           </div>
         )}
       </div>
-    </DefaultLayout>
+    </>
   )
 }
 

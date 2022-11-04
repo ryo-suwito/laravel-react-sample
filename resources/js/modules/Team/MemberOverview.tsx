@@ -1,5 +1,5 @@
 
-const MemberOverview = (props) => {
+const MemberOverview = (_props) => {
   return (
     <>Member Overview</>
   )
