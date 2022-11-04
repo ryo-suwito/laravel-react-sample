@@ -12,19 +12,20 @@ use Illuminate\Support\Facades\Route;
 | contains the "web" middleware group. Now create something great!
 |
 */
+
 Route::get('login', 'AuthController@login')->name('login');
 Route::get('sso/login', 'AuthController@loginBySSO')->name('sso.login');
 Route::get('sso/authenticated', 'AuthController@authenticatedBySSO')->name('sso.authenticated');
 Route::get('logout', 'AuthController@logout')->name('logout');
 
-Route::group(['middleware' => 'auth'], function() {
-  Route::get('/', 'DashboardController@index')->name('dashboard.index');
+Route::group(['middleware' => 'auth'], function () {
+    Route::get('/', 'DashboardController@index')->name('dashboard.index');
 
-  Route::group(['prefix' => 'teams', 'as' => 'teams.'], function() {
-    Route::get('/', 'TeamController@index')->name('index');
-    Route::get('member/add', 'TeamController@addMember')->name('member.add');
-    Route::get('member/{member}', 'TeamController@memberOverview')->name('member.overview');
-  });
+    Route::group(['prefix' => 'teams', 'as' => 'teams.'], function () {
+        Route::get('/', 'TeamController@index')->name('index');
+        Route::get('member/add', 'TeamController@addMember')->name('member.add');
+        Route::get('member/{member}', 'TeamController@memberOverview')->name('member.overview');
+    });
 });
 
 // require __DIR__.'/auth.php';

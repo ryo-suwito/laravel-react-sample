@@ -1,6 +1,9 @@
 <?php
 
+use App\Models\Role;
+use App\Models\User;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
+use function Pest\Laravel\actingAs;
 
 /*
 |--------------------------------------------------------------------------
@@ -41,7 +44,11 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function something()
+function actingAsSalesDirector()
 {
-    // ..
+    $salesDirectorRole = Role::factory()->create(['name' => 'Sales Director']);
+    $salesDirector = User::factory()->hasAttached($salesDirectorRole)->create();
+    actingAs($salesDirector);
+
+    return $salesDirector;
 }

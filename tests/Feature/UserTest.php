@@ -2,8 +2,10 @@
 
 use App\Models\Role;
 use App\Models\User;
+use function Pest\Laravel\assertDatabaseCount;
+use function Pest\Laravel\assertDatabaseHas;
 
-test('user has roles', function () {
+test('user has attached role', function () {
     $salesManagerRole = Role::factory()->create(['name' => 'Sales Manager']);
     // Sales Managers
     User::factory()
@@ -11,5 +13,7 @@ test('user has roles', function () {
         ->hasAttached($salesManagerRole)
         ->create();
 
-    dd(User::with('roles')->get());
-})->only();
+    assertDatabaseCount('users', 10);
+    assertDatabaseCount('roles', 1);
+    assertDatabaseHas('roles', ['name' => 'Sales Manager']);
+});
