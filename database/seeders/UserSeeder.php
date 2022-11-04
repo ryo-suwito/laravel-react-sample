@@ -17,40 +17,49 @@ class UserSeeder extends Seeder
      */
     public function run()
     {
-        // reset cached roles and permissions
         app()[\Spatie\Permission\PermissionRegistrar::class]->forgetCachedPermissions();
-        // create permissions
-        Permission::create(['name' => 'view-team-listing']);
 
         // Developers, please create your user account here.
         // And then add your email to the SUPER_USER env variable.
         // AuthServiceProvider will log you in automatically without going through the login screen.
-        $userAdminRole = Role::create(['name' => 'Super Admin'])->givePermissionTo(Permission::all());
-        User::factory()->state([
-            'name' => 'Eric San',
-            'email' => 'eric.san@altern8.sg',
-            'password' => Hash::make('eric.san'),
-        ])->create()->assignRole($userAdminRole);
+        // $userAdminRole = Role::create(['name' => 'Super Admin'])->givePermissionTo(Permission::all());
+        // User::factory()->state([
+        //     'name' => 'Eric San',
+        //     'email' => 'eric.san@altern8.sg',
+        //     'password' => Hash::make('eric.san'),
+        // ])->create()->assignRole($userAdminRole);
+
+        // reset cached roles and permissions
+
+        // create permissions
+        Permission::create(['name' => 'view-team-listing']);
 
         // Sales Director
         $salesDirectorRole = Role::create(['name' => 'Sales Director'])->givePermissionTo(['view-team-listing']);
-        User::factory()
+        $salesDirectors = User::factory()
             ->count(5)
             ->hasAttached($salesDirectorRole)
             ->create();
 
-        // Sales Managers
         $salesManagerRole = Role::create(['name' => 'Sales Manager']);
-        User::factory()
-            ->count(10)
-            ->hasAttached($salesManagerRole)
-            ->create();
+        foreach ($salesDirectors as $salesDirector) {
+            // Sales Managers
+            User::factory()
+                ->count(5)
+                ->hasAttached($salesManagerRole)
+                ->for($salesDirector, 'parent')
+                ->create();
+        }
 
-        // Sales Representative
+        // Sales Representatives for each Sales Manager
         $salesRepresentativeRole = Role::create(['name' => 'Sales Representative']);
-        User::factory()
-            ->count(20)
-            ->hasAttached($salesRepresentativeRole)
-            ->create();
+        $salesManagers = User::role('Sales Manager')->get();
+        foreach ($salesManagers as $salesManager) {
+            User::factory()
+                ->count(5)
+                ->for($salesManager, 'parent')
+                ->hasAttached($salesRepresentativeRole)
+                ->create();
+        }
     }
 }

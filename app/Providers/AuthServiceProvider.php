@@ -36,7 +36,11 @@ class AuthServiceProvider extends ServiceProvider
         });
 
         if (app()->environment('local') && ! app()->runningInConsole()) {
-            Auth::login(User::firstWhere('email', env('SUPER_USER')), true);
+            if (env('SUPER_USER')) {
+                Auth::login(User::firstWhere('email', env('SUPER_USER')), true);
+            } else {
+                Auth::login(User::first(), true);
+            }
         }
     }
 }
