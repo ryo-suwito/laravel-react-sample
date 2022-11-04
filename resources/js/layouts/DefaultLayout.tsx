@@ -9,6 +9,7 @@ interface Props {
   headerText?: string,
   endHeader?: ReactElement,
   backUrl?: string,
+  user: { id: number, name: string, email: string },
 }
 
 const DefaultLayout = (props: Props) => {
@@ -22,7 +23,7 @@ const DefaultLayout = (props: Props) => {
 
       <Box component="main" className="grow space-y-4">
         <AppBar elevation={0} sx={{ width: 'calc(100% - 230px)', marginLeft: '230px' }}>
-          <TopNav />
+          <TopNav user={props.user} />
         </AppBar>
 
         <div className="pt-14">

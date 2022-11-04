@@ -5,7 +5,7 @@ import { Button, IconButton, Toolbar } from "@mui/material"
 import { DataGrid, GridColDef,GridRenderCellParams } from "@mui/x-data-grid"
 import { useState } from "react"
 
-const Index = () => {
+const Index = (props) => {
   const tableColumns: GridColDef[] = [
     { field: 'name', headerName: 'Name', width: 200, sortable: false },
     { field: 'role', headerName: 'Role', width: 150, sortable: false },
@@ -104,6 +104,7 @@ const Index = () => {
 
   return (
     <DefaultLayout
+      user={props.user}
       headerText={'Teams'}
       endHeader={(
         <button className="px-2 py-0.5 bg-primary rounded-lg text-white ml-10" onClick={() => setHasData(!hasData)}>toggle data</button>
