@@ -55,9 +55,10 @@ class TeamController extends Controller
             $newUser->first_name = $data['first_name'];
             $newUser->last_name = $data['last_name'];
             $newUser->email = $data['email'];
+            $newUser->parent_id = $data['line_manager'];
+            $newUser->status = 1;
             $newUser->save();
             $newUser->assignRole(Role::find($data['role']));
-            $newUser->parent_id = $data['line_manager'];
 
             return response()->json($newUser, 201);
         } catch (\Throwable $th) {

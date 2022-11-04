@@ -10,6 +10,7 @@ interface Props extends PageProps {
     id: number,
     name: string,
     email: string,
+    role_name: string
   }
 }
 
@@ -46,7 +47,7 @@ const TopNav = () => {
             {auth_user.name ?? 'Username'}
           </div>
           <div className="w-full text-sm font-light truncate text-ellipsis overflow-hidden group-hover:text-info">
-            Sales Director
+            {auth_user.role_name ?? 'Role Name'}
           </div>
         </div>
       </div>
