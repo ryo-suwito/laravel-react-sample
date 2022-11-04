@@ -45,7 +45,7 @@ expect()->extend('toBeOne', function () {
 */
 function createSalesDirector()
 {
-    $salesDirectorRole = Role::factory()->create(['name' => 'Sales Director']);
+    $salesDirectorRole = Role::firstOrCreate(['name' => 'Sales Director']);
     $salesDirector = User::factory()->hasAttached($salesDirectorRole)->create();
 
     return $salesDirector;
@@ -61,7 +61,7 @@ function actingAsSalesDirector()
 
 function createSalesManager($boss)
 {
-    $salesManagerRole = Role::factory()->create(['name' => 'Sales Manager']);
+    $salesManagerRole = Role::firstOrCreate(['name' => 'Sales Manager']);
     $salesManager = User::factory()->hasAttached($salesManagerRole)->for($boss, 'parent')->create();
 
     return $salesManager;

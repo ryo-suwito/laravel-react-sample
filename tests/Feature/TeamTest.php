@@ -2,9 +2,12 @@
 
 use App\Models\Role;
 use App\Models\User;
+use Database\Seeders\UserSeeder;
 use Inertia\Testing\AssertableInertia;
+use function Pest\Laravel\actingAs;
 use function Pest\Laravel\get;
 use function Pest\Laravel\post;
+use function Pest\Laravel\seed;
 use function PHPUnit\Framework\assertEquals;
 
 test('Sales Director can view team listing page.', function () {
@@ -12,6 +15,15 @@ test('Sales Director can view team listing page.', function () {
     $response = get(route('teams.index'));
     $response->assertOk();
     $response->assertInertia(fn (AssertableInertia $page) => $page->component('Team/Index'));
+});
+
+test('Team listing ajax endpoint.', function () {
+    seed(UserSeeder::class);
+    actingAs(User::first());
+    $response = get(route('teams.listing'));
+    $response->assertOk();
+    $response->assertJsonStructure();
+    $response->assertJsonCount(30, 'data');
 });
 
 test('Sales Director can access team member form.', function () {

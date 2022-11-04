@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\MemberResource;
 use App\Models\Role;
 use App\Models\User;
 
@@ -15,6 +16,19 @@ class TeamController extends Controller
         } catch (\Throwable $th) {
             report($th);
             abort(500);
+        }
+    }
+
+    public function listing()
+    {
+        try {
+            $user = auth()->user();
+            $members = $user->descendants;
+
+            return MemberResource::collection($members);
+        } catch (\Throwable $th) {
+            report($th);
+            throw $th;
         }
     }
 

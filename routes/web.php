@@ -23,6 +23,7 @@ Route::group(['middleware' => 'auth'], function () {
 
     Route::group(['prefix' => 'teams', 'as' => 'teams.'], function () {
         Route::get('/', 'TeamController@index')->name('index');
+        Route::get('/listing', 'TeamController@listing')->name('listing');
         Route::get('member/add', 'TeamController@addMember')->name('member.add');
         Route::post('member', 'TeamController@saveMember')->name('member.save');
         Route::get('member/{member}', 'TeamController@memberOverview')->name('member.overview');
