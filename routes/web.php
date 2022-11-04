@@ -19,7 +19,12 @@ Route::get('logout', 'AuthController@logout')->name('logout');
 
 Route::group(['middleware' => 'auth'], function() {
   Route::get('/', 'DashboardController@index')->name('dashboard.index');
-  Route::get('teams', 'TeamController@index')->name('teams.index');
+
+  Route::group(['prefix' => 'teams', 'as' => 'teams.'], function() {
+    Route::get('/', 'TeamController@index')->name('index');
+    Route::get('member/add', 'TeamController@addMember')->name('member.add');
+    Route::get('member/{member}', 'TeamController@memberOverview')->name('member.overview');
+  });
 });
 
 // require __DIR__.'/auth.php';

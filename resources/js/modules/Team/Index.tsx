@@ -1,9 +1,14 @@
+import DeleteIcon from "@/components/DeleteIcon"
+import EditIcon from "@/components/EditIcon"
 import PaginationBar from "@/components/PaginationBar"
 import DefaultLayout from "@/layouts/DefaultLayout"
-import { Add, Delete, Edit, Search } from "@mui/icons-material"
+import { Inertia } from "@inertiajs/inertia"
+import { Delete, Edit, Search } from "@mui/icons-material"
 import { Button, IconButton, Toolbar } from "@mui/material"
-import { DataGrid, GridColDef,GridRenderCellParams } from "@mui/x-data-grid"
+import { DataGrid, GridColDef,GridEventListener,GridRenderCellParams, GridRowParams } from "@mui/x-data-grid"
 import { useState } from "react"
+import route from "ziggy-js"
+import AddMemberButton from "./partials/AddMemberButton"
 
 const Index = (props) => {
   const tableColumns: GridColDef[] = [
@@ -55,12 +60,8 @@ const Index = (props) => {
       sortable: false ,
       renderCell: (params: GridRenderCellParams) => (
         <div className="flex items-center justify-start space-x-1">
-          <IconButton role={`edit-${params.row.id}`} color="primary">
-            <Edit fontSize="small" />
-          </IconButton>
-          <IconButton role={`delete-${params.row.id}`} color="error">
-            <Delete fontSize="small" />
-          </IconButton>
+          <EditIcon role={`edit-${params.row.id}`} />
+          <DeleteIcon role={`delete-${params.row.id}`} />
         </div>
       ),
     },
@@ -102,9 +103,12 @@ const Index = (props) => {
   ]
   const [hasData, setHasData] = useState(false)
 
+  const handleRowClick: GridEventListener<'rowClick'> = (params: GridRowParams) => {
+    Inertia.visit(route('teams.member.overview', params.row.id))
+  }
+
   return (
     <DefaultLayout
-      user={props.user}
       headerText={'Teams'}
       endHeader={(
         <button className="px-2 py-0.5 bg-primary rounded-lg text-white ml-10" onClick={() => setHasData(!hasData)}>toggle data</button>
@@ -120,10 +124,8 @@ const Index = (props) => {
                 placeholder="Search"
               />
             </div>
-            <div className="w-44">
-              <Button color="primary" className="w-full bg-primary rounded-lg px-4 py-[9px] text-white hover:bg-primary" startIcon={<Add fontSize="small" />}>
-                <div>{'Add Member'}</div>
-              </Button>
+            <div className="w-40">
+              <AddMemberButton />
             </div>
           </Toolbar>
 
@@ -131,6 +133,7 @@ const Index = (props) => {
             <DataGrid
               rows={data}
               columns={tableColumns}
+              onRowClick={handleRowClick}
               disableColumnMenu
               hideFooter
               sx={{ borderRadius: '10px' }}
@@ -144,12 +147,14 @@ const Index = (props) => {
             <div className="text-[30px] text-black">{'Your Team'}</div>
             <div className="text-xl text-black">{'You have not defined your team, you can add them here.'}</div>
             <div className="pt-5 flex flex-row items-center justify-center space-x-6">
-              <Button className="w-40 bg-primary rounded-lg px-4 py-[9px] text-white hover:bg-primary" startIcon={<Add fontSize="small" />}>
-                <div>{'Add Member'}</div>
-              </Button>
-              <Button className="w-40 bg-secondary rounded-lg px-4 py-[9px] text-white hover:bg-secondary">
-                <div>{'Bulk Import'}</div>
-              </Button>
+              <div className="w-40">
+                <AddMemberButton />
+              </div>
+              <div className="w-40">
+                <Button className="w-full bg-secondary rounded-lg px-6 py-2.5 text-white hover:bg-secondary">
+                  <div>{'Bulk Import'}</div>
+                </Button>
+              </div>
             </div>
           </div>
         )}

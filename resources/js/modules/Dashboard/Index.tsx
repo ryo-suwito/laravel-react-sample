@@ -4,7 +4,6 @@ import { Select, MenuItem } from "@mui/material"
 const Index = (props) => {
   return (
     <DefaultLayout
-      user={props.user}
       headerText={'Dashboard'}
       endHeader={(
         <div className="w-[300px] ml-32">

@@ -8,6 +8,11 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        return inertia('Dashboard/Index', []);
+        try {
+            return inertia('Dashboard/Index', []);
+        } catch (\Throwable $th) {
+            report($th);
+            abort(500);
+        }
     }
 }

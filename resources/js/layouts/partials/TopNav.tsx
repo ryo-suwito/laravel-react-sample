@@ -1,17 +1,23 @@
+import { Page, PageProps } from "@inertiajs/inertia"
+import { usePage } from "@inertiajs/inertia-react"
 import { AccountCircle, Logout } from "@mui/icons-material"
-import { Menu, MenuItem, Toolbar } from "@mui/material"
+import { Menu, Toolbar } from "@mui/material"
 import { MouseEvent, useState } from "react"
 import route from "ziggy-js"
 
-interface Props {
-  user: {
+interface Props extends PageProps {
+  auth_user: {
     id: number,
     name: string,
     email: string,
   }
 }
 
-const TopNav = (props: Props) => {
+type IProps = Page<Props>
+
+const TopNav = () => {
+  const { auth_user } = usePage<IProps>().props
+
   const [anchorEl, setAnchorEl] = useState<HTMLElement|null>(null)
   const open = Boolean(anchorEl)
   const handleClick = (event: MouseEvent<HTMLElement>) => {
@@ -36,8 +42,12 @@ const TopNav = (props: Props) => {
           <AccountCircle color="inherit" />
         </div>
         <div className="w-36 flex flex-col -space-y-0.5">
-          <div className="w-full text-lg font-semibold truncate text-ellipsis overflow-hidden group-hover:text-primary">{props.user.name ?? 'Username'}</div>
-          <div className="w-full text-sm font-light truncate text-ellipsis overflow-hidden group-hover:text-info">Sales Director</div>
+          <div className="w-full text-lg font-semibold truncate text-ellipsis overflow-hidden group-hover:text-primary">
+            {auth_user.name ?? 'Username'}
+          </div>
+          <div className="w-full text-sm font-light truncate text-ellipsis overflow-hidden group-hover:text-info">
+            Sales Director
+          </div>
         </div>
       </div>
       <Menu

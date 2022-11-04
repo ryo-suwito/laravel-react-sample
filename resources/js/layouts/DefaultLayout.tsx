@@ -9,12 +9,9 @@ interface Props {
   headerText?: string,
   endHeader?: ReactElement,
   backUrl?: string,
-  user: { id: number, name: string, email: string },
 }
 
 const DefaultLayout = (props: Props) => {
-
-
   return (
     <div className="flex h-screen">
       <Drawer variant="persistent" anchor="left" open={true} className="w-[230px] h-full bg-neutral-light overflow-hidden" sx={{ border: 0 }}>
@@ -23,7 +20,7 @@ const DefaultLayout = (props: Props) => {
 
       <Box component="main" className="grow space-y-4">
         <AppBar elevation={0} sx={{ width: 'calc(100% - 230px)', marginLeft: '230px' }}>
-          <TopNav user={props.user} />
+          <TopNav />
         </AppBar>
 
         <div className="pt-14">
