@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Role;
+use App\Models\User;
 
 // NOTE: methods not final (for UI purpose only), can move to intended controller later
 class TeamController extends Controller
@@ -39,6 +40,30 @@ class TeamController extends Controller
 
     public function saveMember()
     {
+        $data = request()->validate([
+            'about' => 'string',
+            'role' => 'required|integer',
+            'first_name' => 'required|string',
+            'last_name' => 'required|string',
+            'email' => 'bail|required|unique:App\Models\User,email|max:191',
+            'line_manager' => 'required|integer',
+        ]);
+
+        try {
+            $newUser = new User();
+            $newUser->about = $data['about'];
+            $newUser->first_name = $data['first_name'];
+            $newUser->last_name = $data['last_name'];
+            $newUser->email = $data['email'];
+            $newUser->save();
+            $newUser->assignRole(Role::find($data['role']));
+            $newUser->parent_id = $data['line_manager'];
+
+            return response()->json($newUser, 201);
+        } catch (\Throwable $th) {
+            report($th);
+            abort(500);
+        }
     }
 
     public function memberOverview($member)

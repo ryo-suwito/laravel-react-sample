@@ -43,12 +43,34 @@ expect()->extend('toBeOne', function () {
 | global functions to help you to reduce the number of lines of code in your test files.
 |
 */
-
-function actingAsSalesDirector()
+function createSalesDirector()
 {
     $salesDirectorRole = Role::factory()->create(['name' => 'Sales Director']);
     $salesDirector = User::factory()->hasAttached($salesDirectorRole)->create();
+
+    return $salesDirector;
+}
+
+function actingAsSalesDirector()
+{
+    $salesDirector = createSalesDirector();
     actingAs($salesDirector);
 
     return $salesDirector;
+}
+
+function createSalesManager($boss)
+{
+    $salesManagerRole = Role::factory()->create(['name' => 'Sales Manager']);
+    $salesManager = User::factory()->hasAttached($salesManagerRole)->for($boss, 'parent')->create();
+
+    return $salesManager;
+}
+
+function actingAsSalesManager()
+{
+    $salesManager = createSalesManager();
+    actingAs($salesManager);
+
+    return $salesManager;
 }
