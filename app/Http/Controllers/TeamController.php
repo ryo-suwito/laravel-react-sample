@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\User;
 
 // NOTE: methods not final (for UI purpose only), can move to intended controller later
 class TeamController extends Controller
@@ -20,6 +20,8 @@ class TeamController extends Controller
     public function addMember()
     {
         try {
+            $lineManagers = User::role('Sales Manager')->get();
+
             return inertia('Team/MemberAdd', []);
         } catch (\Throwable $th) {
             report($th);

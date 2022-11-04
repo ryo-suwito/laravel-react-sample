@@ -38,10 +38,5 @@ export default defineConfig({
                 'src/setupTests.ts',
             ],
         },
-    },
-    server: {
-        hmr: {
-            host: 'localhost',
-        },
     }
 })
