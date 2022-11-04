@@ -63,4 +63,37 @@ class User extends Authenticatable
             get: fn () => $this->roles->value('name')
         );
     }
+
+    public function lineManagerName(): Attribute
+    {
+        return new Attribute(
+            get: fn () => $this->parent->name
+        );
+    }
+
+    public function recentActivity()
+    {
+        return [
+            'activity_type' => 'RACE Plan',
+            'date' => '06/01/2021',
+            'documents' => [
+                'nora_smith_race_plan.pdf',
+            ],
+        ];
+    }
+
+    public function personalInfo()
+    {
+        return [
+            'id' => $this->id,
+            'first_name' => $this->first_name,
+            'last_name' => $this->last_name,
+            'email' => $this->email,
+            'role' => $this->role_name,
+            'line_manager' => $this->line_manager_name,
+            'status' => $this->status ? 'Active' : 'Suspend',
+            'last_seen' => $this->last_seen ? now()->diffForHumans($this->last_seen) : '-',
+            'about' => $this->about ?? '',
+        ];
+    }
 }

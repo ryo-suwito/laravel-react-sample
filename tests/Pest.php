@@ -59,7 +59,7 @@ function actingAsSalesDirector()
     return $salesDirector;
 }
 
-function createSalesManager($boss)
+function createSalesManager($boss = null)
 {
     $salesManagerRole = Role::firstOrCreate(['name' => 'Sales Manager']);
     $salesManager = User::factory()->hasAttached($salesManagerRole)->for($boss, 'parent')->create();

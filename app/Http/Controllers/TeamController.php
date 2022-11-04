@@ -81,10 +81,13 @@ class TeamController extends Controller
         }
     }
 
-    public function memberOverview($member)
+    public function memberOverview(User $member)
     {
         try {
-            return inertia('Team/MemberOverview', []);
+            $personal_info = $member->personalInfo();
+            $recent_activity = $member->recentActivity();
+
+            return inertia('Team/MemberOverview', compact('personal_info', 'recent_activity'));
         } catch (\Throwable $th) {
             report($th);
             abort(500);

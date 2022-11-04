@@ -18,7 +18,7 @@ class MemberResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'role' => $this->role_name,
-            'line_manager' => $this->parent->name,
+            'line_manager' => $this->line_manager_name,
             'status' => $this->status ? 'Active' : 'Suspend',
             'activity_performance' => '55%',
             'sales_performance' => '75%',

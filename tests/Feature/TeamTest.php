@@ -54,3 +54,15 @@ test('Sales Director can add a sales manager to the team.', function () {
     $johnDoe = User::firstWhere('email', 'john.doe@example.com');
     assertEquals($role->id, $johnDoe->roles->value('id'));
 });
+
+test('Team member overview.', function () {
+    $boss = actingAsSalesDirector();
+    $manager = createSalesManager($boss);
+
+    $response = get(route('teams.member.overview', $manager));
+    $response->assertOk();
+    $response->assertInertia(fn (AssertableInertia $page) => $page->component('Team/MemberOverview')
+            ->has('personal_info')
+            ->has('recent_activity')
+    );
+});
