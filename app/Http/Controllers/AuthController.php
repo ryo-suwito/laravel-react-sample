@@ -58,7 +58,6 @@ class AuthController extends Controller
     public function logout(Request $request)
     {
         try {
-            $this->logoutBySSO();
             auth()->guard()->logout();
             $request->session()->flush();
 
@@ -67,11 +66,5 @@ class AuthController extends Controller
             report($th);
             abort(500);
         }
-    }
-
-    private function logoutBySSO()
-    {
-        $azure_logout_url = Socialite::driver('azure')->getLogoutUrl(route('login'));
-        Http::get($azure_logout_url); // logout to azure
     }
 }

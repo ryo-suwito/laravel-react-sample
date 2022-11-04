@@ -8,7 +8,7 @@ const Index = () => {
         <div className="w-full h-[420px] rounded-xl shadow-xl flex flex-col items-center justify-center space-y-8 p-8">
           <div className="text-center text-4xl font-bold text-primary">Sales Management Toolbox</div>
           <a className="bg-secondary rounded-full text-white font-semibold px-6 py-2 space-x-2 hover:shadow-lg" href={route('sso.login')}>
-            <span>Microsoft SSO Login</span>
+            <span>Login via Microsoft</span>
             <ArrowForward className="w-6 h-6" />
           </a>
         </div>
