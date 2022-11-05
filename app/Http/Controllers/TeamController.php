@@ -97,4 +97,15 @@ class TeamController extends Controller
             abort(500);
         }
     }
+
+    public function destroy(User $member)
+    {
+        try {
+            $member->parent_id = null;
+            $member->save();
+        } catch (\Throwable $th) {
+            report($th);
+            abort(500);
+        }
+    }
 }

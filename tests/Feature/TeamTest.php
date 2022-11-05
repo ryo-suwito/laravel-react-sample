@@ -5,10 +5,12 @@ use App\Models\User;
 use Database\Seeders\UserSeeder;
 use Inertia\Testing\AssertableInertia;
 use function Pest\Laravel\actingAs;
+use function Pest\Laravel\delete;
 use function Pest\Laravel\get;
 use function Pest\Laravel\post;
 use function Pest\Laravel\seed;
 use function PHPUnit\Framework\assertEquals;
+use function PHPUnit\Framework\assertNull;
 
 test('Sales Director can view team listing page.', function () {
     actingAsSalesDirector();
@@ -65,4 +67,15 @@ test('Team member overview.', function () {
             ->has('personal_info')
             ->has('recent_activity')
     );
+});
+
+test('Remove team member.', function () {
+    $boss = actingAsSalesDirector();
+    $manager = createSalesManager($boss);
+
+    expect($manager->parent_id)->ToBe($boss->id);
+    $response = delete(route('teams.member.destroy', $manager));
+    $response->assertOk();
+    $manager->refresh();
+    assertNull($manager->parent_id);
 });

@@ -18,13 +18,5 @@
   </head>
   <body class="font-sans antialiased">
     @inertia
-    <style lang="text/css">
-      :root {
-        --color-bg: #ffffff;
-        @foreach(getSystemTheme() as $key => $color)
-          {{ "--color-$key: $color;" }}
-        @endforeach
-      }
-    </style>
   </body>
 </html>

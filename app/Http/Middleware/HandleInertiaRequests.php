@@ -35,13 +35,13 @@ class HandleInertiaRequests extends Middleware
     public function share(Request $request)
     {
         return array_merge(parent::share($request), [
-            'auth_user' => $request->user(),
+            'auth_user' => fn () => $request->user(),
             // 'ziggy' => function () use ($request) {
             //     return array_merge((new Ziggy)->toArray(), [
             //         'location' => $request->url(),
             //     ]);
             // },
-            'color_themes' => config('smt.color_themes'),
+            'theme' => fn () => config('color_theme'), // this value should comes from database.
         ]);
     }
 }
