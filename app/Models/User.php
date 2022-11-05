@@ -71,6 +71,16 @@ class User extends Authenticatable
         );
     }
 
+    public function scopeSearch($query, $search)
+    {
+        if ($search) {
+            return $query->where(fn($query) => $query
+                ->where('first_name', 'like', '%'.$search.'%')
+                ->orWhere('last_name', 'like', '%'.$search.'%')
+            );
+        }
+    }
+
     public function recentActivity()
     {
         return [

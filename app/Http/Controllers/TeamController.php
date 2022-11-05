@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Exceptions\ApiException;
 use App\Http\Resources\MemberResource;
 use App\Models\Role;
 use App\Models\User;
+use Illuminate\Http\Request;
 
 // NOTE: methods not final (for UI purpose only), can move to intended controller later
 class TeamController extends Controller
@@ -19,16 +21,18 @@ class TeamController extends Controller
         }
     }
 
-    public function listing()
+    public function listing(Request $request)
     {
         try {
             $user = auth()->user();
-            $members = $user->descendants;
+            $members = $user->descendants()
+                ->search($request->get('query'))
+                ->paginate($request->get('limit', config('smt.page_limit')));
 
             return MemberResource::collection($members);
         } catch (\Throwable $th) {
             report($th);
-            throw $th;
+            throw new ApiException($th);
         }
     }
 

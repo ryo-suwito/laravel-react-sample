@@ -1,6 +1,13 @@
 .MuiDataGrid-columnSeparator {
   display: none !important;
 }
+.MuiDataGrid-columnHeaders {
+  background: var(--color-blue-light);
+  .MuiDataGrid-columnHeaderTitle {
+    font-weight: bold;
+  }
+}
+
 .MuiInputBase-root {
   &.no-border {
     fieldset {
@@ -9,6 +16,7 @@
     }
   }
 }
+
 .MuiButtonBase-root {
   text-transform: none;
 }

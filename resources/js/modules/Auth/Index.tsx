@@ -1,3 +1,4 @@
+import GuestLayout from "@/layouts/GuestLayout"
 import { ArrowForward } from "@mui/icons-material"
 import route from "ziggy-js"
 
@@ -16,5 +17,7 @@ const Index = () => {
     </div>
   )
 }
+
+Index.layout = page => <GuestLayout children={page} />
 
 export default Index

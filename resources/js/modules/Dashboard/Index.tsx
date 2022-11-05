@@ -5,7 +5,7 @@ const Index = (props) => {
   return (
     <>
       <Header
-        header={'Dashboard'}
+        title={'Dashboard'}
         endHeader={(
           <div className="w-[300px] ml-32">
             <Select size="small" value="" displayEmpty fullWidth className="no-border" inputProps={{ className: "bg-gray-200" }}>

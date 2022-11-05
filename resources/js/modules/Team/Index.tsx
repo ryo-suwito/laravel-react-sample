@@ -2,19 +2,32 @@ import DeleteIcon from "@/components/DeleteIcon"
 import EditIcon from "@/components/EditIcon"
 import Header from "@/components/Header"
 import PaginationBar from "@/components/PaginationBar"
-import DefaultLayout from "@/layouts/DefaultLayout"
+import usePagination from "@/hooks/usePagination"
 import { Inertia } from "@inertiajs/inertia"
-import { Delete, Edit, Search } from "@mui/icons-material"
-import { Button, IconButton, Toolbar } from "@mui/material"
+import { Search } from "@mui/icons-material"
+import { Button, Toolbar } from "@mui/material"
 import { DataGrid, GridColDef,GridEventListener,GridRenderCellParams, GridRowParams } from "@mui/x-data-grid"
-import { useState } from "react"
+import { ChangeEvent, KeyboardEvent, useMemo, useState } from "react"
 import route from "ziggy-js"
 import AddMemberButton from "./partials/AddMemberButton"
 
-const Index = (props) => {
+const Index = () => {
   const tableColumns: GridColDef[] = [
-    { field: 'name', headerName: 'Name', width: 200, sortable: false },
-    { field: 'role', headerName: 'Role', width: 150, sortable: false },
+    {
+      field: 'name',
+      headerName: 'Name',
+      width: 250,
+      sortable: false,
+      renderCell: (params: GridRenderCellParams) => (
+        <div className="flex items-center justify-start space-x-3">
+          <div className="w-8 h-8 bg-gray-300 text-sm font-medium text-primary rounded-full flex items-center justify-center">
+            {String(params.row.name).substring(0,2).toUpperCase()}
+          </div>
+          <div className="font-medium">{params.row.name}</div>
+        </div>
+      ),
+    },
+    { field: 'role', headerName: 'Role', width: 180, sortable: false },
     { field: 'line_manager', headerName: 'Line Manager', width: 150, sortable: false },
     {
       field: 'status',
@@ -36,7 +49,7 @@ const Index = (props) => {
       renderCell: (params: GridRenderCellParams) => (
         <div className="flex items-center justify-start space-x-2">
           <div className="w-3 h-3 bg-warning rounded-full"></div>
-          <div>{params.row.activity_performance}%</div>
+          <div>{params.row.activity_performance}</div>
         </div>
       ),
     },
@@ -48,7 +61,7 @@ const Index = (props) => {
       renderCell: (params: GridRenderCellParams) => (
         <div className="flex items-center justify-start space-x-2">
           <div className="w-3 h-3 bg-warning rounded-full"></div>
-          <div>{params.row.sales_performance}%</div>
+          <div>{params.row.sales_performance}</div>
         </div>
       ),
     },
@@ -67,42 +80,22 @@ const Index = (props) => {
       ),
     },
   ]
-  const data = [
-    {
-      id: 1,
-      name: 'John Doe',
-      role: 'Sales Manager',
-      line_manager: 'Jonas M.',
-      status: 'Active',
-      activity_performance: 55,
-      sales_performance: 75,
-      last_activity: '20 Dec, 2020',
-      next_activity: '11 Jan, 2021',
-    },
-    {
-      id: 2,
-      name: 'John Doe',
-      role: 'Sales Rep',
-      line_manager: 'Jonas M.',
-      status: 'Active',
-      activity_performance: 55,
-      sales_performance: 75,
-      last_activity: '20 Dec, 2020',
-      next_activity: '11 Jan, 2021',
-    },
-    {
-      id: 3,
-      name: 'John Doe',
-      role: 'Sales Manager',
-      line_manager: 'Jonas M.',
-      status: 'Active',
-      activity_performance: 55,
-      sales_performance: 75,
-      last_activity: '20 Dec, 2020',
-      next_activity: '11 Jan, 2021',
-    },
-  ]
-  const [hasData, setHasData] = useState(false)
+
+  const {
+    pagination,
+    currentPage,
+    handleCurrentPage,
+    // pageLimit,
+    // handlePageLimit,
+    handleSearch,
+    loading: loadingPagination,
+    // handleRefresh,
+  } = usePagination({ routeName: 'teams.listing' })
+  const hasData = useMemo(() => pagination.data.length > 0, [pagination.data.length])
+
+  // search
+  const [searchQuery, setSearchQuery] = useState('')
+  const triggerSearch = () => handleSearch(searchQuery)
 
   const handleRowClick: GridEventListener<'rowClick'> = (params: GridRowParams) => {
     Inertia.visit(route('teams.member.overview', params.row.id))
@@ -110,12 +103,7 @@ const Index = (props) => {
 
   return (
     <>
-      <Header
-        header={'Teams'}
-        endHeader={(
-          <button className="px-2 py-0.5 bg-primary rounded-lg text-white ml-10" onClick={() => setHasData(!hasData)}>toggle data</button>
-        )}
-      />
+      <Header title={'Teams'} />
       <div className="mx-8 my-5 space-y-5">
         {hasData ? (<>
           <Toolbar className="flex items-center justify-between space-x-4 px-0">
@@ -123,7 +111,13 @@ const Index = (props) => {
               <Search fontSize="small" className="text-primary absolute top-3 left-3" />
               <input
                 className="w-full pl-10 pr-4 py-2 rounded-lg placeholder:text-primary border border-gray-400 focus:outline-primary"
-                placeholder="Search"
+                placeholder="Search member..."
+                onChange={(e: ChangeEvent<HTMLInputElement>) => setSearchQuery(e.target.value)}
+                onKeyPress={(e: KeyboardEvent<HTMLInputElement>) => {
+                  if (e.key === 'Enter') {
+                    triggerSearch()
+                  }
+                }}
               />
             </div>
             <div className="w-40">
@@ -133,15 +127,17 @@ const Index = (props) => {
 
           <div className="w-full" style={{ height: 'calc(100vh - 300px)' }}>
             <DataGrid
-              rows={data}
+              rows={pagination.data}
               columns={tableColumns}
+              pageSize={pagination.data.length}
+              loading={loadingPagination}
               onRowClick={handleRowClick}
               disableColumnMenu
               hideFooter
               sx={{ borderRadius: '10px' }}
             />
           </div>
-          <PaginationBar currentPage={1} lastPage={10} handleCurrentPage={() => false} />
+          <PaginationBar currentPage={currentPage} handleCurrentPage={handleCurrentPage} meta={pagination.meta} />
         </>) : (
           <div className="w-full border border-gray-400 rounded-lg flex flex-col items-center justify-center space-y-4"
             style={{ height: 'calc(100vh - 190px)' }}

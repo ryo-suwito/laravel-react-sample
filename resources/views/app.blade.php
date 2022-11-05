@@ -20,12 +20,12 @@
     @inertia
     <style lang="text/css">
       :root {
-        --color-primary: {{ config('smt.color_themes.primary') }};
-        --color-secondary: {{ config('smt.color_themes.secondary') }};
-        --color-success: {{ config('smt.color_themes.success') }};
-        --color-info: {{ config('smt.color_themes.info') }};
-        --color-error: {{ config('smt.color_themes.error') }};
-        --color-warning: {{ config('smt.color_themes.warning') }};
+        --color-bg: #ffffff;
+        <?php
+          foreach(getSystemTheme() as $key => $color) {
+            echo "\t\t--color-$key: $color;\n";
+          }
+        ?>
       }
     </style>
   </body>

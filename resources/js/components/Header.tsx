@@ -3,7 +3,7 @@ import { IconButton } from "@mui/material"
 import { ReactElement } from "react"
 
 interface Props {
-  header?: string|ReactElement,
+  title?: string|ReactElement,
   endHeader?: ReactElement,
   backUrl?: string,
 
@@ -16,7 +16,7 @@ const Header = (props: Props) => {
           <ArrowBack />
         </IconButton>
       </div> : undefined}
-      {typeof props.header == 'string' ? <div className="text-[40px] font-bold">{props.header ?? ''}</div> : (props.header ?? undefined)}
+      {typeof props.title == 'string' ? <div className="text-[40px] font-bold">{props.title ?? ''}</div> : (props.title ?? undefined)}
       {props.endHeader ?? undefined}
     </div>
   )
