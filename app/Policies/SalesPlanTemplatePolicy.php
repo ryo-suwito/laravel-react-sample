@@ -30,7 +30,7 @@ class SalesPlanTemplatePolicy
      */
     public function view(User $user, SalesPlanTemplate $salesPlanTemplate)
     {
-        //
+        return $user->hasRole('Sales Director') && $user->id === $salesPlanTemplate->user_id;
     }
 
     /**
@@ -41,7 +41,7 @@ class SalesPlanTemplatePolicy
      */
     public function create(User $user)
     {
-        //
+        return $user->hasRole('Sales Director');
     }
 
     /**
@@ -53,7 +53,7 @@ class SalesPlanTemplatePolicy
      */
     public function update(User $user, SalesPlanTemplate $salesPlanTemplate)
     {
-        //
+        return $user->hasRole('Sales Director') && $user->id === $salesPlanTemplate->user_id;
     }
 
     /**
@@ -65,7 +65,7 @@ class SalesPlanTemplatePolicy
      */
     public function delete(User $user, SalesPlanTemplate $salesPlanTemplate)
     {
-        //
+        return $user->hasRole('Sales Director') && $user->id === $salesPlanTemplate->user_id;
     }
 
     /**
@@ -77,7 +77,7 @@ class SalesPlanTemplatePolicy
      */
     public function restore(User $user, SalesPlanTemplate $salesPlanTemplate)
     {
-        //
+        return $user->hasRole('Sales Director') && $user->id === $salesPlanTemplate->user_id;
     }
 
     /**
@@ -89,6 +89,6 @@ class SalesPlanTemplatePolicy
      */
     public function forceDelete(User $user, SalesPlanTemplate $salesPlanTemplate)
     {
-        //
+        return $user->hasRole('Sales Director') && $user->id === $salesPlanTemplate->user_id;
     }
 }

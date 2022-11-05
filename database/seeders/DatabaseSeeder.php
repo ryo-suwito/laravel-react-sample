@@ -16,6 +16,10 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             UserSeeder::class,
+            SalesPlanSeeder::class,
+            SalesPlanTemplateSeeder::class,
+            SalesPlanReviewCycleSeeder::class,
+            SalesPlanTemplateSegmentSeeder::class,
         ]);
         // \App\Models\User::factory(10)->create();
 

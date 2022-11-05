@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\TeamController;
 use Illuminate\Support\Facades\Route;
 
@@ -30,6 +32,8 @@ Route::group(['middleware' => 'auth'], function () {
         Route::delete('member/{member}', [TeamController::class, 'destroy'])->name('member.destroy');
         Route::get('member/{member}', [TeamController::class, 'memberOverview'])->name('member.overview');
     });
+
+    Route::resource('sales-plan-templates', 'SalesPlanTemplateController');
 });
 
 // require __DIR__.'/auth.php';

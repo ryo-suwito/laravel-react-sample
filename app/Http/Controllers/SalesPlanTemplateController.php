@@ -9,6 +9,16 @@ use App\Models\SalesPlanTemplate;
 class SalesPlanTemplateController extends Controller
 {
     /**
+     * Create the controller instance.
+     *
+     * @return void
+     */
+    public function __construct()
+    {
+        $this->authorizeResource(SalesPlanTemplate::class, 'sales-plan-templates');
+    }
+
+    /**
      * Display a listing of the resource.
      *
      * @return \Illuminate\Http\Response
@@ -36,7 +46,16 @@ class SalesPlanTemplateController extends Controller
      */
     public function store(StoreSalesPlanTemplateRequest $request)
     {
-        //
+        $data = $request->validated();
+
+        try {
+            SalesPlanTemplate::create($data);
+
+            return response()->created();
+        } catch (\Throwable $th) {
+            report($th);
+            abort(500);
+        }
     }
 
     /**
