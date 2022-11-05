@@ -21,11 +21,9 @@
     <style lang="text/css">
       :root {
         --color-bg: #ffffff;
-        <?php
-          foreach(getSystemTheme() as $key => $color) {
-            echo "\t\t--color-$key: $color;\n";
-          }
-        ?>
+        @foreach(getSystemTheme() as $key => $color)
+          {{ "--color-$key: $color;" }}
+        @endforeach
       }
     </style>
   </body>
