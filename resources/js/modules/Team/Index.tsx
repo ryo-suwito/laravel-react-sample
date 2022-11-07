@@ -11,7 +11,10 @@ import { ChangeEvent, KeyboardEvent, useMemo, useState } from "react"
 import route from "ziggy-js"
 import AddMemberButton from "./partials/AddMemberButton"
 
-const Index = () => {
+interface Props {
+  has_members: boolean,
+}
+const Index = (props: Props) => {
   const tableColumns: GridColDef[] = [
     {
       field: 'name',
@@ -91,7 +94,6 @@ const Index = () => {
     loading: loadingPagination,
     // handleRefresh,
   } = usePagination({ routeName: 'teams.listing' })
-  const hasData = useMemo(() => pagination.data.length > 0, [pagination.data.length])
 
   // search
   const [searchQuery, setSearchQuery] = useState('')
@@ -105,7 +107,24 @@ const Index = () => {
     <>
       <Header title={'Teams'} />
       <div className="mx-8 my-5 space-y-5">
-        {hasData ? (<>
+        {!props.has_members ? (
+          <div className="w-full border border-gray-400 rounded-lg flex flex-col items-center justify-center space-y-4"
+            style={{ height: 'calc(100vh - 190px)' }}
+          >
+            <div className="text-[30px] text-black">{'Your Team'}</div>
+            <div className="text-xl text-black">{'You have not defined your team, you can add them here.'}</div>
+            <div className="pt-5 flex flex-row items-center justify-center space-x-6">
+              <div className="w-40">
+                <AddMemberButton />
+              </div>
+              <div className="w-40">
+                <Button className="w-full bg-secondary rounded-lg px-6 py-2.5 text-white hover:bg-secondary">
+                  <div>{'Bulk Import'}</div>
+                </Button>
+              </div>
+            </div>
+          </div>
+        ) : (<>
           <Toolbar className="flex items-center justify-between space-x-4 px-0">
             <div className="grow relative">
               <Search fontSize="small" className="text-primary absolute top-3 left-3" />
@@ -138,24 +157,7 @@ const Index = () => {
             />
           </div>
           <PaginationBar currentPage={currentPage} handleCurrentPage={handleCurrentPage} meta={pagination.meta} />
-        </>) : (
-          <div className="w-full border border-gray-400 rounded-lg flex flex-col items-center justify-center space-y-4"
-            style={{ height: 'calc(100vh - 190px)' }}
-          >
-            <div className="text-[30px] text-black">{'Your Team'}</div>
-            <div className="text-xl text-black">{'You have not defined your team, you can add them here.'}</div>
-            <div className="pt-5 flex flex-row items-center justify-center space-x-6">
-              <div className="w-40">
-                <AddMemberButton />
-              </div>
-              <div className="w-40">
-                <Button className="w-full bg-secondary rounded-lg px-6 py-2.5 text-white hover:bg-secondary">
-                  <div>{'Bulk Import'}</div>
-                </Button>
-              </div>
-            </div>
-          </div>
-        )}
+        </>)}
       </div>
     </>
   )
