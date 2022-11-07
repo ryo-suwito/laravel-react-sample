@@ -17,7 +17,8 @@ class UserSeeder extends Seeder
      */
     public function run()
     {
-        app()[\Spatie\Permission\PermissionRegistrar::class]->forgetCachedPermissions();
+        // reset cached roles and permissions
+        app(\Spatie\Permission\PermissionRegistrar::class)->forgetCachedPermissions();
 
         // Developers, please create your user account here.
         // And then add your email to the SUPER_USER env variable.
@@ -29,19 +30,14 @@ class UserSeeder extends Seeder
         //     'password' => Hash::make('eric.san'),
         // ])->create()->assignRole($userAdminRole);
 
-        // reset cached roles and permissions
-
-        // create permissions
-        Permission::create(['name' => 'view-team-listing']);
-
         // Sales Director
-        $salesDirectorRole = Role::create(['name' => 'Sales Director'])->givePermissionTo(['view-team-listing']);
+        $salesDirectorRole = Role::firstWhere(['name' => 'Sales Director']);
         $salesDirectors = User::factory()
             ->count(5)
             ->hasAttached($salesDirectorRole)
             ->create();
 
-        $salesManagerRole = Role::create(['name' => 'Sales Manager']);
+        $salesManagerRole = Role::firstWhere(['name' => 'Sales Manager']);
         foreach ($salesDirectors as $salesDirector) {
             // Sales Managers
             User::factory()
@@ -52,7 +48,7 @@ class UserSeeder extends Seeder
         }
 
         // Sales Representatives for each Sales Manager
-        $salesRepresentativeRole = Role::create(['name' => 'Sales Representative']);
+        $salesRepresentativeRole = Role::firstWhere(['name' => 'Sales Representative']);
         $salesManagers = User::role('Sales Manager')->get();
         foreach ($salesManagers as $salesManager) {
             User::factory()

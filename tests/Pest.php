@@ -45,10 +45,9 @@ expect()->extend('toBeOne', function () {
 */
 function createSalesDirector()
 {
-    $salesDirectorRole = Role::firstOrCreate(['name' => 'Sales Director']);
-    $salesDirector = User::factory()->hasAttached($salesDirectorRole)->create();
+    $salesDirectorRole = Role::firstWhere(['name' => 'Sales Director']);
 
-    return $salesDirector;
+    return User::factory()->hasAttached($salesDirectorRole)->create();
 }
 
 function actingAsSalesDirector()
@@ -61,10 +60,27 @@ function actingAsSalesDirector()
 
 function createSalesManager($boss = null)
 {
-    $salesManagerRole = Role::firstOrCreate(['name' => 'Sales Manager']);
-    $salesManager = User::factory()->hasAttached($salesManagerRole)->for($boss, 'parent')->create();
+    $salesManagerRole = Role::firstWhere(['name' => 'Sales Manager']);
 
-    return $salesManager;
+    $return = User::factory()->hasAttached($salesManagerRole);
+
+    if ($boss) {
+        $return = $return->for($boss, 'parent');
+    }
+
+    return $return->create();
+}
+
+function createSalesRep($boss = null)
+{
+    $salesRepRole = Role::firstWhere(['name' => 'Sales Representative']);
+
+    $return = User::factory()->hasAttached($salesRepRole);
+    if ($boss) {
+        $return = $return->for($boss, 'parent');
+    }
+
+    return $return->create();
 }
 
 function actingAsSalesManager()
@@ -73,4 +89,12 @@ function actingAsSalesManager()
     actingAs($salesManager);
 
     return $salesManager;
+}
+
+function actingAsSalesRep()
+{
+    $salesRep = createSalesRep();
+    actingAs($salesRep);
+
+    return $salesRep;
 }

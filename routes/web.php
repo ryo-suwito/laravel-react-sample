@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\TeamController;
 use Illuminate\Support\Facades\Route;
 
@@ -22,13 +24,13 @@ Route::get('logout', [AuthController::class, 'logout'])->name('logout');
 Route::group(['middleware' => 'auth'], function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard.index');
 
-    Route::group(['prefix' => 'teams', 'as' => 'teams.'], function () {
+    Route::group(['prefix' => 'teams', 'as' => 'teams.', 'middleware' => ['can:access-teams']], function () {
         Route::get('/', [TeamController::class, 'index'])->name('index');
         Route::get('/listing', [TeamController::class, 'listing'])->name('listing');
         Route::get('member/add', [TeamController::class, 'addMember'])->name('member.add');
         Route::post('member', [TeamController::class, 'saveMember'])->name('member.save');
         Route::delete('member/{member}', [TeamController::class, 'destroy'])->name('member.destroy');
-        Route::get('member/{member}', [TeamController::class, 'memberOverview'])->name('member.overview');
+        Route::get('member/{member}', [TeamController::class, 'memberOverview'])->can('view', 'member')->name('member.overview');
     });
 });
 
