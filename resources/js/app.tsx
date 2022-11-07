@@ -13,10 +13,10 @@ import { StrictMode } from 'react';
 import '../css/app.css';
 import '../css/styles.scss';
 import { PageProps } from '@inertiajs/inertia';
-import DefaultLayout from './layouts/DefaultLayout.js';
-// import DefaultLayout from './layouts/DefaultLayout.js';
+import { Toaster } from 'react-hot-toast';
+import DefaultLayout from './layouts/DefaultLayout';
 
-const appName = window.document.getElementsByTagName('title')[0]?.innerText || 'Laravel';
+const appName = window.document.getElementsByTagName('title')[0]?.innerText || 'SMT';
 
 interface BackendInertiaProps extends PageProps {
   color_themes?: Record<string, string>,
@@ -35,6 +35,23 @@ createInertiaApp({
         return (
           <DefaultLayout {...InertiaPage.props}>
             {InertiaPage}
+            <Toaster
+              position="bottom-right"
+              toastOptions={{
+                success: {
+                  style: {
+                    background: 'var(--color-success)',
+                    color: '#ffffff',
+                  },
+                },
+                error: {
+                  style: {
+                    background: 'var(--color-error)',
+                    color: '#ffffff',
+                  },
+                },
+              }}
+            />
           </DefaultLayout>
         )
       }

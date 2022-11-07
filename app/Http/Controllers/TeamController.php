@@ -81,10 +81,10 @@ class TeamController extends Controller
             $newUser->save();
             $newUser->assignRole(Role::find($data['role']));
 
-            return response()->json($newUser, 201);
+            return redirect()->route('teams.index')->with('message', 'Member added');
         } catch (\Throwable $th) {
             report($th);
-            abort(500);
+            return back()->with('error', config('system-text.error'));
         }
     }
 
@@ -106,9 +106,11 @@ class TeamController extends Controller
         try {
             $member->parent_id = null;
             $member->save();
+
+            return redirect()->route('teams.index')->with('message', 'Member removed');
         } catch (\Throwable $th) {
             report($th);
-            abort(500);
+            return back()->with('error', config('system-text.error'));
         }
     }
 }

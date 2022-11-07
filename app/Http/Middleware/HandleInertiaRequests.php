@@ -57,6 +57,11 @@ class HandleInertiaRequests extends Middleware
             //     ]);
             // },
             'theme' => fn () => config('color_theme'), // this value should comes from database.
+            'flash' => [
+                'message' => fn () => $request->session()->get('message'),
+                'error' => fn () => $request->session()->get('error'),
+                'warning' => fn () => $request->session()->get('warning'),
+            ],
         ]);
     }
 }

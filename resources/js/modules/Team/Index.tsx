@@ -1,13 +1,16 @@
+import ConfirmDeleteDialog from "@/components/ConfirmDeleteDialog"
 import DeleteIcon from "@/components/DeleteIcon"
 import EditIcon from "@/components/EditIcon"
 import Header from "@/components/Header"
 import PaginationBar from "@/components/PaginationBar"
+import useConfirmDeletes from "@/hooks/useConfirmDeletes"
 import usePagination from "@/hooks/usePagination"
 import { Inertia } from "@inertiajs/inertia"
 import { Search } from "@mui/icons-material"
 import { Button, Toolbar } from "@mui/material"
 import { DataGrid, GridColDef,GridEventListener,GridRenderCellParams, GridRowParams } from "@mui/x-data-grid"
-import { ChangeEvent, KeyboardEvent, useMemo, useState } from "react"
+import { ChangeEvent, KeyboardEvent, useState } from "react"
+import toast from "react-hot-toast"
 import route from "ziggy-js"
 import AddMemberButton from "./partials/AddMemberButton"
 
@@ -78,7 +81,7 @@ const Index = (props: Props) => {
       renderCell: (params: GridRenderCellParams) => (
         <div className="flex items-center justify-start space-x-1">
           <EditIcon role={`edit-${params.row.id}`} />
-          <DeleteIcon role={`delete-${params.row.id}`} />
+          <DeleteIcon role={`delete-${params.row.id}`} onClick={(e) => confirmDelete(e, params.row)} />
         </div>
       ),
     },
@@ -92,7 +95,7 @@ const Index = (props: Props) => {
     // handlePageLimit,
     handleSearch,
     loading: loadingPagination,
-    // handleRefresh,
+    handleRefresh,
   } = usePagination({ routeName: 'teams.listing' })
 
   // search
@@ -102,6 +105,15 @@ const Index = (props: Props) => {
   const handleRowClick: GridEventListener<'rowClick'> = (params: GridRowParams) => {
     Inertia.visit(route('teams.member.overview', params.row.id))
   }
+
+  const {
+    deleteOpen,
+    isDeleting,
+    recordToDelete: record,
+    confirmDelete,
+    cancelDelete,
+    confirmedDelete,
+  } = useConfirmDeletes({ routeName: 'teams.member.destroy', cbSuccess: handleRefresh })
 
   return (
     <>
@@ -159,6 +171,16 @@ const Index = (props: Props) => {
           <PaginationBar currentPage={currentPage} handleCurrentPage={handleCurrentPage} meta={pagination.meta} />
         </>)}
       </div>
+
+      <ConfirmDeleteDialog
+        role="confirm-delete-account"
+        title={'Delete Account'}
+        body={'Are you sure to delete ' + (record?.name ?? '') + '?'}
+        deleteOpen={deleteOpen}
+        isDeleting={isDeleting}
+        cancelDelete={cancelDelete}
+        confirmedDelete={confirmedDelete}
+      />
     </>
   )
 }
