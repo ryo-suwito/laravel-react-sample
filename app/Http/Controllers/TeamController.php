@@ -16,6 +16,7 @@ class TeamController extends Controller
         try {
             $user = auth()->user();
             $data['has_members'] = $user->descendants()->exists();
+
             return inertia('Team/Index', $data);
         } catch (\Throwable $th) {
             report($th);

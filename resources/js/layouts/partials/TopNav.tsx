@@ -1,3 +1,4 @@
+import { AuthUser } from "@/types"
 import { Page, PageProps } from "@inertiajs/inertia"
 import { usePage } from "@inertiajs/inertia-react"
 import { AccountCircle, Logout } from "@mui/icons-material"
@@ -6,20 +7,13 @@ import { MouseEvent, useState } from "react"
 import route from "ziggy-js"
 
 interface Props extends PageProps {
-  auth_user: {
-    id: number,
-    name: string,
-    email: string,
-    role_name: string
-  }
+  auth_user: AuthUser
 }
 
-type IProps = Page<Props>
-
 const TopNav = () => {
-  const { auth_user } = usePage<IProps>().props
+  const { auth_user } = usePage<Page<Props>>().props
 
-  const [anchorEl, setAnchorEl] = useState<HTMLElement|null>(null)
+  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null)
   const open = Boolean(anchorEl)
   const handleClick = (event: MouseEvent<HTMLElement>) => {
     setAnchorEl(event.currentTarget)

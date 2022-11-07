@@ -5,12 +5,12 @@ import TopNav from './partials/TopNav'
 
 interface Props {
   children: ReactElement,
-  theme: string
+  theme: string,
 }
 
 const DefaultLayout = (props: Props) => {
   return (
-      <div className={`flex h-screen ${props.theme}`}>
+    <div className={`flex h-screen ${props.theme}`}>
       <Drawer variant="persistent" anchor="left" open={true} className="w-[230px] h-full overflow-hidden" sx={{ border: 0 }}>
         <SidebarMenu />
       </Drawer>
