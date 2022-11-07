@@ -35,12 +35,8 @@ class AuthServiceProvider extends ServiceProvider
             return $user->hasRole('Super Admin') ? true : null;
         });
 
-        if (app()->environment('local') && ! app()->runningInConsole()) {
-            if (env('SUPER_USER')) {
-                Auth::login(User::firstWhere('email', env('SUPER_USER')), true);
-            } else {
-                Auth::login(User::first(), true);
-            }
+        if (app()->environment('local') && ! app()->runningInConsole() && env('SUPER_USER')) {
+            Auth::login(User::firstWhere('email', env('SUPER_USER')), true);
         }
     }
 }
