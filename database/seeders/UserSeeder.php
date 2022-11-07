@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Tenant;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -30,10 +31,12 @@ class UserSeeder extends Seeder
         //     'password' => Hash::make('eric.san'),
         // ])->create()->assignRole($userAdminRole);
 
+        $tenant = Tenant::first();
         // Sales Director
         $salesDirectorRole = Role::firstWhere(['name' => 'Sales Director']);
         $salesDirectors = User::factory()
             ->count(5)
+            ->state(['tenant_id' => $tenant->id])
             ->hasAttached($salesDirectorRole)
             ->create();
 
@@ -42,6 +45,7 @@ class UserSeeder extends Seeder
             // Sales Managers
             User::factory()
                 ->count(5)
+                ->state(['tenant_id' => $tenant->id])
                 ->hasAttached($salesManagerRole)
                 ->for($salesDirector, 'parent')
                 ->create();
@@ -53,6 +57,7 @@ class UserSeeder extends Seeder
         foreach ($salesManagers as $salesManager) {
             User::factory()
                 ->count(5)
+                ->state(['tenant_id' => $tenant->id])
                 ->for($salesManager, 'parent')
                 ->hasAttached($salesRepresentativeRole)
                 ->create();

@@ -98,3 +98,19 @@ function actingAsSalesRep()
 
     return $salesRep;
 }
+
+function createStaff()
+{
+    $staffRole = Role::firstWhere(['name' => 'Staff']);
+
+    return User::factory()->hasAttached($staffRole)->create();
+}
+
+function actingAsStaff()
+{
+    $staff = createStaff();
+
+    actingAs($staff);
+
+    return $staff;
+}

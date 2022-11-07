@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\TeamController;
+use App\Http\Controllers\TenantController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -32,6 +33,8 @@ Route::group(['middleware' => 'auth'], function () {
         Route::delete('member/{member}', [TeamController::class, 'destroy'])->name('member.destroy');
         Route::get('member/{member}', [TeamController::class, 'memberOverview'])->can('view', 'member')->name('member.overview');
     });
+
+    Route::resource('tenants', TenantController::class);
 });
 
 // require __DIR__.'/auth.php';
