@@ -48,9 +48,9 @@ class TeamController extends Controller
             // What is Line Manager?
             // Just get all children and self for now.
             // Not sure if needs to get all descendents
-            $lineManagers = $user->childrenAndSelf;
+            $lineManagers = $user->childrenAndSelf()->select('id', 'first_name', 'last_name')->get();
 
-            $roles = Role::find([2, 3]);
+            $roles = Role::select('id', 'name')->find([2, 3]);
 
             return inertia('Team/MemberAdd', compact('lineManagers', 'roles'));
         } catch (\Throwable $th) {

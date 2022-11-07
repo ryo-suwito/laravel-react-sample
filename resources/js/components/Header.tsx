@@ -12,7 +12,7 @@ const Header = (props: Props) => {
   return (
     <div className="-mt-4 mx-8 flex items-center justify-start space-x-4">
       {props.backUrl ? <div>
-        <IconButton component="a" href={props.backUrl ?? '#'}>
+        <IconButton component="a" href={props.backUrl ?? '#'} className="text-black">
           <ArrowBack />
         </IconButton>
       </div> : undefined}
