@@ -57,7 +57,7 @@ test('Sales Director can add a sales manager to the team.', function () {
     ];
 
     $response = post(route('teams.member.save'), $payload);
-    $response->assertCreated();
+    $response->assertRedirect();
     $johnDoe = User::firstWhere('email', 'john.doe@example.com');
     assertEquals($role->id, $johnDoe->roles->value('id'));
 });
@@ -84,7 +84,7 @@ test('Sales Director can add a sales rep to the team and assign a different pers
     ];
 
     $response = post(route('teams.member.save'), $payload);
-    $response->assertCreated();
+    $response->assertRedirect();
     $johnDoe = User::firstWhere('email', 'john.doe@example.com');
     assertEquals($role->id, $johnDoe->roles->value('id'));
 });
@@ -138,7 +138,7 @@ test('Remove team member.', function () {
 
     expect($manager->parent_id)->ToBe($boss->id);
     $response = delete(route('teams.member.destroy', $manager));
-    $response->assertOk();
+    $response->assertRedirect();
     $manager->refresh();
     assertNull($manager->parent_id);
 });
