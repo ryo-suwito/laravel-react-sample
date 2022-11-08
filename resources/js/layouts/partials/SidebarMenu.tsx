@@ -12,7 +12,7 @@ const SidebarMenu = () => {
   const { auth_user } = usePage<Page<Props>>().props
 
   return (
-    <List className="w-full h-full bg-primary overflow-hidden">
+    <List className="w-full h-full bg-primary text-main-fg overflow-hidden">
       <ListItem disablePadding className="m-9 mb-10">
         <ListItemButton
           component="a"
@@ -31,12 +31,10 @@ const SidebarMenu = () => {
           className="flex items-center space-x-4 hover:bg-transparent hover:font-bold"
         >
           <div
-            className={`w-3 h-3 rounded-full ${route().current("dashboard.index") ? "bg-neutral" : "bg-white"
-              }`}
+            className={`w-3 h-3 rounded-full ${route().current("dashboard.index") ? "bg-main-fg" : "bg-main-bg"}`}
           ></div>
           <div
-            className={`text-lg ${route().current("dashboard.index") ? "font-bold" : ""
-              }`}
+            className={`text-lg ${route().current("dashboard.index") ? "font-bold" : ""}`}
           >
             Dashboard
           </div>
@@ -50,12 +48,10 @@ const SidebarMenu = () => {
           className="flex items-center space-x-4 hover:bg-transparent hover:font-bold"
         >
           <div
-            className={`w-3 h-3 rounded-full ${route().current("teams.*") ? "bg-neutral" : "bg-white"
-              }`}
+            className={`w-3 h-3 rounded-full ${route().current("teams.*") ? "bg-main-fg" : "bg-main-bg"}`}
           ></div>
           <div
-            className={`text-lg ${route().current("teams.*") ? "font-bold" : ""
-              }`}
+            className={`text-lg ${route().current("teams.*") ? "font-bold" : ""}`}
           >
             Team
           </div>

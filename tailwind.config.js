@@ -12,6 +12,8 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        'main-bg': "var(--color-bg)", // background
+        'main-fg': "var(--color-fg)", // foreground
         'primary': "var(--color-primary)",
         'secondary': "var(--color-secondary)",
         'success': "var(--color-success)",

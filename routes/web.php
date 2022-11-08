@@ -32,6 +32,11 @@ Route::group(['middleware' => 'auth'], function () {
         Route::post('member', [TeamController::class, 'saveMember'])->name('member.save');
         Route::delete('member/{member}', [TeamController::class, 'destroy'])->name('member.destroy');
         Route::get('member/{member}', [TeamController::class, 'memberOverview'])->can('view', 'member')->name('member.overview');
+        Route::get('member/{member}/dashboard', [TeamController::class, 'memberDashboard'])->can('view', 'member')->name('member.dashboard');
+        Route::get('member/{member}/sales-plan', [TeamController::class, 'memberSalesPlan'])->can('view', 'member')->name('member.sales_plan');
+        Route::get('member/{member}/performance', [TeamController::class, 'memberPerformance'])->can('view', 'member')->name('member.performance');
+        Route::get('member/{member}/team', [TeamController::class, 'memberTeam'])->can('view', 'member')->name('member.team');
+        Route::get('member/{member}/edit', [TeamController::class, 'editMember'])->can('view', 'member')->name('member.edit');
     });
 
     Route::resource('tenants', TenantController::class);

@@ -165,7 +165,7 @@ const Index = (props: Props) => {
               onRowClick={handleRowClick}
               disableColumnMenu
               hideFooter
-              sx={{ borderRadius: '10px' }}
+              className="bg-main-bg text-main-fg"
             />
           </div>
           <PaginationBar currentPage={currentPage} handleCurrentPage={handleCurrentPage} meta={pagination.meta} />

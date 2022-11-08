@@ -14,7 +14,54 @@
   &.no-border {
     fieldset {
       border: none;
-      border-radius: 10px;
+      border-radius: 0.375rem;
+    }
+    &.Mui-focused {
+      fieldset {
+        border: 2px solid black;
+      }
+    }
+  }
+  &.border-error {
+    fieldset {
+      border: 2px solid var(--color-error);
+      border-radius: 0.375rem;
+    }
+    &.Mui-focused {
+      fieldset {
+        border: 2px solid black;
+      }
+    }
+  }
+}
+
+.MuiTextField-root {
+  input, input:focus {
+    border: none;
+    outline: none;
+    box-shadow: none;
+    border-radius: 0.375rem;
+  }
+}
+
+.MuiAutocomplete-root {
+  &.no-border {
+    .MuiInputBase-root {
+      padding-top: 2px;
+      padding-bottom: 2px;
+      border-radius: 0.375rem;
+      background-color: rgb(229 231 235);
+      input {
+        background-color: rgb(229 231 235);
+      }
+      fieldset {
+        border: none;
+      }
+      &.Mui-focused {
+        fieldset {
+          border: 2px solid black;
+        }
+      }
     }
   }
 }

@@ -98,6 +98,7 @@ class User extends Authenticatable
             'id' => $this->id,
             'first_name' => $this->first_name,
             'last_name' => $this->last_name,
+            'name' => $this->name,
             'email' => $this->email,
             'role' => $this->role_name,
             'line_manager' => $this->line_manager_name,

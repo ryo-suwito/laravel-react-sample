@@ -30,6 +30,7 @@ class TeamController extends Controller
             $user = auth()->user();
             $members = $user->descendants()
                 ->search($request->get('query'))
+                ->orderBy('updated_at', 'desc')
                 ->paginate($request->get('limit', config('smt.page_limit')));
 
             return MemberResource::collection($members);
@@ -48,9 +49,9 @@ class TeamController extends Controller
             // What is Line Manager?
             // Just get all children and self for now.
             // Not sure if needs to get all descendents
-            $lineManagers = $user->childrenAndSelf;
+            $lineManagers = $user->childrenAndSelf()->select('id', 'first_name', 'last_name')->get();
 
-            $roles = Role::find([2, 3]);
+            $roles = Role::select('id', 'name')->find([2, 3]);
 
             return inertia('Team/MemberAdd', compact('lineManagers', 'roles'));
         } catch (\Throwable $th) {
@@ -95,6 +96,61 @@ class TeamController extends Controller
             $recent_activity = $member->recentActivity();
 
             return inertia('Team/MemberOverview', compact('personal_info', 'recent_activity'));
+        } catch (\Throwable $th) {
+            report($th);
+            abort(500);
+        }
+    }
+
+    public function memberDashboard(User $member)
+    {
+        try {
+            $data = [];
+            return inertia('Team/MemberDashboard', $data);
+        } catch (\Throwable $th) {
+            report($th);
+            abort(500);
+        }
+    }
+
+    public function memberSalesPlan(User $member)
+    {
+        try {
+            $data = [];
+            return inertia('Team/MemberSalesPlan', $data);
+        } catch (\Throwable $th) {
+            report($th);
+            abort(500);
+        }
+    }
+
+    public function memberPerformance(User $member)
+    {
+        try {
+            $data = [];
+            return inertia('Team/MemberPerformance', $data);
+        } catch (\Throwable $th) {
+            report($th);
+            abort(500);
+        }
+    }
+
+    public function memberTeam(User $member)
+    {
+        try {
+            $data = [];
+            return inertia('Team/MemberTeam', $data);
+        } catch (\Throwable $th) {
+            report($th);
+            abort(500);
+        }
+    }
+
+    public function editMember(User $member)
+    {
+        try {
+            $data = [];
+            return inertia('Team/MditMember', $data);
         } catch (\Throwable $th) {
             report($th);
             abort(500);
