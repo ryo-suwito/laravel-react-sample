@@ -80,7 +80,7 @@ const Index = (props: Props) => {
       sortable: false ,
       renderCell: (params: GridRenderCellParams) => (
         <div className="flex items-center justify-start space-x-1">
-          <EditIcon role={`edit-${params.row.id}`} />
+          <EditIcon role={`edit-${params.row.id}`} onClick={() => Inertia.visit(route('teams.member.edit', params.row.id))} />
           <DeleteIcon role={`delete-${params.row.id}`} onClick={(e) => confirmDelete(e, params.row)} />
         </div>
       ),
