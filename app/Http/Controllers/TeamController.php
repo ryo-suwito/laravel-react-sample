@@ -107,8 +107,8 @@ class TeamController extends Controller
     public function memberDashboard(User $member)
     {
         try {
-            $data = [];
-            return inertia('Team/MemberDashboard', $data);
+            $personal_info = $member->personalInfo();
+            return inertia('Team/MemberDashboard', compact('personal_info'));
         } catch (\Throwable $th) {
             report($th);
             abort(500);
