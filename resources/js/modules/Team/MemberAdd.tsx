@@ -43,9 +43,17 @@ const MemberAdd = (props) => {
         toast.error('Please review and update or remove all the invalid fields before submitting')
       }
     }
+    const onSuccess = (page) => {
+      if (page.props?.flash?.message) {
+        toast.success(page.props?.flash?.message)
+      } else if (page.props?.flash?.error) {
+        toast.error(page.props?.flash?.error)
+      }
+    }
     const options = {
       preserveScroll: true,
       onError: onError,
+      onSuccess: onSuccess,
     }
     form.post(route('teams.member.save'), options)
     setSubmit(false)
@@ -62,7 +70,7 @@ const MemberAdd = (props) => {
           <Grid container spacing={3}>
             <Grid item md={12}>
               <div className="w-32 h-32 bg-gray-200 rounded-2xl relative">
-                <div className="absolute -top-2 -right-2 w-8 h-8 bg-black rounded-full"></div>
+                <div className="absolute -top-2 -right-2 w-8 h-8 bg-main-fg rounded-full"></div>
               </div>
             </Grid>
             <Grid item md={6} xs={12}>
@@ -118,8 +126,8 @@ const MemberAdd = (props) => {
                   )}
                 /> */}
                 <Select size="small" displayEmpty fullWidth
-                  className="no-border"
-                  inputProps={{ className: `bg-gray-200 rounded-md border-2 border-${errors.line_manager ? 'error':'transparent'} focus:ring-2 focus:ring-black` }}
+                  className={`${errors.line_manager ? 'border-error' : 'no-border'}`}
+                  inputProps={{ className: `bg-gray-200 rounded-md` }}
                   value={lineManagerId}
                   onChange={e => setLineManagerId(e.target.value)}
                 >
@@ -134,8 +142,8 @@ const MemberAdd = (props) => {
               <div className="flex flex-col space-y-2">
                 <FormLabel>Organisation role</FormLabel>
                 <Select size="small" displayEmpty fullWidth
-                  className="no-border"
-                  inputProps={{ className: `bg-gray-200 rounded-md border-2 border-${errors.role ? 'error':'transparent'} focus:ring-2 focus:ring-black` }}
+                  className={`${errors.role ? 'border-error' : 'no-border'}`}
+                  inputProps={{ className: `bg-gray-200 rounded-md` }}
                   value={roleId}
                   onChange={e => setRoleId(e.target.value)}
                 >

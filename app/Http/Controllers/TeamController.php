@@ -30,6 +30,7 @@ class TeamController extends Controller
             $user = auth()->user();
             $members = $user->descendants()
                 ->search($request->get('query'))
+                ->orderBy('updated_at', 'desc')
                 ->paginate($request->get('limit', config('smt.page_limit')));
 
             return MemberResource::collection($members);

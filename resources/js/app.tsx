@@ -37,20 +37,20 @@ createInertiaApp({
             {InertiaPage}
             <Toaster
               position="bottom-right"
-              toastOptions={{
-                success: {
-                  style: {
-                    background: 'var(--color-success)',
-                    color: '#ffffff',
-                  },
-                },
-                error: {
-                  style: {
-                    background: 'var(--color-error)',
-                    color: '#ffffff',
-                  },
-                },
-              }}
+              // toastOptions={{
+              //   success: {
+              //     style: {
+              //       background: 'var(--color-success)',
+              //       color: '#ffffff',
+              //     },
+              //   },
+              //   error: {
+              //     style: {
+              //       background: 'var(--color-error)',
+              //       color: '#ffffff',
+              //     },
+              //   },
+              // }}
             />
           </DefaultLayout>
         )

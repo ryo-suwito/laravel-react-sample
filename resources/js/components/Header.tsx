@@ -1,3 +1,4 @@
+import { Inertia } from "@inertiajs/inertia"
 import { ArrowBack } from "@mui/icons-material"
 import { IconButton } from "@mui/material"
 import { ReactElement } from "react"
@@ -12,7 +13,10 @@ const Header = (props: Props) => {
   return (
     <div className="-mt-4 mx-8 flex items-center justify-start space-x-4">
       {props.backUrl ? <div>
-        <IconButton component="a" href={props.backUrl ?? '#'} className="text-black">
+        <IconButton
+          className="text-main-fg"
+          onClick={() => props.backUrl ? Inertia.visit(props.backUrl) : false}
+        >
           <ArrowBack />
         </IconButton>
       </div> : undefined}

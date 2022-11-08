@@ -56,7 +56,7 @@ class HandleInertiaRequests extends Middleware
             //         'location' => $request->url(),
             //     ]);
             // },
-            'theme' => fn () => config('color_theme'), // this value should comes from database.
+            'theme' => fn () => config('smt.color_theme'), // this value should comes from database.
             'flash' => [
                 'message' => fn () => $request->session()->get('message'),
                 'error' => fn () => $request->session()->get('error'),
