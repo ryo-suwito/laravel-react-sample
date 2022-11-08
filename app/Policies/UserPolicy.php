@@ -29,9 +29,10 @@ class UserPolicy
      */
     public function view(User $user, User $member)
     {
-        return $user->whereHas('descendants', function ($query) use ($member) {
-            $query->where('id', $member->id);
-        })->exists();
+        return true;
+        // return $user->whereHas('descendants', function ($query) use ($member) {
+        //     $query->where('id', $member->id);
+        // })->exists();
     }
 
     /**
