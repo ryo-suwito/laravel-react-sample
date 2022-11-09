@@ -10,7 +10,6 @@ import { Search } from "@mui/icons-material"
 import { Button, Toolbar } from "@mui/material"
 import { DataGrid, GridColDef,GridEventListener,GridRenderCellParams, GridRowParams } from "@mui/x-data-grid"
 import { ChangeEvent, KeyboardEvent, useState } from "react"
-import toast from "react-hot-toast"
 import route from "ziggy-js"
 import AddMemberButton from "./partials/AddMemberButton"
 
@@ -80,7 +79,7 @@ const Index = (props: Props) => {
       sortable: false ,
       renderCell: (params: GridRenderCellParams) => (
         <div className="flex items-center justify-start space-x-1">
-          <EditIcon role={`edit-${params.row.id}`} />
+          <EditIcon role={`edit-${params.row.id}`} onClick={() => Inertia.visit(route('teams.member.edit', params.row.id))} />
           <DeleteIcon role={`delete-${params.row.id}`} onClick={(e) => confirmDelete(e, params.row)} />
         </div>
       ),
