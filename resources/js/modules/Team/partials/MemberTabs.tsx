@@ -12,35 +12,35 @@ const MemberTabs = (props: Props) => {
       <div className="flex justify-between min-w-full px-[60px] border-b border-gray-200">
         <ul className="grow space-x-8 flex whitespace-nowrap">
           <li className="cursor-pointer">
-            <a className={`flex text-xl font-semibold pt-3 pb-2.5 border-b-2 -mb-px ${props.active=='overview'?'text-primary border-current':'text-gray-300 border-transparent'}`}
+            <a className={`flex text-xl font-semibold pt-3 pb-2.5 border-b-2 -mb-px ${props.active=='overview'?'text-primary border-current':'text-gray-400 border-transparent hover:border-gray-400'}`}
               onClick={() => Inertia.visit(route('teams.member.overview', props.personal_info.id))}
             >
               Overview
             </a>
           </li>
           <li className="cursor-pointer">
-            <a className={`flex text-xl font-semibold pt-3 pb-2.5 border-b-2 -mb-px text-gray-400 border-transparent hover:border-gray-400`}
+            <a className={`flex text-xl font-semibold pt-3 pb-2.5 border-b-2 -mb-px ${props.active=='dashboard'?'text-primary border-current':'text-gray-400 border-transparent hover:border-gray-400'}`}
               onClick={() => Inertia.visit(route('teams.member.dashboard', props.personal_info.id))}
             >
               Dashboard
             </a>
           </li>
           <li className="cursor-pointer">
-            <a className={`flex text-xl font-semibold pt-3 pb-2.5 border-b-2 -mb-px text-gray-400 border-transparent hover:border-gray-400`}
+            <a className={`flex text-xl font-semibold pt-3 pb-2.5 border-b-2 -mb-px ${props.active=='sales_plan'?'text-primary border-current':'text-gray-400 border-transparent hover:border-gray-400'}`}
               onClick={() => Inertia.visit(route('teams.member.sales_plan', props.personal_info.id))}
             >
               Sales Plan
             </a>
           </li>
           <li className="cursor-pointer">
-            <a className={`flex text-xl font-semibold pt-3 pb-2.5 border-b-2 -mb-px text-gray-400 border-transparent hover:border-gray-400`}
+            <a className={`flex text-xl font-semibold pt-3 pb-2.5 border-b-2 -mb-px ${props.active=='performance'?'text-primary border-current':'text-gray-400 border-transparent hover:border-gray-400'}`}
               onClick={() => Inertia.visit(route('teams.member.performance', props.personal_info.id))}
             >
               Performance
             </a>
           </li>
           <li className="cursor-pointer">
-            <a className={`flex text-xl font-semibold pt-3 pb-2.5 border-b-2 -mb-px text-gray-400 border-transparent hover:border-gray-400`}
+            <a className={`flex text-xl font-semibold pt-3 pb-2.5 border-b-2 -mb-px ${props.active=='team'?'text-primary border-current':'text-gray-400 border-transparent hover:border-gray-400'}`}
               onClick={() => Inertia.visit(route('teams.member.team', props.personal_info.id))}
             >
               Team
