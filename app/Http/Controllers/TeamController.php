@@ -118,8 +118,8 @@ class TeamController extends Controller
     public function memberSalesPlan(User $member)
     {
         try {
-            $data = [];
-            return inertia('Team/MemberSalesPlan', $data);
+            $personal_info = $member->personalInfo();
+            return inertia('Team/MemberSalesPlan', compact('personal_info'));
         } catch (\Throwable $th) {
             report($th);
             abort(500);
