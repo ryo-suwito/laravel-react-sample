@@ -56,9 +56,9 @@ const MemberAddEdit = (props) => {
       onSuccess: onSuccess,
     }
     if (props.is_edit) {
-      form.put(route('teams.member.update', props.data?.id ?? 0), options)
+      form.put(route('teams.update', props.data?.id ?? 0), options)
     } else {
-      form.post(route('teams.member.store'), options)
+      form.post(route('teams.store'), options)
     }
     setSubmit(false)
   }, [form, submit])
@@ -156,7 +156,7 @@ const MemberAddEdit = (props) => {
             <Grid item md={12} xs={12}>
               <div className="flex flex-col space-y-2">
                 <FormLabel>About</FormLabel>
-                <textarea className={`px-4 py-2 bg-gray-200 rounded-md border-0 ${errors.about ?'ring-2 ring-error':''} focus:ring-2 focus:ring-black`}
+                <textarea className={`px-4 py-2 bg-gray-200 rounded-md border-0 ${errors.about ? 'ring-2 ring-error' : ''} focus:ring-2 focus:ring-black`}
                   rows={2}
                   placeholder="Enter something about this member..."
                   value={about}

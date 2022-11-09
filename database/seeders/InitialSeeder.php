@@ -2,17 +2,16 @@
 
 namespace Database\Seeders;
 
+use App\Models\Role;
 use App\Models\Tenant;
 use App\Models\User;
 use Illuminate\Database\Seeder;
-use Spatie\Permission\Models\Role;
 
 class InitialSeeder extends Seeder
 {
     /**
-     * 
      * To be run on production
-     * 
+     *
      * Run the database seeds.
      *
      * @return void
@@ -20,11 +19,11 @@ class InitialSeeder extends Seeder
     public function run()
     {
         $tenant = Tenant::factory()->state([
-            'name' => '3S'
-        ])->create()->first();
+            'name' => '3S',
+        ])->create();
 
         // Staff
-        $staffRole = Role::firstWhere(['name' => 'Tenant Admin']);
+        $staffRole = Role::whereName(Role::TENANT_ADMIN)->first();
 
         User::factory()->state([
             'tenant_id' => $tenant->id,
@@ -45,6 +44,6 @@ class InitialSeeder extends Seeder
             'first_name' => 'Joseph',
             'last_name' => 'Dicdican',
             'email' => 'jdicdican@nerubia.com',
-        ])->create()->assignRole($staffRole);        
+        ])->create()->assignRole($staffRole);
     }
 }

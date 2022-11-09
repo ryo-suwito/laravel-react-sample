@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\MemberController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TenantController;
 use Illuminate\Support\Facades\Route;
@@ -25,19 +26,13 @@ Route::get('logout', [AuthController::class, 'logout'])->name('logout');
 Route::group(['middleware' => 'auth'], function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard.index');
 
-    Route::group(['prefix' => 'teams', 'as' => 'teams.', 'middleware' => ['can:access-teams']], function () {
-        Route::get('/', [TeamController::class, 'index'])->name('index');
-        Route::get('/listing', [TeamController::class, 'listing'])->name('listing');
-        Route::get('member/add', [TeamController::class, 'addMember'])->name('member.add');
-        Route::post('member', [TeamController::class, 'storeMember'])->name('member.store');
-        Route::delete('member/{member}', [TeamController::class, 'destroy'])->name('member.destroy');
-        Route::get('member/{member}', [TeamController::class, 'memberOverview'])->can('view', 'member')->name('member.overview');
-        Route::get('member/{member}/dashboard', [TeamController::class, 'memberDashboard'])->can('view', 'member')->name('member.dashboard');
-        Route::get('member/{member}/sales-plan', [TeamController::class, 'memberSalesPlan'])->can('view', 'member')->name('member.sales_plan');
-        Route::get('member/{member}/performance', [TeamController::class, 'memberPerformance'])->can('view', 'member')->name('member.performance');
-        Route::get('member/{member}/team', [TeamController::class, 'memberTeam'])->can('view', 'member')->name('member.team');
-        Route::get('member/{member}/edit', [TeamController::class, 'editMember'])->can('view', 'member')->name('member.edit');
-        Route::put('member/{member}', [TeamController::class, 'updateMember'])->can('view', 'member')->name('member.update');
+    Route::resource('teams', TeamController::class)->parameter('teams', 'member');
+
+    Route::group(['prefix' => 'teams', 'as' => 'teams.', 'middleware' => ['can:view,member']], function () {
+        Route::get('{member}/dashboard', [MemberController::class, 'dashboard'])->name('member.dashboard');
+        Route::get('{member}/sales-plan', [MemberController::class, 'salesPlan'])->name('member.sales_plan');
+        Route::get('{member}/performance', [MemberController::class, 'performance'])->name('member.performance');
+        Route::get('{member}/team', [MemberController::class, 'team'])->name('member.team');
     });
 
     Route::resource('tenants', TenantController::class);

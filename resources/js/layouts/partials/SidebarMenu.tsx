@@ -1,3 +1,4 @@
+import { Permission } from "@/enums";
 import { AuthUser } from "@/types";
 import { Page, PageProps } from "@inertiajs/inertia";
 import { usePage } from "@inertiajs/inertia-react";
@@ -40,7 +41,7 @@ const SidebarMenu = () => {
           </div>
         </ListItemButton>
       </ListItem>
-      {auth_user.can['access-teams'] && <ListItem disablePadding>
+      {auth_user.can[Permission.LIST_USERS] && <ListItem disablePadding>
         <ListItemButton
           component="a"
           href={route("teams.index")}
