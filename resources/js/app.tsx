@@ -54,23 +54,7 @@ createInertiaApp({
         return (
           <DefaultLayout {...InertiaPage.props}>
             {InertiaPage}
-            <Toaster
-              position="bottom-right"
-              // toastOptions={{
-              //   success: {
-              //     style: {
-              //       background: 'var(--color-success)',
-              //       color: '#ffffff',
-              //     },
-              //   },
-              //   error: {
-              //     style: {
-              //       background: 'var(--color-error)',
-              //       color: '#ffffff',
-              //     },
-              //   },
-              // }}
-            />
+            <Toaster position="bottom-right" />
           </DefaultLayout>
         )
       }

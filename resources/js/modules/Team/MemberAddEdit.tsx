@@ -58,7 +58,7 @@ const MemberAddEdit = (props) => {
     if (props.is_edit) {
       form.put(route('teams.member.update', props.data?.id ?? 0), options)
     } else {
-      form.post(route('teams.member.save'), options)
+      form.post(route('teams.member.store'), options)
     }
     setSubmit(false)
   }, [form, submit])
