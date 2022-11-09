@@ -21,6 +21,7 @@ class RoleAndPermissionSeeder extends Seeder
         // create roles.
         Role::create(['name' => 'Super Admin'])->givePermissionTo(Permission::all());
         Role::create(['name' => 'Staff'])->givePermissionTo(Permission::all());
+        Role::create(['name' => 'Tenant Admin'])->givePermissionTo(['access-teams']);
         Role::create(['name' => 'Sales Director'])->givePermissionTo(['access-teams']);
         Role::create(['name' => 'Sales Manager'])->givePermissionTo(['access-teams']);
         Role::create(['name' => 'Sales Representative']);
