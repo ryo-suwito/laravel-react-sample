@@ -8,7 +8,7 @@ import usePagination from "@/hooks/usePagination"
 import { Inertia } from "@inertiajs/inertia"
 import { Search } from "@mui/icons-material"
 import { Button, Toolbar } from "@mui/material"
-import { DataGrid, GridColDef,GridEventListener,GridRenderCellParams, GridRowParams } from "@mui/x-data-grid"
+import { DataGrid, GridColDef, GridEventListener, GridRenderCellParams, GridRowParams } from "@mui/x-data-grid"
 import { ChangeEvent, KeyboardEvent, useState } from "react"
 import route from "ziggy-js"
 import AddMemberButton from "./partials/AddMemberButton"
@@ -26,7 +26,7 @@ const Index = (props: Props) => {
       renderCell: (params: GridRenderCellParams) => (
         <div className="flex items-center justify-start space-x-3">
           <div className="w-8 h-8 bg-gray-300 text-sm font-medium text-primary rounded-full flex items-center justify-center">
-            {String(params.row.name).substring(0,2).toUpperCase()}
+            {String(params.row.name).substring(0, 2).toUpperCase()}
           </div>
           <div className="font-medium">{params.row.name}</div>
         </div>
@@ -76,10 +76,10 @@ const Index = (props: Props) => {
       field: 'action',
       headerName: '',
       width: 120,
-      sortable: false ,
+      sortable: false,
       renderCell: (params: GridRenderCellParams) => (
         <div className="flex items-center justify-start space-x-1">
-          <EditIcon role={`edit-${params.row.id}`} onClick={() => Inertia.visit(route('teams.member.edit', params.row.id))} />
+          <EditIcon role={`edit-${params.row.id}`} onClick={() => Inertia.visit(route('teams.edit', params.row.id))} />
           <DeleteIcon role={`delete-${params.row.id}`} onClick={(e) => confirmDelete(e, params.row)} />
         </div>
       ),
@@ -95,14 +95,14 @@ const Index = (props: Props) => {
     handleSearch,
     loading: loadingPagination,
     handleRefresh,
-  } = usePagination({ routeName: 'teams.listing' })
+  } = usePagination({ routeName: 'teams.index' })
 
   // search
   const [searchQuery, setSearchQuery] = useState('')
   const triggerSearch = () => handleSearch(searchQuery)
 
   const handleRowClick: GridEventListener<'rowClick'> = (params: GridRowParams) => {
-    Inertia.visit(route('teams.member.overview', params.row.id))
+    Inertia.visit(route('teams.show', params.row.id))
   }
 
   const {
@@ -112,7 +112,7 @@ const Index = (props: Props) => {
     confirmDelete,
     cancelDelete,
     confirmedDelete,
-  } = useConfirmDeletes({ routeName: 'teams.member.destroy', cbSuccess: handleRefresh })
+  } = useConfirmDeletes({ routeName: 'teams.destroy', cbSuccess: handleRefresh })
 
   return (
     <>

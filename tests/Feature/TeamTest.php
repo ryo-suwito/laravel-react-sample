@@ -5,6 +5,7 @@ use App\Models\User;
 use Inertia\Testing\AssertableInertia;
 use function Pest\Laravel\delete;
 use function Pest\Laravel\get;
+use function Pest\Laravel\getJson;
 use function Pest\Laravel\post;
 use function PHPUnit\Framework\assertEquals;
 use function PHPUnit\Framework\assertNull;
@@ -18,7 +19,7 @@ test('Sales Director can view team listing page.', function () {
     $response->assertOk();
     $response->assertInertia(fn (AssertableInertia $page) => $page->component('Team/Index'));
 
-    $response = get(route('teams.listing'));
+    $response = getJson(route('teams.index'));
     $response->assertOk();
     $response->assertJsonCount(3, 'data');
 });
@@ -31,22 +32,22 @@ test('Sales manager can view team listing page.', function () {
     $response->assertOk();
     $response->assertInertia(fn (AssertableInertia $page) => $page->component('Team/Index'));
 
-    $response = get(route('teams.listing'));
+    $response = getJson(route('teams.index'));
     $response->assertOk();
     $response->assertJsonCount(2, 'data');
 });
 
 test('Sales Director can add a sales manager to the team.', function () {
     $salesDirector = actingAsSalesDirector();
-    $response = get(route('teams.member.add'));
+    $response = get(route('teams.create'));
     $response->assertOk();
     $response->assertInertia(
-        fn (AssertableInertia $page) => $page->component('Team/MemberAdd')
-            ->has('lineManagers')
+        fn (AssertableInertia $page) => $page->component('Team/MemberAddEdit')
+            ->has('line_managers')
             ->has('roles')
     );
 
-    $role = Role::firstWhere(['name' => 'Sales Manager']);
+    $role = Role::whereName(Role::SALES_MANAGER)->first();
     $payload = [
         'about' => 'Text...',
         'role' => $role->id,
@@ -56,8 +57,8 @@ test('Sales Director can add a sales manager to the team.', function () {
         'line_manager' => $salesDirector->id,
     ];
 
-    $response = post(route('teams.member.save'), $payload);
-    $response->assertCreated();
+    $response = post(route('teams.store'), $payload);
+    $response->assertRedirect();
     $johnDoe = User::firstWhere('email', 'john.doe@example.com');
     assertEquals($role->id, $johnDoe->roles->value('id'));
 });
@@ -65,15 +66,15 @@ test('Sales Director can add a sales manager to the team.', function () {
 test('Sales Director can add a sales rep to the team and assign a different person as his/her line manager.', function () {
     $salesDirector = actingAsSalesDirector();
     $salesManager = createSalesManager($salesDirector);
-    $response = get(route('teams.member.add'));
+    $response = get(route('teams.create'));
     $response->assertOk();
     $response->assertInertia(
-        fn (AssertableInertia $page) => $page->component('Team/MemberAdd')
-            ->has('lineManagers')
+        fn (AssertableInertia $page) => $page->component('Team/MemberAddEdit')
+            ->has('line_managers')
             ->has('roles')
     );
 
-    $role = Role::firstWhere(['name' => 'Sales Representative']);
+    $role = Role::whereName(Role::SALES_REP)->first();
     $payload = [
         'about' => 'Text...',
         'role' => $role->id,
@@ -83,8 +84,8 @@ test('Sales Director can add a sales rep to the team and assign a different pers
         'line_manager' => $salesManager->id,
     ];
 
-    $response = post(route('teams.member.save'), $payload);
-    $response->assertCreated();
+    $response = post(route('teams.store'), $payload);
+    $response->assertRedirect();
     $johnDoe = User::firstWhere('email', 'john.doe@example.com');
     assertEquals($role->id, $johnDoe->roles->value('id'));
 });
@@ -93,7 +94,7 @@ test('Sales director can view team member info.', function () {
     $boss = actingAsSalesDirector();
     $manager = createSalesManager($boss);
 
-    $response = get(route('teams.member.overview', $manager));
+    $response = get(route('teams.show', $manager));
     $response->assertOk();
     $response->assertInertia(
         fn (AssertableInertia $page) => $page->component('Team/MemberOverview')
@@ -106,7 +107,7 @@ test('Sales manager can view team member info.', function () {
     $boss = actingAsSalesManager();
     $salesRep = createSalesRep($boss);
 
-    $response = get(route('teams.member.overview', $salesRep));
+    $response = get(route('teams.show', $salesRep));
     $response->assertOk();
     $response->assertInertia(
         fn (AssertableInertia $page) => $page->component('Team/MemberOverview')
@@ -120,7 +121,7 @@ test('Sales manager cannot view member who is not under him.', function () {
     $boss = actingAsSalesManager();
     $salesRep = createSalesRep();
 
-    $response = get(route('teams.member.overview', $salesRep));
+    $response = get(route('teams.show', $salesRep));
     $response->assertForbidden();
 });
 
@@ -128,8 +129,8 @@ test('Sales Rep do not have access to Team', function () {
     $salesRep = actingAsSalesRep();
 
     get(route('teams.index'))->assertForbidden();
-    get(route('teams.member.add'))->assertForbidden();
-    get(route('teams.member.overview', $salesRep))->assertForbidden();
+    get(route('teams.create'))->assertForbidden();
+    get(route('teams.show', $salesRep))->assertForbidden();
 });
 
 test('Remove team member.', function () {
@@ -137,8 +138,32 @@ test('Remove team member.', function () {
     $manager = createSalesManager($boss);
 
     expect($manager->parent_id)->ToBe($boss->id);
-    $response = delete(route('teams.member.destroy', $manager));
-    $response->assertOk();
+    $response = delete(route('teams.destroy', $manager));
+    $response->assertRedirect();
     $manager->refresh();
     assertNull($manager->parent_id);
+});
+
+test('Sales manager can view team member dashboard.', function () {
+    $boss = actingAsSalesManager();
+    $member = createSalesRep($boss);
+    get(route('teams.member.dashboard', $member))->assertOk();
+});
+
+test('Sales manager can view team member performance.', function () {
+    $boss = actingAsSalesManager();
+    $member = createSalesRep($boss);
+    get(route('teams.member.performance', $member))->assertOk();
+});
+
+test('Sales manager can view team member sales plan.', function () {
+    $boss = actingAsSalesManager();
+    $member = createSalesRep($boss);
+    get(route('teams.member.sales_plan', $member))->assertOk();
+});
+
+test('Sales director can view team member team.', function () {
+    $boss = actingAsSalesDirector();
+    $member = createSalesManager($boss);
+    get(route('teams.member.team', $member))->assertOk();
 });

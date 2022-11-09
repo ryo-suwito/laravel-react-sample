@@ -16,12 +16,10 @@ abstract class TestCase extends BaseTestCase
         parent::setUp();
 
         $this->withoutVite();
-
+        app(\Spatie\Permission\PermissionRegistrar::class)->registerPermissions();
         Event::listen(MigrationsEnded::class, function () {
             $this->artisan('db:seed', ['--class' => RoleAndPermissionSeeder::class]);
             app(\Spatie\Permission\PermissionRegistrar::class)->forgetCachedPermissions();
         });
-
-        app(\Spatie\Permission\PermissionRegistrar::class)->registerPermissions();
     }
 }
