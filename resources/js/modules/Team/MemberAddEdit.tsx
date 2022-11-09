@@ -1,21 +1,21 @@
+import FormField from "@/components/FormField"
 import Header from "@/components/Header"
 import { Errors } from "@inertiajs/inertia"
 import { useForm } from "@inertiajs/inertia-react"
 import {
   Button, FormHelperText, FormLabel, Grid, MenuItem, Select,
-  // Autocomplete, TextField,
 } from "@mui/material"
 import { useEffect, useState } from "react"
 import toast from "react-hot-toast"
 import route from "ziggy-js"
 
-const MemberAdd = (props) => {
-  const [firstName, setFirstName] = useState('')
-  const [lastName, setLastName] = useState('')
-  const [email, setEmail] = useState('')
-  const [lineManagerId, setLineManagerId] = useState('')
-  const [roleId, setRoleId] = useState('')
-  const [about, setAbout] = useState('')
+const MemberAddEdit = (props) => {
+  const [firstName, setFirstName] = useState(props.data?.first_name ?? '')
+  const [lastName, setLastName] = useState(props.data?.last_name ?? '')
+  const [email, setEmail] = useState(props.data?.email ?? '')
+  const [lineManagerId, setLineManagerId] = useState(props.data?.line_manager_id ?? '')
+  const [roleId, setRoleId] = useState(props.data?.role_id ?? '')
+  const [about, setAbout] = useState(props.data?.about ?? '')
 
   const [submit, setSubmit] = useState(false)
   const form = useForm()
@@ -55,14 +55,18 @@ const MemberAdd = (props) => {
       onError: onError,
       onSuccess: onSuccess,
     }
-    form.post(route('teams.member.save'), options)
+    if (props.is_edit) {
+      form.put(route('teams.member.update', props.data?.id ?? 0), options)
+    } else {
+      form.post(route('teams.member.store'), options)
+    }
     setSubmit(false)
   }, [form, submit])
 
   return (
     <>
       <Header
-        title={<div className="text-[31px] font-bold">{'Add Member'}</div>}
+        title={<div className="text-[31px] font-bold">{props.is_edit ? 'Edit Member' : 'Add Member'}</div>}
         backUrl={route('teams.index')}
       />
       <div className="mx-8 mt-10 mb-5 space-y-5">
@@ -74,44 +78,38 @@ const MemberAdd = (props) => {
               </div>
             </Grid>
             <Grid item md={6} xs={12}>
-              <div className="flex flex-col space-y-2">
-                <FormLabel>First name</FormLabel>
-                <input className={`px-4 py-2 bg-gray-200 rounded-md border-2 border-${errors.first_name ? 'error':'transparent'}`}
-                  placeholder="Enter first name"
-                  value={firstName}
-                  onChange={e => setFirstName(e.target.value)}
-                />
-                {errors.first_name ? <FormHelperText error>{errors.first_name}</FormHelperText> : undefined}
-              </div>
+              <FormField
+                label={'First name'}
+                placeholder={'Enter first name'}
+                value={firstName}
+                onChange={setFirstName}
+                error={errors.first_name}
+              />
             </Grid>
             <Grid item md={6} xs={12}>
-              <div className="flex flex-col space-y-2">
-                <FormLabel>Last name</FormLabel>
-                <input className={`px-4 py-2 bg-gray-200 rounded-md border-2 border-${errors.last_name ? 'error':'transparent'}`}
-                  placeholder="Enter last name"
-                  value={lastName}
-                  onChange={e => setLastName(e.target.value)}
-                />
-                {errors.last_name ? <FormHelperText error>{errors.last_name}</FormHelperText> : undefined}
-              </div>
+              <FormField
+                label={'Last name'}
+                placeholder={'Enter last name'}
+                value={lastName}
+                onChange={setLastName}
+                error={errors.last_name}
+              />
             </Grid>
             <Grid item md={12} xs={12}>
-              <div className="flex flex-col space-y-2">
-                <FormLabel>Email</FormLabel>
-                <input className={`px-4 py-2 bg-gray-200 rounded-md border-2 border-${errors.email ? 'error':'transparent'}`}
-                  placeholder="Enter email"
-                  value={email}
-                  onChange={e => setEmail(e.target.value)}
-                />
-                {errors.email ? <FormHelperText error>{errors.email}</FormHelperText> : undefined}
-              </div>
+              <FormField
+                label={'Email'}
+                placeholder={'Enter email'}
+                value={email}
+                onChange={setEmail}
+                error={errors.email}
+              />
             </Grid>
             <Grid item md={6} xs={12}>
               <div className="flex flex-col space-y-2">
                 <FormLabel>Line Manager</FormLabel>
                 {/* <Autocomplete
                   className="no-border"
-                  options={props.lineManagers}
+                  options={props.line_managers}
                   autoHighlight
                   getOptionLabel={(option) => option.name}
                   renderOption={(props, option) => (
@@ -132,7 +130,7 @@ const MemberAdd = (props) => {
                   onChange={e => setLineManagerId(e.target.value)}
                 >
                   <MenuItem disabled value="">Select line manager</MenuItem>
-                  {props.lineManagers.map(row => <MenuItem key={row.id} value={row.id}>{row.name}</MenuItem>)}
+                  {props.line_managers.map(row => <MenuItem key={row.id} value={row.id}>{row.name}</MenuItem>)}
                 </Select>
                 {errors.line_manager ? <FormHelperText error>{errors.line_manager}</FormHelperText> : undefined}
               </div>
@@ -146,6 +144,7 @@ const MemberAdd = (props) => {
                   inputProps={{ className: `bg-gray-200 rounded-md` }}
                   value={roleId}
                   onChange={e => setRoleId(e.target.value)}
+                  disabled={props.is_edit}
                 >
                   <MenuItem disabled value="">Select role</MenuItem>
                   {props.roles.map(row => <MenuItem key={row.id} value={row.id}>{row.name}</MenuItem>)}
@@ -184,4 +183,4 @@ const MemberAdd = (props) => {
   )
 }
 
-export default MemberAdd
+export default MemberAddEdit

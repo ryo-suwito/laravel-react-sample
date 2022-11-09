@@ -75,7 +75,7 @@ const MemberOverview = (props) => {
                   </Grid>
                   <Grid item md={12}>
                     <FormLabel>Type of Activity</FormLabel>
-                    <div className="font-medium">{props.recent_activity.activity_plan}</div>
+                    <div className="font-medium">{props.recent_activity.activity_type}</div>
                   </Grid>
                   <Grid item md={12}>
                     <FormLabel>Date</FormLabel>

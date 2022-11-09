@@ -49,20 +49,20 @@ class TeamController extends Controller
             // What is Line Manager?
             // Just get all children and self for now.
             // Not sure if needs to get all descendents
-            $lineManagers = $user->childrenAndSelf()->select('id', 'first_name', 'last_name')->get();
+            $line_managers = $user->childrenAndSelf()->select('id', 'first_name', 'last_name')->get();
 
-            // TODO: need to avoid ID. It's not fixed.
-            $roles = Role::select('id', 'name')->find([5, 6]);
-            // $roles = Role::select('id', 'name')->whereIn('name', ['Sales Manager','Sales Representative']);
+            $roles = Role::select('id', 'name')->whereIn('name', ['Sales Director','Sales Manager','Sales Representative'])->get();
 
-            return inertia('Team/MemberAdd', compact('lineManagers', 'roles'));
+            $is_edit = false;
+
+            return inertia('Team/MemberAddEdit', compact('line_managers', 'roles', 'is_edit'));
         } catch (\Throwable $th) {
             report($th);
             abort(500);
         }
     }
 
-    public function saveMember()
+    public function storeMember()
     {
         $data = request()->validate([
             'about' => 'string',
@@ -107,8 +107,8 @@ class TeamController extends Controller
     public function memberDashboard(User $member)
     {
         try {
-            $data = [];
-            return inertia('Team/MemberDashboard', $data);
+            $personal_info = $member->personalInfo();
+            return inertia('Team/MemberDashboard', compact('personal_info'));
         } catch (\Throwable $th) {
             report($th);
             abort(500);
@@ -152,10 +152,58 @@ class TeamController extends Controller
     {
         try {
             $data = [];
-            return inertia('Team/MditMember', $data);
+            $user = auth()->user();
+
+            // Get Line Manager.
+            // What is Line Manager?
+            // Just get all children and self for now.
+            // Not sure if needs to get all descendents
+            $line_managers = $user->childrenAndSelf()->select('id', 'first_name', 'last_name')->get();
+
+            $roles = Role::select('id', 'name')->whereIn('name', ['Sales Director','Sales Manager','Sales Representative'])->get();
+
+            $data = [
+                'id' => $member->id,
+                'first_name' => $member->first_name,
+                'last_name' => $member->last_name,
+                'email' => $member->email,
+                'line_manager_id' => $member->parent_id,
+                'role_id' => $member->roles->value('id'),
+                'about' => $member->about,
+            ];
+
+            $is_edit = true;
+
+            return inertia('Team/MemberAddEdit', compact('line_managers', 'roles', 'data', 'is_edit'));
         } catch (\Throwable $th) {
             report($th);
             abort(500);
+        }
+    }
+
+    public function updateMember(User $member)
+    {
+        $data = request()->validate([
+            'about' => 'string',
+            'first_name' => 'required|string',
+            'last_name' => 'required|string',
+            'email' => 'bail|required|unique:App\Models\User,email,'.$member->id.'|max:191',
+            'line_manager' => 'required|integer',
+        ]);
+
+        try {
+            $member->about = $data['about'];
+            $member->first_name = $data['first_name'];
+            $member->last_name = $data['last_name'];
+            $member->email = $data['email'];
+            $member->parent_id = $data['line_manager'];
+            $member->status = 1;
+            $member->save();
+
+            return redirect()->route('teams.index')->with('message', 'Member updated');
+        } catch (\Throwable $th) {
+            report($th);
+            return back()->with('error', config('system-text.error'));
         }
     }
 

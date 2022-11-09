@@ -16,6 +16,25 @@ import { PageProps } from '@inertiajs/inertia';
 import { Toaster } from 'react-hot-toast';
 import DefaultLayout from './layouts/DefaultLayout';
 
+import {
+  Chart as ChartJS,
+  CategoryScale,
+  LinearScale,
+  BarElement,
+  Title,
+  Tooltip,
+  Legend,
+} from 'chart.js'
+
+ChartJS.register(
+  CategoryScale,
+  LinearScale,
+  BarElement,
+  Title,
+  Tooltip,
+  Legend
+)
+
 const appName = window.document.getElementsByTagName('title')[0]?.innerText || 'SMT';
 
 interface BackendInertiaProps extends PageProps {
@@ -35,23 +54,7 @@ createInertiaApp({
         return (
           <DefaultLayout {...InertiaPage.props}>
             {InertiaPage}
-            <Toaster
-              position="bottom-right"
-              // toastOptions={{
-              //   success: {
-              //     style: {
-              //       background: 'var(--color-success)',
-              //       color: '#ffffff',
-              //     },
-              //   },
-              //   error: {
-              //     style: {
-              //       background: 'var(--color-error)',
-              //       color: '#ffffff',
-              //     },
-              //   },
-              // }}
-            />
+            <Toaster position="bottom-right" />
           </DefaultLayout>
         )
       }
