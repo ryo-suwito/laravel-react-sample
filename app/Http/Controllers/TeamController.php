@@ -51,9 +51,7 @@ class TeamController extends Controller
             // Not sure if needs to get all descendents
             $line_managers = $user->childrenAndSelf()->select('id', 'first_name', 'last_name')->get();
 
-            // TODO: need to avoid ID. It's not fixed.
-            $roles = Role::select('id', 'name')->find([5, 6]);
-            // $roles = Role::select('id', 'name')->whereIn('name', ['Sales Manager','Sales Representative']);
+            $roles = Role::select('id', 'name')->whereIn('name', ['Sales Director','Sales Manager','Sales Representative'])->get();
 
             $is_edit = false;
 
@@ -162,7 +160,7 @@ class TeamController extends Controller
             // Not sure if needs to get all descendents
             $line_managers = $user->childrenAndSelf()->select('id', 'first_name', 'last_name')->get();
 
-            $roles = Role::select('id', 'name')->find([2, 3]);
+            $roles = Role::select('id', 'name')->whereIn('name', ['Sales Director','Sales Manager','Sales Representative'])->get();
 
             $data = [
                 'id' => $member->id,
