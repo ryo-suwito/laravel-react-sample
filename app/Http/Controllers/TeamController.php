@@ -168,7 +168,7 @@ class TeamController extends Controller
                 'last_name' => $member->last_name,
                 'email' => $member->email,
                 'line_manager_id' => $member->parent_id,
-                'role_id' => null, //$member->role_id,
+                'role_id' => $member->roles->value('id'),
                 'about' => $member->about,
             ];
 
@@ -185,7 +185,6 @@ class TeamController extends Controller
     {
         $data = request()->validate([
             'about' => 'string',
-            'role' => 'required|integer',
             'first_name' => 'required|string',
             'last_name' => 'required|string',
             'email' => 'bail|required|unique:App\Models\User,email,'.$member->id.'|max:191',
@@ -200,7 +199,6 @@ class TeamController extends Controller
             $member->parent_id = $data['line_manager'];
             $member->status = 1;
             $member->save();
-            $member->assignRole(Role::find($data['role']));
 
             return redirect()->route('teams.index')->with('message', 'Member updated');
         } catch (\Throwable $th) {

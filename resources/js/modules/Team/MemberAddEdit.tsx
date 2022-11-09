@@ -144,6 +144,7 @@ const MemberAddEdit = (props) => {
                   inputProps={{ className: `bg-gray-200 rounded-md` }}
                   value={roleId}
                   onChange={e => setRoleId(e.target.value)}
+                  disabled={props.is_edit}
                 >
                   <MenuItem disabled value="">Select role</MenuItem>
                   {props.roles.map(row => <MenuItem key={row.id} value={row.id}>{row.name}</MenuItem>)}
