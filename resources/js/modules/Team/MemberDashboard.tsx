@@ -1,5 +1,6 @@
 import BarChart from "@/components/charts/BarChart"
 import Header from "@/components/Header"
+import TabPills from "@/components/TabPills"
 import { Chip, Grid } from "@mui/material"
 import route from "ziggy-js"
 import MemberTabs from "./partials/MemberTabs"
@@ -140,10 +141,7 @@ const MemberDashboard = (props) => {
                 <div className="flex items-center justify-between space-x-4">
                   <div className="text-2xl font-semibold">Other Objectives</div>
                   <div>
-                    <ul className="flex items-center rounded-xl bg-main-bg text-main-fg border border-gray-300 cursor-pointer">
-                      <li className="text-center bg-secondary rounded-xl text-main-bg px-8 py-2">Competence</li>
-                      <li className="text-center px-8 py-2">Energy</li>
-                    </ul>
+                    <TabPills tabs={{'competence':'Competence', 'energy':'Energy'}} />
                   </div>
                 </div>
                 <div className="w-full">
@@ -159,11 +157,7 @@ const MemberDashboard = (props) => {
                 <div className="flex items-center justify-between space-x-4">
                   <div className="text-2xl font-semibold">Performance review</div>
                   <div>
-                    <ul className="flex items-center rounded-xl bg-main-bg text-main-fg border border-gray-300 cursor-pointer">
-                      <li className="text-center bg-secondary rounded-xl text-main-bg px-8 py-2">Results</li>
-                      <li className="text-center px-8 py-2">Activity</li>
-                      <li className="text-center px-8 py-2">Outstanding</li>
-                    </ul>
+                    <TabPills tabs={{'results':'Results', 'activity':'Activity', 'outstanding':'Outstanding'}} />
                   </div>
                 </div>
                 <div className="w-full px-10 py-8 space-y-1">

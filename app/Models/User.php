@@ -105,6 +105,9 @@ class User extends Authenticatable
             'status' => $this->status ? 'Active' : 'Suspend',
             'last_seen' => $this->last_seen ? now()->diffForHumans($this->last_seen) : '-',
             'about' => $this->about ?? '',
+            'is_sales_director' => $this->role_name == 'Sales Director',
+            'is_sales_manager' => $this->role_name == 'Sales Manager',
+            'is_sales_rep' => $this->role_name == 'Sales Representative',
         ];
     }
 }
