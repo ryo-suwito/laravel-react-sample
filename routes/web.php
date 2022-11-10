@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MemberController;
+use App\Http\Controllers\SalesPlanTemplateController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TenantController;
 use Illuminate\Support\Facades\Route;
@@ -36,6 +37,8 @@ Route::group(['middleware' => 'auth'], function () {
     });
 
     Route::resource('tenants', TenantController::class);
+
+    Route::resource('sales-plan-templates', SalesPlanTemplateController::class)->only(['index', 'create', 'show']);
 });
 
 // require __DIR__.'/auth.php';

@@ -1,16 +1,19 @@
-import { Permission } from "@/enums";
-import { AuthUser } from "@/types";
 import { Page, PageProps } from "@inertiajs/inertia";
 import { usePage } from "@inertiajs/inertia-react";
 import { List, ListItem, ListItemButton } from "@mui/material";
 import route from "ziggy-js";
 
 interface Props extends PageProps {
-  auth_user: AuthUser
+  // auth_user: AuthUser,
+  menu_items: {
+    id: string,
+    active: boolean,
+    url: string,
+  }[],
 }
 
 const SidebarMenu = () => {
-  const { auth_user } = usePage<Page<Props>>().props
+  const { menu_items } = usePage<Page<Props>>().props
 
   return (
     <List className="w-full h-full bg-primary text-main-fg overflow-hidden">
@@ -24,40 +27,22 @@ const SidebarMenu = () => {
           <div className="text-[44px] text-nuetral-light font-bold">LOGO</div>
         </ListItemButton>
       </ListItem>
-      <ListItem disablePadding>
+      {menu_items.map(menu => (<ListItem key={menu.id} disablePadding>
         <ListItemButton
           component="a"
-          href={route("dashboard.index")}
+          href={menu.url}
           disableRipple
-          className="flex items-center space-x-4 hover:bg-transparent hover:font-bold"
+          className={`flex items-center space-x-4 rounded-lg`}
         >
-          <div
-            className={`w-3 h-3 rounded-full ${route().current("dashboard.index") ? "bg-main-fg" : "bg-main-bg"}`}
-          ></div>
-          <div
-            className={`text-lg ${route().current("dashboard.index") ? "font-bold" : ""}`}
-          >
-            Dashboard
+          <div className={[
+            'w-3 h-3 rounded-full',
+            menu.active ? 'bg-main-fg' : 'bg-main-bg'
+          ].join(' ')}></div>
+          <div className={`text-lg ${menu.active ? 'font-bold' : ''}`}>
+            {menu.id}
           </div>
         </ListItemButton>
-      </ListItem>
-      {auth_user.can[Permission.LIST_USERS] && <ListItem disablePadding>
-        <ListItemButton
-          component="a"
-          href={route("teams.index")}
-          disableRipple
-          className="flex items-center space-x-4 hover:bg-transparent hover:font-bold"
-        >
-          <div
-            className={`w-3 h-3 rounded-full ${route().current("teams.*") ? "bg-main-fg" : "bg-main-bg"}`}
-          ></div>
-          <div
-            className={`text-lg ${route().current("teams.*") ? "font-bold" : ""}`}
-          >
-            Team
-          </div>
-        </ListItemButton>
-      </ListItem>}
+      </ListItem>))}
     </List>
   );
 };
