@@ -17,7 +17,7 @@ class SalesPlanUserFactory extends Factory
     public function definition()
     {
         return [
-            //
+            // 'assigned_date',
         ];
     }
 }

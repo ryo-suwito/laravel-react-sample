@@ -36,8 +36,8 @@ class AuthServiceProvider extends ServiceProvider
         //     return $user->hasRole(Role::STAFF) ? true : null;
         // });
 
-        // Auth::login(User::first(), true);
         if (app()->environment('local') && ! app()->runningInConsole() && env('SUPER_USER')) {
+            // dd(User::firstWhere('email', env('SUPER_USER'))->roles);
             Auth::login(User::firstWhere('email', env('SUPER_USER')), true);
         }
     }

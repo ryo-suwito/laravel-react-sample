@@ -8,4 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 class SalesPlan extends Model
 {
     use HasFactory;
+
+    public function salesTemplate()
+    {
+        return $this->belongsTo(SalesTemplate::class);
+    }
 }

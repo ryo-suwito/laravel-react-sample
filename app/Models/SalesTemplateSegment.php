@@ -8,4 +8,16 @@ use Illuminate\Database\Eloquent\Model;
 class SalesTemplateSegment extends Model
 {
     use HasFactory;
+
+    /**
+     * The attributes that aren't mass assignable.
+     *
+     * @var array
+     */
+    protected $guarded = [];
+
+    public function salesTemplate()
+    {
+        return $this->belongsTo(SalesTemplate::class);
+    }
 }

@@ -2,7 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\SalesPlan;
+use App\Models\SalesTemplate;
 use Illuminate\Database\Seeder;
 
 class SalesPlanSeeder extends Seeder
@@ -14,6 +15,15 @@ class SalesPlanSeeder extends Seeder
      */
     public function run()
     {
-        //
+        if (app()->environment('production')) {
+            return;
+        }
+        foreach (SalesTemplate::get() as $salesTemplate) {
+            SalesPlan::factory()
+                ->for($salesTemplate)
+                ->sequence(fn ($sequence) => ['name' => 'Sales Plan 202'.$sequence->index + 1])
+                ->count(2)
+                ->create();
+        }
     }
 }

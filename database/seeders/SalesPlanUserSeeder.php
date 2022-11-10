@@ -2,7 +2,9 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\SalesPlan;
+use App\Models\SalesPlanUser;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 
 class SalesPlanUserSeeder extends Seeder
@@ -14,6 +16,18 @@ class SalesPlanUserSeeder extends Seeder
      */
     public function run()
     {
-        //
+        if (app()->environment('production')) {
+            return;
+        }
+        foreach (SalesPlan::get() as $salesPlan) {
+            foreach (User::get() as $user) {
+                SalesPlanUser::create([
+                    'sales_plan_id' => $salesPlan->id,
+                    'user_id' => $user->id,
+                    'assigned_date' => now(),
+                    'status' => SalesPlanUser::STATUS_DRAFT,
+                ]);
+            }
+        }
     }
 }
