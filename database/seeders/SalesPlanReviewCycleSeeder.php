@@ -14,6 +14,10 @@ class SalesPlanReviewCycleSeeder extends Seeder
      */
     public function run()
     {
+        if (app()->environment('production')) {
+            return;
+        }
+
         $reviewCycles = ['Weekly', 'Monthly', 'Bi-Monthly', 'Quarterly', 'Annually', 'Half-Yearly'];
         foreach ($reviewCycles as $reviewCycle) {
             SalesPlanReviewCycle::create(['title' => $reviewCycle]);

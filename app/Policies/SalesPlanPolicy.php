@@ -2,6 +2,8 @@
 
 namespace App\Policies;
 
+use App\Models\Permission;
+use App\Models\Role;
 use App\Models\SalesPlan;
 use App\Models\User;
 use Illuminate\Auth\Access\HandlesAuthorization;
@@ -9,6 +11,13 @@ use Illuminate\Auth\Access\HandlesAuthorization;
 class SalesPlanPolicy
 {
     use HandlesAuthorization;
+
+    public function before(User $user)
+    {
+        if ($user->hasRole(Role::STAFF)) {
+            return true;
+        }
+    }
 
     /**
      * Determine whether the user can view any models.
@@ -18,7 +27,7 @@ class SalesPlanPolicy
      */
     public function viewAny(User $user)
     {
-        //
+        // return $user->can(Permission::PUBLISH_SALES_PLAN);
     }
 
     /**
@@ -30,7 +39,6 @@ class SalesPlanPolicy
      */
     public function view(User $user, SalesPlan $salesPlan)
     {
-        //
     }
 
     /**

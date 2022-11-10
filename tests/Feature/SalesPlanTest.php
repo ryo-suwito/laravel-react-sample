@@ -1,7 +1,5 @@
 <?php
 
-test('example', function () {
-    $response = $this->get('/');
-
-    $response->assertStatus(200);
-});
+test('Sales director can create sales plan.', function () {
+    actingAsSalesDirector();
+})->skip();

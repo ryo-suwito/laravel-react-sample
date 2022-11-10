@@ -8,6 +8,11 @@ use App\Models\SalesPlan;
 
 class SalesPlanController extends Controller
 {
+    public function __construct()
+    {
+        $this->authorizeResource(SalesPlan::class);
+    }
+
     /**
      * Display a listing of the resource.
      *
@@ -82,5 +87,14 @@ class SalesPlanController extends Controller
     public function destroy(SalesPlan $salesPlan)
     {
         //
+    }
+
+    public function publish(SalesPlan $salesPlan)
+    {
+        try {
+            $salesPlan->publish();
+        } catch (\Throwable $th) {
+            //throw $th;
+        }
     }
 }

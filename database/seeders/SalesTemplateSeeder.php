@@ -2,10 +2,9 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
-class SalesPlanTemplateSegmentSeeder extends Seeder
+class SalesTemplateSeeder extends Seeder
 {
     /**
      * Run the database seeds.
@@ -14,6 +13,8 @@ class SalesPlanTemplateSegmentSeeder extends Seeder
      */
     public function run()
     {
-        //
+        if (app()->environment('production')) {
+            return;
+        }
     }
 }

@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\StoreSalesPlanTemplateRequest;
-use App\Http\Requests\UpdateSalesPlanTemplateRequest;
-use App\Models\SalesPlanTemplate;
+use App\Http\Requests\StoreSalesTemplateRequest;
+use App\Http\Requests\UpdateSalesTemplateRequest;
+use App\Models\SalesTemplate;
 
-class SalesPlanTemplateController extends Controller
+class SalesTemplateController extends Controller
 {
     /**
      * Create the controller instance.
@@ -15,7 +15,7 @@ class SalesPlanTemplateController extends Controller
      */
     public function __construct()
     {
-        $this->authorizeResource(SalesPlanTemplate::class, 'sales-plan-templates');
+        $this->authorizeResource(SalesTemplate::class);
     }
 
     /**
@@ -41,15 +41,18 @@ class SalesPlanTemplateController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \App\Http\Requests\StoreSalesPlanTemplateRequest  $request
+     * @param  \App\Http\Requests\StoreSalesTemplateRequest  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(StoreSalesPlanTemplateRequest $request)
+    public function store(StoreSalesTemplateRequest $request)
     {
         $data = $request->validated();
 
         try {
-            SalesPlanTemplate::create($data);
+            SalesTemplate::create([
+                ...$data,
+                'tenant_id' => getTenantId(),
+            ]);
 
             return response()->created();
         } catch (\Throwable $th) {
@@ -61,10 +64,10 @@ class SalesPlanTemplateController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  \App\Models\SalesPlanTemplate  $salesPlanTemplate
+     * @param  \App\Models\SalesTemplate  $salesTemplate
      * @return \Illuminate\Http\Response
      */
-    public function show(SalesPlanTemplate $salesPlanTemplate)
+    public function show(SalesTemplate $salesTemplate)
     {
         //
     }
@@ -72,10 +75,10 @@ class SalesPlanTemplateController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\Models\SalesPlanTemplate  $salesPlanTemplate
+     * @param  \App\Models\SalesTemplate  $salesTemplate
      * @return \Illuminate\Http\Response
      */
-    public function edit(SalesPlanTemplate $salesPlanTemplate)
+    public function edit(SalesTemplate $salesTemplate)
     {
         //
     }
@@ -83,23 +86,21 @@ class SalesPlanTemplateController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \App\Http\Requests\UpdateSalesPlanTemplateRequest  $request
-     * @param  \App\Models\SalesPlanTemplate  $salesPlanTemplate
+     * @param  \App\Http\Requests\UpdateSalesTemplateRequest  $request
+     * @param  \App\Models\SalesTemplate  $salesTemplate
      * @return \Illuminate\Http\Response
      */
-    public function update(UpdateSalesPlanTemplateRequest $request, SalesPlanTemplate $salesPlanTemplate)
+    public function update(UpdateSalesTemplateRequest $request, SalesTemplate $salesTemplate)
     {
-        //
     }
 
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Models\SalesPlanTemplate  $salesPlanTemplate
+     * @param  \App\Models\SalesTemplate  $salesTemplate
      * @return \Illuminate\Http\Response
      */
-    public function destroy(SalesPlanTemplate $salesPlanTemplate)
+    public function destroy(SalesTemplate $salesTemplate)
     {
-        //
     }
 }

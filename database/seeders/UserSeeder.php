@@ -16,8 +16,10 @@ class UserSeeder extends Seeder
      */
     public function run()
     {
-        // reset cached roles and permissions
-        app(\Spatie\Permission\PermissionRegistrar::class)->forgetCachedPermissions();
+        if (app()->environment('production')) {
+            return;
+        }
+
         $tenant = Tenant::first();
         // Sales Director
         $salesDirectorRole = Role::whereName(Role::SALES_DIRECTOR)->first();

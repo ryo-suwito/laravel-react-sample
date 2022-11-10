@@ -7,4 +7,17 @@ return [
         'from' => env('APP_FROM_EMAIL', 'noreply@smtemail.se'),
         'support' => env('APP_SUPPORT_EMAIL', 'support@smtemail.se'),
     ],
+    'review_cycles' => [
+        1 => 'Weekly',
+        2 => 'Monthly',
+        3 => 'Bi-Monthly',
+        4 => 'Quarterly',
+        5 => 'Annually',
+        6 => 'Half-Yearly',
+    ],
+    'sales_plan_status' => [
+        1 => 'Drafted',
+        2 => 'Pending Approval',
+        3 => 'Approved',
+    ],
 ];

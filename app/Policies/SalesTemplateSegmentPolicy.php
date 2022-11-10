@@ -2,11 +2,11 @@
 
 namespace App\Policies;
 
-use App\Models\SalesPlanTemplateSegment;
+use App\Models\SalesTemplateSegment;
 use App\Models\User;
 use Illuminate\Auth\Access\HandlesAuthorization;
 
-class SalesPlanTemplateSegmentPolicy
+class SalesTemplateSegmentPolicy
 {
     use HandlesAuthorization;
 
@@ -25,10 +25,10 @@ class SalesPlanTemplateSegmentPolicy
      * Determine whether the user can view the model.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\SalesPlanTemplateSegment  $salesPlanTemplateSegment
+     * @param  \App\Models\SalesTemplateSegment  $SalesTemplateSegment
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function view(User $user, SalesPlanTemplateSegment $salesPlanTemplateSegment)
+    public function view(User $user, SalesTemplateSegment $SalesTemplateSegment)
     {
         //
     }
@@ -48,10 +48,10 @@ class SalesPlanTemplateSegmentPolicy
      * Determine whether the user can update the model.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\SalesPlanTemplateSegment  $salesPlanTemplateSegment
+     * @param  \App\Models\SalesTemplateSegment  $SalesTemplateSegment
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function update(User $user, SalesPlanTemplateSegment $salesPlanTemplateSegment)
+    public function update(User $user, SalesTemplateSegment $SalesTemplateSegment)
     {
         //
     }
@@ -60,10 +60,10 @@ class SalesPlanTemplateSegmentPolicy
      * Determine whether the user can delete the model.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\SalesPlanTemplateSegment  $salesPlanTemplateSegment
+     * @param  \App\Models\SalesTemplateSegment  $SalesTemplateSegment
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function delete(User $user, SalesPlanTemplateSegment $salesPlanTemplateSegment)
+    public function delete(User $user, SalesTemplateSegment $SalesTemplateSegment)
     {
         //
     }
@@ -72,10 +72,10 @@ class SalesPlanTemplateSegmentPolicy
      * Determine whether the user can restore the model.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\SalesPlanTemplateSegment  $salesPlanTemplateSegment
+     * @param  \App\Models\SalesTemplateSegment  $SalesTemplateSegment
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function restore(User $user, SalesPlanTemplateSegment $salesPlanTemplateSegment)
+    public function restore(User $user, SalesTemplateSegment $SalesTemplateSegment)
     {
         //
     }
@@ -84,10 +84,10 @@ class SalesPlanTemplateSegmentPolicy
      * Determine whether the user can permanently delete the model.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\SalesPlanTemplateSegment  $salesPlanTemplateSegment
+     * @param  \App\Models\SalesTemplateSegment  $SalesTemplateSegment
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function forceDelete(User $user, SalesPlanTemplateSegment $salesPlanTemplateSegment)
+    public function forceDelete(User $user, SalesTemplateSegment $SalesTemplateSegment)
     {
         //
     }

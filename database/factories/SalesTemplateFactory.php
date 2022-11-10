@@ -2,12 +2,13 @@
 
 namespace Database\Factories;
 
+use App\Models\Tenant;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\SalesPlanTemplate>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\SalesTemplate>
  */
-class SalesPlanTemplateFactory extends Factory
+class SalesTemplateFactory extends Factory
 {
     /**
      * Define the model's default state.
@@ -17,7 +18,8 @@ class SalesPlanTemplateFactory extends Factory
     public function definition()
     {
         return [
-            //
+            'name' => fake()->text(),
+            'tenant_id' => Tenant::factory(),
         ];
     }
 }

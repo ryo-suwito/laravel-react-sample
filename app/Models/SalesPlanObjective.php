@@ -8,4 +8,14 @@ use Illuminate\Database\Eloquent\Model;
 class SalesPlanObjective extends Model
 {
     use HasFactory;
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function salesPlan()
+    {
+        return $this->belongsTo(SalesPlan::class);
+    }
 }

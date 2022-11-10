@@ -5,9 +5,9 @@ namespace Database\Factories;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\SalesPlanTemplateSegment>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\SalesTemplateSegment>
  */
-class SalesPlanTemplateSegmentFactory extends Factory
+class SalesTemplateSegmentFactory extends Factory
 {
     /**
      * Define the model's default state.

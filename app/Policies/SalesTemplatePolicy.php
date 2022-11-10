@@ -2,13 +2,22 @@
 
 namespace App\Policies;
 
-use App\Models\SalesPlanTemplate;
+use App\Models\Permission;
+use App\Models\Role;
+use App\Models\SalesTemplate;
 use App\Models\User;
 use Illuminate\Auth\Access\HandlesAuthorization;
 
-class SalesPlanTemplatePolicy
+class SalesTemplatePolicy
 {
     use HandlesAuthorization;
+
+    public function before(User $user)
+    {
+        if ($user->hasRole(Role::STAFF)) {
+            return true;
+        }
+    }
 
     /**
      * Determine whether the user can view any models.
@@ -18,19 +27,19 @@ class SalesPlanTemplatePolicy
      */
     public function viewAny(User $user)
     {
-        //
+        return $user->can(Permission::MANAGE_SALES_TEMPLATE);
     }
 
     /**
      * Determine whether the user can view the model.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\SalesPlanTemplate  $salesPlanTemplate
+     * @param  \App\Models\SalesTemplate  $SalesTemplate
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function view(User $user, SalesPlanTemplate $salesPlanTemplate)
+    public function view(User $user, SalesTemplate $SalesTemplate)
     {
-        return $user->hasRole('Sales Director') && $user->id === $salesPlanTemplate->user_id;
+        return $user->hasRole(Role::SALES_DIRECTOR) && $user->tenant_id === $SalesTemplate->tenant_id;
     }
 
     /**
@@ -41,54 +50,54 @@ class SalesPlanTemplatePolicy
      */
     public function create(User $user)
     {
-        return $user->hasRole('Sales Director');
+        return $user->hasRole(Role::SALES_DIRECTOR);
     }
 
     /**
      * Determine whether the user can update the model.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\SalesPlanTemplate  $salesPlanTemplate
+     * @param  \App\Models\SalesTemplate  $SalesTemplate
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function update(User $user, SalesPlanTemplate $salesPlanTemplate)
+    public function update(User $user, SalesTemplate $SalesTemplate)
     {
-        return $user->hasRole('Sales Director') && $user->id === $salesPlanTemplate->user_id;
+        return $user->hasRole(Role::SALES_DIRECTOR) && $user->tenant_id === $SalesTemplate->tenant_id;
     }
 
     /**
      * Determine whether the user can delete the model.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\SalesPlanTemplate  $salesPlanTemplate
+     * @param  \App\Models\SalesTemplate  $SalesTemplate
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function delete(User $user, SalesPlanTemplate $salesPlanTemplate)
+    public function delete(User $user, SalesTemplate $SalesTemplate)
     {
-        return $user->hasRole('Sales Director') && $user->id === $salesPlanTemplate->user_id;
+        return $user->hasRole(Role::SALES_DIRECTOR) && $user->tenant_id === $SalesTemplate->tenant_id;
     }
 
     /**
      * Determine whether the user can restore the model.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\SalesPlanTemplate  $salesPlanTemplate
+     * @param  \App\Models\SalesTemplate  $SalesTemplate
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function restore(User $user, SalesPlanTemplate $salesPlanTemplate)
+    public function restore(User $user, SalesTemplate $SalesTemplate)
     {
-        return $user->hasRole('Sales Director') && $user->id === $salesPlanTemplate->user_id;
+        return false;
     }
 
     /**
      * Determine whether the user can permanently delete the model.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\SalesPlanTemplate  $salesPlanTemplate
+     * @param  \App\Models\SalesTemplate  $SalesTemplate
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function forceDelete(User $user, SalesPlanTemplate $salesPlanTemplate)
+    public function forceDelete(User $user, SalesTemplate $SalesTemplate)
     {
-        return $user->hasRole('Sales Director') && $user->id === $salesPlanTemplate->user_id;
+        return false;
     }
 }

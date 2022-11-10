@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\SalesTemplate;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -13,12 +14,12 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('sales_plan_template_segments', function (Blueprint $table) {
+        Schema::create('sales_template_segments', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('sales_plan_template_id');
+            $table->foreignIdFor(SalesTemplate::class)->constrained()->cascadeOnDelete()->cascadeOnUpdate();
             $table->string('name');
-            $table->boolean('row')->default(0);
-            $table->boolean('column')->default(0);
+            $table->boolean('vertical')->default(0);
+            $table->boolean('horizontal')->default(0);
             $table->timestamps();
         });
     }
@@ -30,6 +31,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('sales_plan_template_segments');
+        Schema::dropIfExists('sales_template_segments');
     }
 };

@@ -3,6 +3,8 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MemberController;
+use App\Http\Controllers\SalesPlanController;
+use App\Http\Controllers\SalesTemplateController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TenantController;
 use Illuminate\Support\Facades\Route;
@@ -35,7 +37,8 @@ Route::group(['middleware' => 'auth'], function () {
         Route::get('{member}/team', [MemberController::class, 'team'])->name('member.team');
     });
 
-    Route::resource('sales-plan-templates', 'SalesPlanTemplateController');
+    Route::resource('sales-templates', SalesTemplateController::class);
+    Route::resource('sales-plans', SalesPlanController::class);
     Route::resource('tenants', TenantController::class);
 });
 
