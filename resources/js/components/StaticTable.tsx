@@ -23,7 +23,7 @@ const StaticTable = (props: Props) => {
         <thead>
           <tr>
             {props.columns.map(col => (
-              <th key={col.field}
+              <th key={`${col.field}-${Math.random()}`}
                 className={[
                   'bg-gray-200 px-6 py-3 border-2 border-gray-200 border-r-0 last:border-r-2 border-b-main-bg first:rounded-tl-xl last:rounded-tr-xl',
                   col.headerClassName ?? '',
@@ -36,10 +36,10 @@ const StaticTable = (props: Props) => {
         </thead>
         <tbody>
           {props.data.map((row, rowIndex) => (
-            <tr key={row.id}>
+            <tr key={`${rowIndex}-${Math.random()}`}>
               {props.columns.map((col, colIndex) => (
                 <td
-                  key={`${rowIndex}-${colIndex}`}
+                  key={`${rowIndex}-${colIndex}-${Math.random()}`}
                   className={[
                     'px-6 py-3 border-2 first:border-l-2 last:border-r-2 ',
                     _borderType == 'line' ? 'border-t-0 border-x-0 ' : 'border-t-0 border-r-0 ',
