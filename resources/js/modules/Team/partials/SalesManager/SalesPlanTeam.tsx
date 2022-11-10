@@ -16,18 +16,18 @@ const SalesPlanTeam = () => {
             </Select>
           </div>
         </Grid>
-        <Grid item md={6}>
+        <Grid item lg={6} md={12}>
           <div className="text-2xl mb-3">Targets (All)</div>
           <TotalSalesTable />
         </Grid>
-        <Grid item md={6}>
+        <Grid item lg={6} md={12}>
           <div className="text-2xl mb-3">Activity</div>
           <ActivityTable />
         </Grid>
         <Grid item md={12}>
           <div className="text-2xl">Breakdown</div>
         </Grid>
-        <Grid item md={6}>
+        <Grid item lg={6} md={12}>
           <StaticTable
             columns={[
               { field: 'id', header: '', fieldClassName: 'bg-blue-light border-gray-200', headerClassName: 'font-normal' },
@@ -43,7 +43,7 @@ const SalesPlanTeam = () => {
             ]}
           />
         </Grid>
-        <Grid item md={6}>
+        <Grid item lg={6} md={12}>
           <StaticTable
             columns={[
               { field: 'id', header: '', fieldClassName: 'bg-blue-light border-gray-200', headerClassName: 'font-normal' },

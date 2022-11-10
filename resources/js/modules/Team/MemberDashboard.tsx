@@ -89,30 +89,32 @@ const MemberDashboard = (props) => {
         )}
         backUrl={route('teams.index')}
       />
-      <div className="w-full overflow-hidden">
-        <MemberTabs active="dashboard" personal_info={props.personal_info} />
-        <div className="mx-11 mb-4">
+      <Grid container>
+        <Grid item md={12}>
+          <MemberTabs active="dashboard" personal_info={props.personal_info} />
+        </Grid>
+        <Grid item md={12} className="mx-10 my-4">
           <Grid container spacing={3}>
-            <Grid item md={3}>
+            <Grid item lg={3} md={6}>
               <div className="w-full bg-gray-100 rounded-2xl px-10 py-8 flex flex-col items-start justify-start space-y-1">
                 <div className="text-3xl font-bold">12</div>
                 <div className="text-lg">Team Members</div>
               </div>
             </Grid>
-            <Grid item md={3}>
+            <Grid item lg={3} md={6}>
               <div className="w-full bg-gray-100 rounded-2xl px-10 py-8 flex flex-col items-start justify-start space-y-1">
                 <div className="text-3xl font-bold">123</div>
                 <div className="text-lg">Platform usage</div>
               </div>
             </Grid>
-            <Grid item md={4}>
+            <Grid item lg={4} md={12}>
               <div className="w-full bg-gray-100 rounded-2xl px-10 py-8 flex flex-col items-start justify-start space-y-1">
                 <div className="text-3xl font-bold">79%</div>
                 <div className="text-lg">Sales Manager Activity Performed</div>
               </div>
             </Grid>
-            <Grid item md={2}></Grid>
-            <Grid item md={7}>
+            <Grid item lg={2} md={12}></Grid>
+            <Grid item lg={7} md={12}>
               <div className="min-h-[400px] bg-gray-100 rounded-3xl p-6 flex flex-col space-y-4">
                 <div className="flex items-center justify-between space-x-4">
                   <div className="text-2xl font-semibold">Activity Performance</div>
@@ -125,7 +127,7 @@ const MemberDashboard = (props) => {
                 </div>
               </div>
             </Grid>
-            <Grid item md={5}>
+            <Grid item lg={5} md={12}>
               <div className="min-h-[400px] bg-gray-100 rounded-3xl p-6 flex flex-col space-y-6">
                 <div className="flex items-center justify-between space-x-4">
                   <div className="text-2xl font-semibold">Sales Target</div>
@@ -136,7 +138,7 @@ const MemberDashboard = (props) => {
                 </div>
               </div>
             </Grid>
-            <Grid item md={6}>
+            <Grid item lg={6} md={12}>
               <div className="min-h-[400px] bg-gray-100 rounded-3xl p-6 flex flex-col space-y-4">
                 <div className="flex items-center justify-between space-x-4">
                   <div className="text-2xl font-semibold">Other Objectives</div>
@@ -152,7 +154,7 @@ const MemberDashboard = (props) => {
                 </div>
               </div>
             </Grid>
-            <Grid item md={6}>
+            <Grid item lg={6} md={12}>
               <div className="min-h-[400px] bg-gray-100 rounded-3xl p-6 flex flex-col space-y-4">
                 <div className="flex items-center justify-between space-x-4">
                   <div className="text-2xl font-semibold">Performance review</div>
@@ -224,7 +226,7 @@ const MemberDashboard = (props) => {
               </div>
             </Grid>
 
-            <Grid item md={8}>
+            <Grid item lg={8} md={12}>
               <table className="w-full border-separate border-spacing-0 bg-main-bg rounded-xl overflow-hidden text-left">
                 <thead>
                   <tr>
@@ -268,7 +270,7 @@ const MemberDashboard = (props) => {
                 </tbody>
               </table>
             </Grid>
-            <Grid item md={4}>
+            <Grid item lg={4} md={12}>
             <table className="w-full border-separate border-spacing-0 bg-main-bg rounded-xl overflow-hidden text-left">
                 <thead>
                   <tr>
@@ -301,8 +303,8 @@ const MemberDashboard = (props) => {
               </table>
             </Grid>
           </Grid>
-        </div>
-      </div>
+        </Grid>
+      </Grid>
     </>
   )
 }

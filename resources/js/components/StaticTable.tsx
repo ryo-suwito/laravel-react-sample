@@ -15,17 +15,18 @@ const StaticTable = (props: Props) => {
   const _borderType = props.borderType ?? 'grid'
 
   return (
-    <div className="space-y-1">
+    <div className="w-full flex flex-col space-y-1 max-w-full overflow-x-auto">
       {props.header ? (
-        <div className="bg-gray-200 rounded-lg px-4 py-2 text-center text-xl font-medium">{props.header}</div>
+        <div className="w-full bg-gray-200 rounded-lg px-4 py-2 text-center text-xl font-medium">{props.header}</div>
       ) : undefined}
-      <table className="w-full border-separate border-spacing-0 overflow-hidden bg-main-bg rounded-lg text-main-fg text-left">
+      <table className="table-fixed w-full border-separate border-spacing-0 overflow-hidden bg-main-bg rounded-lg text-base text-main-fg text-left">
         <thead>
           <tr>
             {props.columns.map(col => (
               <th key={`${col.field}-${Math.random()}`}
                 className={[
                   'bg-gray-200 px-6 py-3 border-2 border-gray-200 border-r-0 last:border-r-2 border-b-main-bg first:rounded-tl-xl last:rounded-tr-xl',
+                  'truncate text-ellipsis overflow-hidden',
                   col.headerClassName ?? '',
                 ].join(' ')}
               >
