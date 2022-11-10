@@ -4,12 +4,12 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
-class SalesPlanTemplateController extends Controller
+class SalesTemplateController extends Controller
 {
     public function index()
     {
         try {
-            return inertia('SalesPlanTemplate/Index');
+            return inertia('SalesTemplate/Index');
         } catch (\Throwable $th) {
             report($th);
             abort(500);
@@ -19,20 +19,35 @@ class SalesPlanTemplateController extends Controller
     public function create()
     {
         try {
-            return inertia('SalesPlanTemplate/SalesPlanTemplateAdd');
+            return inertia('SalesTemplate/SalesTemplateAdd');
         } catch (\Throwable $th) {
             report($th);
             abort(500);
         }
     }
 
-    public function show($sales_plan_template)
+    public function store()
+    {
+
+    }
+
+    public function show($sales_template)
     {
         try {
-            return inertia('SalesPlanTemplate/SalesPlanTemplateView');
+            return inertia('SalesTemplate/SalesTemplateView');
         } catch (\Throwable $th) {
             report($th);
             abort(500);
         }
+    }
+
+    public function edit($sales_template)
+    {
+
+    }
+
+    public function destroy($sales_template)
+    {
+
     }
 }

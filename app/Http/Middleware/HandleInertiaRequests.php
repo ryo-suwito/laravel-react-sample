@@ -57,32 +57,6 @@ class HandleInertiaRequests extends Middleware
                 'error' => fn () => $request->session()->get('error'),
                 'warning' => fn () => $request->session()->get('warning'),
             ],
-            'menu_items' => $this->getMenuItems($request),
         ]);
-    }
-
-    private function getMenuItems($request)
-    {
-        if (auth()->check()) {
-            return collect([
-                true ? [
-                    'id' => 'Dashboard',
-                    'active' => $request->route()->named('dashboard.index'),
-                    'url' => route('dashboard.index'),
-                ] : null,
-                $request->user()->can(Permission::LIST_USERS) ? [
-                    'id' => 'Teams',
-                    'active' => $request->route()->named('teams.*'),
-                    'url' => route('teams.index'),
-                ] : null,
-                true ? [
-                    'id' => 'Sales Plan',
-                    'active' => $request->route()->named('sales-plan-templates.*'),
-                    'url' => route('sales-plan-templates.index'),
-                ] : null,
-            ])->filter(fn($item) => $item != null)->toArray();
-        }
-
-        return [];
     }
 }
