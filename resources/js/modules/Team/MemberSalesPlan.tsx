@@ -6,8 +6,9 @@ import { useState, } from "react"
 import MemberTabs from "./partials/MemberTabs"
 import SMSalesPlanTeam from "./partials/SalesManager/SalesPlanTeam"
 import SMSalesPlanProfile from "./partials/SalesManager/SalesPlanProfile"
+import SRSalesPlanProfile from "./partials/SalesRep/SalesPlanProfile"
 
-const MemberSalesPlan = ({ personal_info, ...props }) => {
+const MemberSalesPlan = ({ personal_info }) => {
   const [activeTab, setActiveTab] = useState('team')
 
   return (
@@ -26,24 +27,21 @@ const MemberSalesPlan = ({ personal_info, ...props }) => {
         <MemberTabs active="sales_plan" personal_info={personal_info} />
         <div className="mx-11 mb-4">
           <Grid container spacing={3}>
-            <Grid item md={12}>
-              <div className="flex items-center justify-start space-x-6">
-                <div className="text-2xl">Sales Plan</div>
-                <div>
-                  <TabPills tabs={{'team': 'Team', 'profile': 'Profile'}} onSelect={(tab) => setActiveTab(tab)} />
-                </div>
-              </div>
-            </Grid>
-            <Grid item md={12} className="transition duration-150 ease">
-              {activeTab == 'team' ? (
-                <div>
-                  {personal_info.is_sales_manager ? <SMSalesPlanTeam /> : undefined}
-                </div>
-              ) : (
-                <div>
-                  {personal_info.is_sales_manager ? <SMSalesPlanProfile /> : undefined}
-                </div>
-              )}
+            <Grid item md={12} className="transition duration-150 ease space-y-8">
+              {personal_info.is_sales_manager ? (
+                <>
+                  <div className="flex items-center justify-start space-x-6">
+                    <div className="text-2xl">Sales Plan</div>
+                    <div>
+                      <TabPills tabs={{'team': 'Team', 'profile': 'Profile'}} onSelect={(tab) => setActiveTab(tab)} />
+                    </div>
+                  </div>
+                  <div>
+                    {activeTab == 'team' ? <SMSalesPlanTeam  /> : <SMSalesPlanProfile />}
+                  </div>
+                </>
+              ) : undefined}
+              {personal_info.is_sales_rep ? (<SRSalesPlanProfile />) : undefined}
             </Grid>
           </Grid>
         </div>

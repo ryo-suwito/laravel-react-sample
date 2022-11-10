@@ -71,6 +71,27 @@ class User extends Authenticatable
         );
     }
 
+    public function isSalesDirector(): Attribute
+    {
+        return new Attribute(
+            get: fn () => $this->role_name == 'Sales Director',
+        );
+    }
+
+    public function isSalesManager(): Attribute
+    {
+        return new Attribute(
+            get: fn () => $this->role_name == 'Sales Manager',
+        );
+    }
+
+    public function isSalesRep(): Attribute
+    {
+        return new Attribute(
+            get: fn () => $this->role_name == 'Sales Representative',
+        );
+    }
+
     public function scopeSearch($query, $search)
     {
         if ($search) {
@@ -106,9 +127,9 @@ class User extends Authenticatable
             'status' => $this->status ? 'Active' : 'Suspend',
             'last_seen' => $this->last_seen ? now()->diffForHumans($this->last_seen) : '-',
             'about' => $this->about ?? '',
-            'is_sales_director' => $this->role_name == 'Sales Director',
-            'is_sales_manager' => $this->role_name == 'Sales Manager',
-            'is_sales_rep' => $this->role_name == 'Sales Representative',
+            'is_sales_director' => $this->is_sales_director,
+            'is_sales_manager' => $this->is_sales_manager,
+            'is_sales_rep' => $this->is_sales_rep,
         ];
     }
 }

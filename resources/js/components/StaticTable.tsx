@@ -1,0 +1,61 @@
+
+interface Props {
+  columns: {
+    field: string,
+    header: string,
+    fieldClassName?: string,
+    headerClassName?: string,
+  }[],
+  data: any[],
+  header?: string,
+  borderType?: 'grid'|'line',
+}
+
+const StaticTable = (props: Props) => {
+  const _borderType = props.borderType ?? 'grid'
+
+  return (
+    <div className="space-y-1">
+      {props.header ? (
+        <div className="bg-gray-200 rounded-lg px-4 py-2 text-center text-xl font-medium">{props.header}</div>
+      ) : undefined}
+      <table className="w-full border-separate border-spacing-0 overflow-hidden bg-main-bg rounded-lg text-main-fg text-left">
+        <thead>
+          <tr>
+            {props.columns.map(col => (
+              <th key={col.field}
+                className={[
+                  'bg-gray-200 px-6 py-3 border-2 border-gray-200 border-r-0 last:border-r-2 border-b-main-bg first:rounded-tl-xl last:rounded-tr-xl',
+                  col.headerClassName ?? '',
+                ].join(' ')}
+              >
+                {col.header}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {props.data.map((row, rowIndex) => (
+            <tr key={row.id}>
+              {props.columns.map((col, colIndex) => (
+                <td
+                  key={`${rowIndex}-${colIndex}`}
+                  className={[
+                    'px-6 py-3 border-2 first:border-l-2 last:border-r-2 ',
+                    _borderType == 'line' ? 'border-t-0 border-x-0 ' : 'border-t-0 border-r-0 ',
+                    rowIndex == (props.data.length-1) ? 'first:rounded-bl-xl last:rounded-br-xl' : '',
+                    col.fieldClassName ?? 'bg-main-bg border-gray-200',
+                  ].join(' ')}
+                >
+                  {row[col.field] ?? ''}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+export default StaticTable

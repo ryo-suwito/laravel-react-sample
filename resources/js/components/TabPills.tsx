@@ -16,7 +16,7 @@ const TabPills = (props: Props) => {
   }
 
   return (
-    <ul className="flex items-center rounded-xl bg-main-bg text-main-fg p-[1px] border border-gray-300 cursor-pointer">
+    <ul className="flex items-center rounded-xl bg-main-bg text-main-fg p-[1px] border border-gray-300 cursor-pointer select-none">
       {Object.keys(props.tabs).map(key => (
         <li key={key}
           className={`text-center px-8 py-2 rounded-xl ${active==key ? 'bg-secondary text-main-bg':''} transition duration-150 ease`}
