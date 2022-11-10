@@ -15,7 +15,7 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('tenant_id')->nullable();
+            $table->foreignId('tenant_id')->constrained()->cascadeOnDelete()->cascadeOnUpdate();
             $table->foreignId('parent_id')->nullable();
             $table->string('first_name');
             $table->string('last_name');
@@ -24,12 +24,10 @@ return new class extends Migration
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password')->nullable();
             $table->rememberToken();
-            $table->string('ms_open_id')->nullable();
+            $table->string('ms_open_id')->nullable()->unique();
             $table->boolean('status')->default(1);
             $table->dateTime('last_seen')->nullable();
             $table->timestamps();
-
-            $table->unique('ms_open_id');
         });
     }
 
