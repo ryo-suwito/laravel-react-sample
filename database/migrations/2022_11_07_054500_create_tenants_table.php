@@ -13,11 +13,10 @@ return new class extends Migration
      */
     public function up()
     {
-        if (Schema::hasColumn('users', 'status')) {
-            return;
-        }
-        Schema::table('users', function (Blueprint $table) {
-            $table->boolean('status')->default(1);
+        Schema::create('tenants', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->timestamps();
         });
     }
 
@@ -28,8 +27,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::table('users', function (Blueprint $table) {
-            //
-        });
+        Schema::dropIfExists('tenants');
     }
 };

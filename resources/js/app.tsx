@@ -13,10 +13,29 @@ import { StrictMode } from 'react';
 import '../css/app.css';
 import '../css/styles.scss';
 import { PageProps } from '@inertiajs/inertia';
-import DefaultLayout from './layouts/DefaultLayout.js';
-// import DefaultLayout from './layouts/DefaultLayout.js';
+import { Toaster } from 'react-hot-toast';
+import DefaultLayout from './layouts/DefaultLayout';
 
-const appName = window.document.getElementsByTagName('title')[0]?.innerText || 'Laravel';
+import {
+  Chart as ChartJS,
+  CategoryScale,
+  LinearScale,
+  BarElement,
+  Title,
+  Tooltip,
+  Legend,
+} from 'chart.js'
+
+ChartJS.register(
+  CategoryScale,
+  LinearScale,
+  BarElement,
+  Title,
+  Tooltip,
+  Legend
+)
+
+const appName = window.document.getElementsByTagName('title')[0]?.innerText || 'SMT';
 
 interface BackendInertiaProps extends PageProps {
   color_themes?: Record<string, string>,
@@ -35,6 +54,7 @@ createInertiaApp({
         return (
           <DefaultLayout {...InertiaPage.props}>
             {InertiaPage}
+            <Toaster position="bottom-right" />
           </DefaultLayout>
         )
       }

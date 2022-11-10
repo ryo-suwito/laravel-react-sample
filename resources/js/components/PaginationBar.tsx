@@ -47,6 +47,7 @@ const PaginationBar = (props: Props) => {
         <Pagination
           role="pagination"
           color="primary"
+          className="text-main-fg"
           count={props.meta.last_page ?? 1}
           page={props.currentPage ?? 1}
           onChange={(_e, page) => props.handleCurrentPage(page)}

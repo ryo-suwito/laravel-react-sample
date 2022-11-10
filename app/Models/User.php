@@ -67,16 +67,17 @@ class User extends Authenticatable
     public function lineManagerName(): Attribute
     {
         return new Attribute(
-            get: fn () => $this->parent->name
+            get: fn () => $this->parent?->name
         );
     }
 
     public function scopeSearch($query, $search)
     {
         if ($search) {
-            return $query->where(fn($query) => $query
-                ->where('first_name', 'like', '%'.$search.'%')
-                ->orWhere('last_name', 'like', '%'.$search.'%')
+            return $query->where(
+                fn ($query) => $query
+                    ->where('first_name', 'like', '%'.$search.'%')
+                    ->orWhere('last_name', 'like', '%'.$search.'%')
             );
         }
     }
@@ -98,9 +99,10 @@ class User extends Authenticatable
             'id' => $this->id,
             'first_name' => $this->first_name,
             'last_name' => $this->last_name,
+            'name' => $this->name,
             'email' => $this->email,
             'role' => $this->role_name,
-            'line_manager' => $this->line_manager_name,
+            'line_manager' => $this->line_manager_name ?? '',
             'status' => $this->status ? 'Active' : 'Suspend',
             'last_seen' => $this->last_seen ? now()->diffForHumans($this->last_seen) : '-',
             'about' => $this->about ?? '',

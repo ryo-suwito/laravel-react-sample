@@ -2,7 +2,9 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\MemberController;
 use App\Http\Controllers\TeamController;
+use App\Http\Controllers\TenantController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -24,16 +26,17 @@ Route::get('logout', [AuthController::class, 'logout'])->name('logout');
 Route::group(['middleware' => 'auth'], function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard.index');
 
-    Route::group(['prefix' => 'teams', 'as' => 'teams.'], function () {
-        Route::get('/', [TeamController::class, 'index'])->name('index');
-        Route::get('/listing', [TeamController::class, 'listing'])->name('listing');
-        Route::get('member/add', [TeamController::class, 'addMember'])->name('member.add');
-        Route::post('member', [TeamController::class, 'saveMember'])->name('member.save');
-        Route::delete('member/{member}', [TeamController::class, 'destroy'])->name('member.destroy');
-        Route::get('member/{member}', [TeamController::class, 'memberOverview'])->name('member.overview');
+    Route::resource('teams', TeamController::class)->parameter('teams', 'member');
+
+    Route::group(['prefix' => 'teams', 'as' => 'teams.', 'middleware' => ['can:view,member']], function () {
+        Route::get('{member}/dashboard', [MemberController::class, 'dashboard'])->name('member.dashboard');
+        Route::get('{member}/sales-plan', [MemberController::class, 'salesPlan'])->name('member.sales_plan');
+        Route::get('{member}/performance', [MemberController::class, 'performance'])->name('member.performance');
+        Route::get('{member}/team', [MemberController::class, 'team'])->name('member.team');
     });
 
     Route::resource('sales-plan-templates', 'SalesPlanTemplateController');
+    Route::resource('tenants', TenantController::class);
 });
 
 // require __DIR__.'/auth.php';

@@ -37,7 +37,8 @@ class AuthController extends Controller
             $user = User::firstOrNew([
                 'email' => $sso_user->user['mail'],
             ]);
-            $user->name = $sso_user->name;
+            $user->first_name = $sso_user->user['givenName'];
+            $user->last_name = $sso_user->user['surname'];
             $user->ms_open_id = $sso_user->id;
             $user->save();
             $user->refresh();

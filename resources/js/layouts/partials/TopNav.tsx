@@ -1,3 +1,4 @@
+import { AuthUser } from "@/types"
 import { Page, PageProps } from "@inertiajs/inertia"
 import { usePage } from "@inertiajs/inertia-react"
 import { AccountCircle, Logout } from "@mui/icons-material"
@@ -6,20 +7,13 @@ import { MouseEvent, useState } from "react"
 import route from "ziggy-js"
 
 interface Props extends PageProps {
-  auth_user: {
-    id: number,
-    name: string,
-    email: string,
-    role_name: string
-  }
+  auth_user: AuthUser
 }
 
-type IProps = Page<Props>
-
 const TopNav = () => {
-  const { auth_user } = usePage<IProps>().props
+  const { auth_user } = usePage<Page<Props>>().props
 
-  const [anchorEl, setAnchorEl] = useState<HTMLElement|null>(null)
+  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null)
   const open = Boolean(anchorEl)
   const handleClick = (event: MouseEvent<HTMLElement>) => {
     setAnchorEl(event.currentTarget)
@@ -27,10 +21,10 @@ const TopNav = () => {
   const handleClose = () => setAnchorEl(null)
 
   return (
-    <Toolbar className="bg-transparent text-neutral flex justify-end space-x-7 -mr-4">
+    <Toolbar className="bg-main-bg text-main-fg flex justify-end space-x-7 -mr-4 min-h-[58px]">
       <div className="group select-none cursor-pointer flex items-center justify-start space-x-4">
         <div className="w-5 h-5 rounded-full bg-gray-300 group-hover:bg-primary"></div>
-        <div className="text-lg group-hover:text-blue">Notifications</div>
+        <div className="text-lg group-hover:text-primary">Notifications</div>
       </div>
       <div
         className="group select-none cursor-pointer flex items-center space-x-3"
