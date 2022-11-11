@@ -135,15 +135,6 @@ class User extends Authenticatable
 
     public function salesPlan()
     {
-        return $this->hasOneThrough(SalesPlan::class, SalesPlanUser::class);
-    }
-
-    public function personalSalesPlan()
-    {
-        return [
-            'result' => [],
-            'activity' => [],
-            'objectives' => [],
-        ];
+        return $this->hasOneThrough(SalesPlan::class, SalesPlanUser::class, 'user_id', 'id');
     }
 }

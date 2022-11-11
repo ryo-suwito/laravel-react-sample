@@ -32,9 +32,9 @@ Route::group(['middleware' => 'auth'], function () {
 
     Route::group(['prefix' => 'teams', 'as' => 'teams.', 'middleware' => ['can:view,member']], function () {
         Route::get('{member}/dashboard', [MemberController::class, 'dashboard'])->name('member.dashboard');
-        Route::get('{member}/sales-plan', [MemberController::class, 'salesPlan'])->name('member.sales_plan');
-        Route::get('{member}/performance', [MemberController::class, 'performance'])->name('member.performance');
-        Route::get('{member}/team', [MemberController::class, 'team'])->name('member.team');
+        // Route::get('{member}/sales-plan', [MemberController::class, 'salesPlan'])->name('member.sales_plan');
+        // Route::get('{member}/performance', [MemberController::class, 'performance'])->name('member.performance');
+        // Route::get('{member}/team', [MemberController::class, 'team'])->name('member.team');
     });
 
     Route::resource('sales-templates', SalesTemplateController::class);

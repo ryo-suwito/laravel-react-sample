@@ -9,9 +9,23 @@ class SalesPlanUser extends Model
 {
     use HasFactory;
 
-    const STATUS_DRAFT = 1;
+    const INCOMPLETE = 0;
 
-    const STATUS_PENDING = 2;
+    const COMPLETED = 1;
 
-    const STATUS_APPROVED = 3;
+    const REJECTED = 2;
+
+    const APPROVED = 3;
+
+    const READY_FOR_REVIEW = 4;
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function verticalSegments()
+    {
+        return $this->hasMany(SalesPlanUserTarget::class)->where('vertical', 1);
+    }
 }

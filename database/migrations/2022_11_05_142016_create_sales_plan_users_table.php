@@ -20,7 +20,7 @@ return new class extends Migration
             $table->foreignIdFor(SalesPlan::class)->constrained()->cascadeOnDelete()->cascadeOnUpdate();
             $table->foreignIdFor(User::class)->constrained()->cascadeOnDelete()->cascadeOnUpdate();
             $table->dateTime('assigned_date');
-            $table->unsignedTinyInteger('status')->comment('see smt config sales_plan_status');
+            $table->unsignedTinyInteger('status')->comment('SalesPlanUserStatus');
             $table->timestamps();
         });
     }

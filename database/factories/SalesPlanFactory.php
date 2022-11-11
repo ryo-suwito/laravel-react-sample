@@ -2,7 +2,10 @@
 
 namespace Database\Factories;
 
+use App\Enums\ReviewCycle;
+use App\Models\SalesPlan;
 use App\Models\SalesTemplate;
+use App\Models\Tenant;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -18,13 +21,15 @@ class SalesPlanFactory extends Factory
     public function definition()
     {
         return [
+            'tenant_id' => Tenant::factory(),
             'sales_template_id' => SalesTemplate::factory(),
-            'review_cycle_id' => 1,
+            'review_cycle_id' => ReviewCycle::QUARTERLY,
             'name' => fake()->name(),
-            'plan_type' => 'bottom-up',
+            'approach' => SalesPlan::BOTTOM_UP,
             'start_date' => fake()->dateTime(),
             'end_date' => fake()->dateTime(),
             'completion_date' => fake()->dateTime(),
+            'status' => SalesPlan::DRAFT,
         ];
     }
 }

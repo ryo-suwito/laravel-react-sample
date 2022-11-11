@@ -85,8 +85,10 @@ class TeamController extends Controller
             $newUser->email = $data['email'];
             $newUser->parent_id = $data['line_manager'];
             $newUser->status = 1;
-            $newUser->save();
+            $newUser->tenant_id = getTenantId();
+
             $newUser->assignRole(Role::find($data['role']));
+            $newUser->save();
 
             return redirect()->route('teams.index')->with('message', 'Member added');
         } catch (\Throwable $th) {

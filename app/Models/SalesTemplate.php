@@ -15,4 +15,14 @@ class SalesTemplate extends Model
      * @var array
      */
     protected $guarded = [];
+
+    public function primarySegments()
+    {
+        return $this->hasMany(SalesTemplateSegment::class)->where('type', 1);
+    }
+
+    public function secondarySegments()
+    {
+        return $this->hasMany(SalesTemplateSegment::class)->where('type', 2);
+    }
 }

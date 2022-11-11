@@ -2,11 +2,11 @@
 
 namespace App\Policies;
 
-use App\Models\SalesPlanUserSegment;
+use App\Models\SalesPlanUserTarget;
 use App\Models\User;
 use Illuminate\Auth\Access\HandlesAuthorization;
 
-class SalesPlanUserSegmentPolicy
+class SalesPlanUserTargetPolicy
 {
     use HandlesAuthorization;
 
@@ -25,10 +25,10 @@ class SalesPlanUserSegmentPolicy
      * Determine whether the user can view the model.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\SalesPlanUserSegment  $salesPlanUserSegment
+     * @param  \App\Models\SalesPlanUserTarget  $SalesPlanUserTarget
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function view(User $user, SalesPlanUserSegment $salesPlanUserSegment)
+    public function view(User $user, SalesPlanUserTarget $SalesPlanUserTarget)
     {
         //
     }
@@ -48,10 +48,10 @@ class SalesPlanUserSegmentPolicy
      * Determine whether the user can update the model.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\SalesPlanUserSegment  $salesPlanUserSegment
+     * @param  \App\Models\SalesPlanUserTarget  $SalesPlanUserTarget
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function update(User $user, SalesPlanUserSegment $salesPlanUserSegment)
+    public function update(User $user, SalesPlanUserTarget $SalesPlanUserTarget)
     {
         //
     }
@@ -60,10 +60,10 @@ class SalesPlanUserSegmentPolicy
      * Determine whether the user can delete the model.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\SalesPlanUserSegment  $salesPlanUserSegment
+     * @param  \App\Models\SalesPlanUserTarget  $SalesPlanUserTarget
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function delete(User $user, SalesPlanUserSegment $salesPlanUserSegment)
+    public function delete(User $user, SalesPlanUserTarget $SalesPlanUserTarget)
     {
         //
     }
@@ -72,10 +72,10 @@ class SalesPlanUserSegmentPolicy
      * Determine whether the user can restore the model.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\SalesPlanUserSegment  $salesPlanUserSegment
+     * @param  \App\Models\SalesPlanUserTarget  $SalesPlanUserTarget
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function restore(User $user, SalesPlanUserSegment $salesPlanUserSegment)
+    public function restore(User $user, SalesPlanUserTarget $SalesPlanUserTarget)
     {
         //
     }
@@ -84,10 +84,10 @@ class SalesPlanUserSegmentPolicy
      * Determine whether the user can permanently delete the model.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\SalesPlanUserSegment  $salesPlanUserSegment
+     * @param  \App\Models\SalesPlanUserTarget  $SalesPlanUserTarget
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function forceDelete(User $user, SalesPlanUserSegment $salesPlanUserSegment)
+    public function forceDelete(User $user, SalesPlanUserTarget $SalesPlanUserTarget)
     {
         //
     }

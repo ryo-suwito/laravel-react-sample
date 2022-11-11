@@ -18,8 +18,7 @@ return new class extends Migration
             $table->id();
             $table->foreignIdFor(SalesTemplate::class)->constrained()->cascadeOnDelete()->cascadeOnUpdate();
             $table->string('name');
-            $table->boolean('vertical')->default(0);
-            $table->boolean('horizontal')->default(0);
+            $table->boolean('type')->default(1)->comment('1 is primary, 2 is secondary');
             $table->timestamps();
         });
     }

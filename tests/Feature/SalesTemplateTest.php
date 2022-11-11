@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\SalesTemplate;
+use function Pest\Laravel\actingAs;
 use function Pest\Laravel\assertDatabaseHas;
 use function Pest\Laravel\delete;
 use function Pest\Laravel\get;
@@ -8,7 +9,7 @@ use function Pest\Laravel\post;
 use function Pest\Laravel\put;
 
 test('Sales director can create/update/delete sales template.', function () {
-    actingAsSalesDirector();
+    actingAs(createSalesDirector());
     get(route('sales-templates.create'))->assertOk();
 
     $payload = [
@@ -33,7 +34,7 @@ test('Sales director can create/update/delete sales template.', function () {
 });
 
 test('Staff can create/update/delete sales template.', function () {
-    actingAsStaff();
+    actingAs(createStaff());
     get(route('sales-templates.create'))->assertOk();
 
     $payload = [

@@ -27,6 +27,7 @@ class SalesPlanObjectiveFactory extends Factory
             'team' => fake()->boolean(),
             'energy' => fake()->boolean(),
             'competence' => fake()->boolean(),
+            'need_help' => fake()->boolean(),
         ];
     }
 }

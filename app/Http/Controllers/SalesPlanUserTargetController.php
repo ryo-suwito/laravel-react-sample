@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\StoreSalesPlanUserSegmentRequest;
-use App\Http\Requests\UpdateSalesPlanUserSegmentRequest;
-use App\Models\SalesPlanUserSegment;
+use App\Http\Requests\StoreSalesPlanUserTargetRequest;
+use App\Http\Requests\UpdateSalesPlanUserTargetRequest;
+use App\Models\SalesPlanUserTarget;
 
-class SalesPlanUserSegmentController extends Controller
+class SalesPlanUserTargetController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -31,10 +31,10 @@ class SalesPlanUserSegmentController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \App\Http\Requests\StoreSalesPlanUserSegmentRequest  $request
+     * @param  \App\Http\Requests\StoreSalesPlanUserTargetRequest  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(StoreSalesPlanUserSegmentRequest $request)
+    public function store(StoreSalesPlanUserTargetRequest $request)
     {
         //
     }
@@ -42,10 +42,10 @@ class SalesPlanUserSegmentController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  \App\Models\SalesPlanUserSegment  $salesPlanUserSegment
+     * @param  \App\Models\SalesPlanUserTarget  $SalesPlanUserTarget
      * @return \Illuminate\Http\Response
      */
-    public function show(SalesPlanUserSegment $salesPlanUserSegment)
+    public function show(SalesPlanUserTarget $SalesPlanUserTarget)
     {
         //
     }
@@ -53,10 +53,10 @@ class SalesPlanUserSegmentController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\Models\SalesPlanUserSegment  $salesPlanUserSegment
+     * @param  \App\Models\SalesPlanUserTarget  $SalesPlanUserTarget
      * @return \Illuminate\Http\Response
      */
-    public function edit(SalesPlanUserSegment $salesPlanUserSegment)
+    public function edit(SalesPlanUserTarget $SalesPlanUserTarget)
     {
         //
     }
@@ -64,11 +64,11 @@ class SalesPlanUserSegmentController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \App\Http\Requests\UpdateSalesPlanUserSegmentRequest  $request
-     * @param  \App\Models\SalesPlanUserSegment  $salesPlanUserSegment
+     * @param  \App\Http\Requests\UpdateSalesPlanUserTargetRequest  $request
+     * @param  \App\Models\SalesPlanUserTarget  $SalesPlanUserTarget
      * @return \Illuminate\Http\Response
      */
-    public function update(UpdateSalesPlanUserSegmentRequest $request, SalesPlanUserSegment $salesPlanUserSegment)
+    public function update(UpdateSalesPlanUserTargetRequest $request, SalesPlanUserTarget $SalesPlanUserTarget)
     {
         //
     }
@@ -76,10 +76,10 @@ class SalesPlanUserSegmentController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Models\SalesPlanUserSegment  $salesPlanUserSegment
+     * @param  \App\Models\SalesPlanUserTarget  $SalesPlanUserTarget
      * @return \Illuminate\Http\Response
      */
-    public function destroy(SalesPlanUserSegment $salesPlanUserSegment)
+    public function destroy(SalesPlanUserTarget $SalesPlanUserTarget)
     {
         //
     }

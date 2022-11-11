@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\SalesPlan;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -17,7 +18,9 @@ class SalesPlanUserFactory extends Factory
     public function definition()
     {
         return [
-            // 'assigned_date',
+            'sales_plan_id' => SalesPlan::factory(),
+            'assigned_date' => fake()->dateTime(),
+            'status' => 1,
         ];
     }
 }

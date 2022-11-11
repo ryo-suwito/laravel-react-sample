@@ -25,6 +25,7 @@ return new class extends Migration
             $table->boolean('team');
             $table->boolean('energy');
             $table->boolean('competence');
+            $table->boolean('need_help');
             $table->timestamps();
         });
     }

@@ -9,6 +9,10 @@ class SalesTemplateSegment extends Model
 {
     use HasFactory;
 
+    const PRIMARY = 1;
+
+    const SECONDARY = 2;
+
     /**
      * The attributes that aren't mass assignable.
      *
