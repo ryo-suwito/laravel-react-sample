@@ -1,5 +1,7 @@
 import Header from "@/components/Header"
+import { Inertia } from "@inertiajs/inertia"
 import { Button, Grid } from "@mui/material"
+import route from "ziggy-js"
 import SalesTemplateTabs from "./partials/SalesTemplateTabs"
 
 const Index = (_props) => {
@@ -18,7 +20,9 @@ const Index = (_props) => {
                 <div className="text-xl text-black">{"You haven't any sales plan template, you can create sales plan template here"}</div>
                 <div className="pt-5 flex flex-row items-center justify-center space-x-6">
                   <div>
-                    <Button className="w-full bg-primary rounded-lg px-6 py-2.5 text-main-bg hover:bg-primary">
+                    <Button className="w-full bg-primary rounded-lg px-6 py-2.5 text-main-bg hover:bg-primary"
+                      onClick={() => Inertia.visit(route('sales-templates.create'))}
+                    >
                       {'Create new Sales Plan template'}
                     </Button>
                   </div>

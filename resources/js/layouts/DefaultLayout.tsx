@@ -5,7 +5,7 @@ import TopNav from './partials/TopNav'
 
 interface Props {
   children: ReactElement,
-  theme: string,
+  theme: string|null,
 }
 
 const DefaultLayout = (props: Props) => {

@@ -36,7 +36,10 @@ module.exports = {
         'neutral-light': "var(--color-neutral-light)",
       },
       fontFamily: {
-        sans: ['Nunito', ...defaultTheme.fontFamily.sans],
+        sans: [
+          'Roboto', // 'Nunito',
+          ...defaultTheme.fontFamily.sans
+        ],
       },
     },
   },

@@ -6,9 +6,9 @@ interface Props {
 
 const GuestLayout = (props: Props) => {
   return (
-    <main>
+    <div className="w-full h-full">
       {props.children}
-    </main>
+    </div>
   )
 }
 
