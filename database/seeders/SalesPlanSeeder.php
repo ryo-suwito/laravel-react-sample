@@ -67,8 +67,8 @@ class SalesPlanSeeder extends Seeder
         foreach (SalesTemplate::get() as $salesTemplate) {
             SalesPlan::factory()
                 ->for($salesTemplate)
-                ->sequence(fn ($sequence) => ['name' => 'Sales Plan 202'.$sequence->index + 1, 'approach' => SalesPlan::BOTTOM_UP], fn ($sequence) => ['name' => 'Sales Plan 202'.$sequence->index + 1, 'approach' => SalesPlan::TOP_DOWN])
-                ->state(['review_cycle_id' => ReviewCycle::QUARTERLY, 'status' => SalesPlan::ACTIVE, 'tenant_id' => $salesTemplate->tenant_id])
+                ->sequence(fn ($sequence) => ['name' => 'Sales Plan 202'.$sequence->index + 1, 'plan_type' => SalesPlan::BOTTOM_UP], fn ($sequence) => ['name' => 'Sales Plan 202'.$sequence->index + 1, 'plan_type' => SalesPlan::TOP_DOWN])
+                ->state(['review_cycle' => ReviewCycle::QUARTERLY, 'status' => SalesPlan::ACTIVE, 'tenant_id' => $salesTemplate->tenant_id])
                 ->count(2)
                 ->create();
         }
@@ -89,7 +89,7 @@ class SalesPlanSeeder extends Seeder
                                 'sales_plan_user_id' => $salesPlanUser->id,
                                 'primary_segment_id' => $primarySegment->id,
                                 'secondary_segment_id' => $secondarySegment->id,
-                                'review_cycle_id' => $salesPlan->review_cycle_id,
+                                'review_cycle' => $salesPlan->review_cycle,
                                 'period' => $count,
                                 // 'assigned_target_activity' => $assigned_target_activity,
                                 // 'assigned_target_result' => $assigned_target_result,

@@ -3,7 +3,8 @@
 namespace Database\Factories;
 
 use App\Enums\ReviewCycle;
-use App\Models\SalesPlan;
+use App\Enums\SalesPlanStatus;
+use App\Enums\SalesPlanType;
 use App\Models\SalesTemplate;
 use App\Models\Tenant;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -23,13 +24,13 @@ class SalesPlanFactory extends Factory
         return [
             'tenant_id' => Tenant::factory(),
             'sales_template_id' => SalesTemplate::factory(),
-            'review_cycle_id' => ReviewCycle::QUARTERLY,
+            'review_cycle' => ReviewCycle::QUARTERLY,
             'name' => fake()->name(),
-            'approach' => SalesPlan::BOTTOM_UP,
+            'plan_type' => SalesPlanType::BOTTOM_UP,
             'start_date' => fake()->dateTime(),
             'end_date' => fake()->dateTime(),
-            'completion_date' => fake()->dateTime(),
-            'status' => SalesPlan::DRAFT,
+            'due_date' => fake()->dateTime(),
+            'status' => SalesPlanStatus::DRAFT,
         ];
     }
 }

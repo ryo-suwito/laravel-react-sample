@@ -27,7 +27,7 @@ class SalesPlanPolicy
      */
     public function viewAny(User $user)
     {
-        // return $user->can(Permission::PUBLISH_SALES_PLAN);
+        return $user->can(Permission::PUBLISH_SALES_PLAN);
     }
 
     /**
@@ -39,6 +39,8 @@ class SalesPlanPolicy
      */
     public function view(User $user, SalesPlan $salesPlan)
     {
+        // any user can view a sales plan in the same tenant.
+        return $user->tenant_id === $salesPlan->tenant_id;
     }
 
     /**
@@ -49,7 +51,7 @@ class SalesPlanPolicy
      */
     public function create(User $user)
     {
-        //
+        return $user->can(Permission::PUBLISH_SALES_PLAN);
     }
 
     /**
@@ -61,7 +63,7 @@ class SalesPlanPolicy
      */
     public function update(User $user, SalesPlan $salesPlan)
     {
-        //
+        return $user->can(Permission::PUBLISH_SALES_PLAN) && $user->tenant_id === $salesPlan->tenant_id;
     }
 
     /**
@@ -73,7 +75,7 @@ class SalesPlanPolicy
      */
     public function delete(User $user, SalesPlan $salesPlan)
     {
-        //
+        return $user->can(Permission::PUBLISH_SALES_PLAN) && $user->tenant_id === $salesPlan->tenant_id;
     }
 
     /**
@@ -85,7 +87,7 @@ class SalesPlanPolicy
      */
     public function restore(User $user, SalesPlan $salesPlan)
     {
-        //
+        return $user->hasRole(Role::STAFF);
     }
 
     /**
@@ -97,6 +99,6 @@ class SalesPlanPolicy
      */
     public function forceDelete(User $user, SalesPlan $salesPlan)
     {
-        //
+        return false;
     }
 }

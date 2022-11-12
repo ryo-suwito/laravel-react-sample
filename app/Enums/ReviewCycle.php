@@ -2,29 +2,29 @@
 
 namespace App\Enums;
 
-class ReviewCycle
+enum ReviewCycle: string
 {
-    const WEEKLY = 1;
+    case WEEKLY = 'weekly';
 
-    const MONTHLY = 2;
+    case MONTHLY = 'monthly';
 
-    const BI_MONTHLY = 3;
+    case BI_MONTHLY = 'bi-monthly';
 
-    const QUARTERLY = 4;
+    case QUARTERLY = 'quarterly';
 
-    const HALF_YEARLY = 5;
+    case HALF_YEARLY = 'half-yearly';
 
-    const ANNUALLY = 6;
+    case ANNUALLY = 'annually';
 
-    public static function cycleCountPerYear($reviewCycleId)
+    public function cycleCountPerYear(): int
     {
-        return match ($reviewCycleId) {
-            1 => 52,
-            2 => 12,
-            3 => 6,
-            4 => 4,
-            5 => 2,
-            6 => 1
+        return match ($this) {
+            ReviewCycle::WEEKLY => 52,
+            ReviewCycle::MONTHLY => 12,
+            ReviewCycle::BI_MONTHLY => 6,
+            ReviewCycle::QUARTERLY => 4,
+            ReviewCycle::HALF_YEARLY => 2,
+            ReviewCycle::ANNUALLY => 1
         };
     }
 }

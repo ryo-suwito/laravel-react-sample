@@ -19,15 +19,16 @@ return new class extends Migration
             $table->id();
             $table->foreignIdFor(Tenant::class)->constrained()->cascadeOnDelete()->cascadeOnUpdate();
             $table->foreignIdFor(SalesTemplate::class)->constrained()->cascadeOnDelete()->cascadeOnUpdate();
-            $table->foreignId('review_cycle_id');
+            $table->string('review_cycle');
             $table->string('name');
-            $table->string('approach');
+            $table->string('plan_type');
             $table->dateTime('start_date');
             $table->dateTime('end_date');
-            $table->dateTime('completion_date');
-            $table->unsignedTinyInteger('status');
+            $table->dateTime('due_date');
+            $table->string('status');
             $table->timestamp('published_at')->nullable();
             $table->foreignId('published_by')->nullable();
+            $table->timestamp('completed_on')->nullable();
             $table->timestamps();
         });
     }

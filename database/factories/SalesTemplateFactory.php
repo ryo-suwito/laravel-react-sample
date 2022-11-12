@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Tenant;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -18,7 +19,7 @@ class SalesTemplateFactory extends Factory
     {
         return [
             'name' => 'Sales Plan Template 1',
-            'tenant_id' => 1,
+            'tenant_id' => Tenant::factory(),
         ];
     }
 }

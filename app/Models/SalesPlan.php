@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use App\Enums\ReviewCycle;
+use App\Enums\SalesPlanStatus;
+use App\Enums\SalesPlanType;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -10,17 +12,27 @@ class SalesPlan extends Model
 {
     use HasFactory;
 
-    const BOTTOM_UP = 'bottom-up';
+    /**
+     * The attributes that should be cast to native types.
+     *
+     * @var array
+     */
+    protected $casts = [
+        'review_cycle' => ReviewCycle::class,
+        'plan_type' => SalesPlanType::class,
+        'status' => SalesPlanStatus::class,
+    ];
 
-    const TOP_DOWN = 'top-down';
-
-    const DRAFT = 1;
-
-    const ACTIVE = 2;
+    /**
+     * The attributes that aren't mass assignable.
+     *
+     * @var array
+     */
+    protected $guarded = [];
 
     public function cycleCountPerYear()
     {
-        return ReviewCycle::cycleCountPerYear($this->review_cycle_id);
+        return $this->review_cycle->cycleCountPerYear();
     }
 
     public function salesTemplate()

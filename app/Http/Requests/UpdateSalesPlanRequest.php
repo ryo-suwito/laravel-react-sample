@@ -2,7 +2,10 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\ReviewCycle;
+use App\Enums\SalesPlanType;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rules\Enum;
 
 class UpdateSalesPlanRequest extends FormRequest
 {
@@ -13,7 +16,7 @@ class UpdateSalesPlanRequest extends FormRequest
      */
     public function authorize()
     {
-        return false;
+        return true;
     }
 
     /**
@@ -24,7 +27,13 @@ class UpdateSalesPlanRequest extends FormRequest
     public function rules()
     {
         return [
-            //
+            'name' => 'sometimes|string',
+            'sales_template' => 'sometimes|integer',
+            'review_cycle' => ['sometimes', new Enum(ReviewCycle::class)],
+            'plan_type' => ['sometimes', new Enum(SalesPlanType::class)],
+            'start_date' => 'sometimes|date:Y-m-d',
+            'end_date' => 'sometimes|date:Y-m-d',
+            'due_date' => 'sometimes|date:Y-m-d',
         ];
     }
 }
