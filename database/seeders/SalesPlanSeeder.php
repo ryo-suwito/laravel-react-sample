@@ -3,6 +3,9 @@
 namespace Database\Seeders;
 
 use App\Enums\ReviewCycle;
+use App\Enums\SalesPlanStatus;
+use App\Enums\SalesPlanType;
+use App\Enums\SalesPlanUserStatus;
 use App\Models\Role;
 use App\Models\SalesPlan;
 use App\Models\SalesPlanUser;
@@ -67,8 +70,8 @@ class SalesPlanSeeder extends Seeder
         foreach (SalesTemplate::get() as $salesTemplate) {
             SalesPlan::factory()
                 ->for($salesTemplate)
-                ->sequence(fn ($sequence) => ['name' => 'Sales Plan 202'.$sequence->index + 1, 'plan_type' => SalesPlan::BOTTOM_UP], fn ($sequence) => ['name' => 'Sales Plan 202'.$sequence->index + 1, 'plan_type' => SalesPlan::TOP_DOWN])
-                ->state(['review_cycle' => ReviewCycle::QUARTERLY, 'status' => SalesPlan::ACTIVE, 'tenant_id' => $salesTemplate->tenant_id])
+                ->sequence(fn ($sequence) => ['name' => 'Sales Plan 202'.$sequence->index + 1, 'plan_type' => SalesPlanType::BOTTOM_UP], fn ($sequence) => ['name' => 'Sales Plan 202'.$sequence->index + 1, 'plan_type' => SalesPlanType::TOP_DOWN])
+                ->state(['review_cycle' => ReviewCycle::QUARTERLY, 'status' => SalesPlanStatus::ACTIVE, 'tenant_id' => $salesTemplate->tenant_id])
                 ->count(2)
                 ->create();
         }
@@ -78,7 +81,7 @@ class SalesPlanSeeder extends Seeder
                     'sales_plan_id' => $salesPlan->id,
                     'user_id' => $user->id,
                     'assigned_date' => now(),
-                    'status' => SalesPlanUser::INCOMPLETE,
+                    'status' => SalesPlanUserStatus::INCOMPLETE,
                 ]);
                 $own_target_activity = 100 / ($salesPlan->salesTemplate->primarySegments->count() * $salesPlan->salesTemplate->secondarySegments->count());
                 $own_target_result = 10000 / ($salesPlan->salesTemplate->primarySegments->count() * $salesPlan->salesTemplate->secondarySegments->count());
@@ -93,8 +96,8 @@ class SalesPlanSeeder extends Seeder
                                 'period' => $count,
                                 // 'assigned_target_activity' => $assigned_target_activity,
                                 // 'assigned_target_result' => $assigned_target_result,
-                                'own_target_activity' => $own_target_activity,
-                                'own_target_result' => $own_target_result,
+                                'own_target_activity' => (int) $own_target_activity,
+                                'own_target_result' => (int) $own_target_result,
                             ]);
                         }
                     }

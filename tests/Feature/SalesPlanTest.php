@@ -13,9 +13,8 @@ use function Pest\Laravel\get;
 use function Pest\Laravel\post;
 use function Pest\Laravel\put;
 
-test('Sales director can manage sales plan.', function () {
-    $sd = createSalesDirector();
-    actingAs($sd);
+test('Staff or sales director can manage sales plan.', function ($user) {
+    actingAs($user);
 
     // create
     get(route('sales-plans.create'))->assertOk();
@@ -41,6 +40,8 @@ test('Sales director can manage sales plan.', function () {
 
     $salesPlan = SalesPlan::first();
 
+    get(route('sales-plans.show', $salesPlan))->assertOk();
+
     get(route('sales-plans.edit', $salesPlan))->assertOk();
 
     $payload = [
@@ -52,4 +53,43 @@ test('Sales director can manage sales plan.', function () {
     assertDatabaseHas('sales_plans', $payload);
 
     delete(route('sales-plans.destroy', $salesPlan))->assertOk();
-});
+})->with([
+    fn () => createSalesDirector(),
+    fn () => createStaff(),
+]);
+
+test('Sales manager or sales rep cannot manage sales plan but view only.', function ($user) {
+    actingAs($user);
+
+    // create
+    get(route('sales-plans.create'))->assertForbidden();
+    $payload = [
+        'name' => 'Sales Plan 2022',
+        'sales_template' => SalesTemplate::factory()->create()->id,
+        'review_cycle' => ReviewCycle::QUARTERLY->value,
+        'start_date' => today()->toDateTimeString(),
+        'end_date' => today()->addYear()->toDateTimeString(),
+        'due_date' => today()->addYear()->toDateTimeString(),
+        'plan_type' => SalesPlanType::BOTTOM_UP->value,
+        'status' => SalesPlanStatus::DRAFT->value,
+    ];
+
+    post(route('sales-plans.store'), $payload)->assertForbidden();
+
+    get(route('sales-plans.index'))->assertForbidden();
+
+    $salesPlan = createSalesPlanWithUser($user);
+    get(route('sales-plans.show', $salesPlan))->assertOk();
+    get(route('sales-plans.edit', $salesPlan))->assertForbidden();
+
+    $payload = [
+        'name' => 'Sales Plan 2022 Updated',
+    ];
+
+    put(route('sales-plans.update', $salesPlan), $payload)->assertForbidden();
+
+    delete(route('sales-plans.destroy', $salesPlan))->assertForbidden();
+})->with([
+    fn () => createSalesManager(),
+    fn () => createSalesRep(),
+]);

@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enums\SalesPlanUserStatus;
 use App\Models\SalesPlan;
 use App\Models\SalesPlanUser;
 use App\Models\User;
@@ -25,7 +26,7 @@ class SalesPlanUserSeeder extends Seeder
                     'sales_plan_id' => $salesPlan->id,
                     'user_id' => $user->id,
                     'assigned_date' => now(),
-                    'status' => SalesPlanUser::STATUS_DRAFT,
+                    'status' => SalesPlanUserStatus::INCOMPLETE,
                 ]);
             }
         }

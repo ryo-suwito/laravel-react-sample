@@ -93,9 +93,11 @@ function createSalesPlanForTemplate($template)
     return SalesPlan::factory()->for($template)->create();
 }
 
-function createSalesPlanForUser($model)
+function createSalesPlanWithUser($model)
 {
-    $salesPlanUser = SalesPlanUser::factory()->for($model)->create();
+    $salesPlan = SalesPlan::factory()->state(['tenant_id' => $model->tenant_id])->create();
 
-    return SalesPlan::find($salesPlanUser->sales_plan_id);
+    SalesPlanUser::factory()->for($model)->for($salesPlan)->create();
+
+    return $salesPlan;
 }

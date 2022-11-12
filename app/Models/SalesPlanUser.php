@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\SalesPlanUserStatus;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -9,23 +10,22 @@ class SalesPlanUser extends Model
 {
     use HasFactory;
 
-    const INCOMPLETE = 0;
-
-    const COMPLETED = 1;
-
-    const REJECTED = 2;
-
-    const APPROVED = 3;
-
-    const READY_FOR_REVIEW = 4;
+    /**
+     * The attributes that should be cast to native types.
+     *
+     * @var array
+     */
+    protected $casts = [
+        'status' => SalesPlanUserStatus::class,
+    ];
 
     public function user()
     {
         return $this->belongsTo(User::class);
     }
 
-    public function verticalSegments()
+    public function salesPlan()
     {
-        return $this->hasMany(SalesPlanUserTarget::class)->where('vertical', 1);
+        return $this->belongsTo(SalesPlan::class);
     }
 }
