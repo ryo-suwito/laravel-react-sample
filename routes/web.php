@@ -6,7 +6,7 @@ use App\Http\Controllers\MemberController;
 use App\Http\Controllers\SalesPlanController;
 use App\Http\Controllers\SalesPlanUserController;
 use App\Http\Controllers\SalesPlanUserObjectiveController;
-use App\Http\Controllers\TargetController;
+use App\Http\Controllers\SalesPlanUserTargetController;
 use App\Http\Controllers\SalesTemplateController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TenantController;
@@ -45,7 +45,7 @@ Route::group(['middleware' => 'auth'], function () {
     Route::resource('plans', SalesPlanController::class)->parameter('plans', 'sales-plan');
     // https://laravel.com/docs/9.x/controllers#restful-nested-resources
     Route::resource('plans.users', SalesPlanUserController::class);
-    Route::resource('plans.users.targets', TargetController::class);
+    Route::resource('plans.users.targets', SalesPlanUserTargetController::class);
     Route::resource('plans.users.objectives', SalesPlanUserObjectiveController::class);
 });
 
