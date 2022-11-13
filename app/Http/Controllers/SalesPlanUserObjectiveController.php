@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\StoreSalesPlanObjectiveRequest;
-use App\Http\Requests\UpdateSalesPlanObjectiveRequest;
-use App\Models\SalesPlanObjective;
+use App\Http\Requests\StoreObjectiveRequest;
+use App\Http\Requests\UpdateObjectiveRequest;
+use App\Models\Objective;
+use App\Models\SalesPlan;
+use App\Models\User;
 
-class SalesPlanObjectiveController extends Controller
+class SalesPlanUserObjectiveController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -31,10 +33,10 @@ class SalesPlanObjectiveController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \App\Http\Requests\StoreSalesPlanObjectiveRequest  $request
+     * @param  \App\Http\Requests\StoreObjectiveRequest  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(StoreSalesPlanObjectiveRequest $request)
+    public function store(StoreObjectiveRequest $request)
     {
         //
     }
@@ -42,10 +44,10 @@ class SalesPlanObjectiveController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  \App\Models\SalesPlanObjective  $salesPlanObjective
+     * @param  \App\Models\Objective  $objective
      * @return \Illuminate\Http\Response
      */
-    public function show(SalesPlanObjective $salesPlanObjective)
+    public function show(SalesPlan $salesPlan, User $user, Objective $objective)
     {
         //
     }
@@ -53,10 +55,10 @@ class SalesPlanObjectiveController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\Models\SalesPlanObjective  $salesPlanObjective
+     * @param  \App\Models\Objective  $objective
      * @return \Illuminate\Http\Response
      */
-    public function edit(SalesPlanObjective $salesPlanObjective)
+    public function edit(SalesPlan $salesPlan, User $user, Objective $objective)
     {
         //
     }
@@ -64,11 +66,11 @@ class SalesPlanObjectiveController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \App\Http\Requests\UpdateSalesPlanObjectiveRequest  $request
-     * @param  \App\Models\SalesPlanObjective  $salesPlanObjective
+     * @param  \App\Http\Requests\UpdateObjectiveRequest  $request
+     * @param  \App\Models\Objective  $objective
      * @return \Illuminate\Http\Response
      */
-    public function update(UpdateSalesPlanObjectiveRequest $request, SalesPlanObjective $salesPlanObjective)
+    public function update(UpdateObjectiveRequest $request, SalesPlan $salesPlan, User $user, Objective $objective)
     {
         //
     }
@@ -76,10 +78,10 @@ class SalesPlanObjectiveController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Models\SalesPlanObjective  $salesPlanObjective
+     * @param  \App\Models\Objective  $objective
      * @return \Illuminate\Http\Response
      */
-    public function destroy(SalesPlanObjective $salesPlanObjective)
+    public function destroy(SalesPlan $salesPlan, User $user, Objective $objective)
     {
         //
     }

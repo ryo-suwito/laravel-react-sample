@@ -17,7 +17,7 @@ test('Staff or sales director can manage sales plan.', function ($user) {
     actingAs($user);
 
     // create
-    get(route('sales-plans.create'))->assertOk();
+    get(route('plans.create'))->assertOk();
     $payload = [
         'name' => 'Sales Plan 2022',
         'sales_template' => SalesTemplate::factory()->create()->id,
@@ -29,9 +29,9 @@ test('Staff or sales director can manage sales plan.', function ($user) {
         'status' => SalesPlanStatus::DRAFT->value,
     ];
 
-    post(route('sales-plans.store'), $payload)->assertCreated();
+    post(route('plans.store'), $payload)->assertCreated();
 
-    get(route('sales-plans.index'))
+    get(route('plans.index'))
         ->assertInertia(
             fn (AssertableInertia $page) => $page->component('SalesPlan/Index')
                 ->hasAll(['active', 'historic_plans', 'to_be_completed'])
@@ -40,19 +40,19 @@ test('Staff or sales director can manage sales plan.', function ($user) {
 
     $salesPlan = SalesPlan::first();
 
-    get(route('sales-plans.show', $salesPlan))->assertOk();
+    get(route('plans.show', $salesPlan))->assertOk();
 
-    get(route('sales-plans.edit', $salesPlan))->assertOk();
+    get(route('plans.edit', $salesPlan))->assertOk();
 
     $payload = [
         'name' => 'Sales Plan 2022 Updated',
     ];
 
-    put(route('sales-plans.update', $salesPlan), $payload)->assertOk();
+    put(route('plans.update', $salesPlan), $payload)->assertOk();
 
     assertDatabaseHas('sales_plans', $payload);
 
-    delete(route('sales-plans.destroy', $salesPlan))->assertOk();
+    delete(route('plans.destroy', $salesPlan))->assertOk();
 })->with([
     fn () => createSalesDirector(),
     fn () => createStaff(),
@@ -62,7 +62,7 @@ test('Sales manager or sales rep cannot manage sales plan but view only.', funct
     actingAs($user);
 
     // create
-    get(route('sales-plans.create'))->assertForbidden();
+    get(route('plans.create'))->assertForbidden();
     $payload = [
         'name' => 'Sales Plan 2022',
         'sales_template' => SalesTemplate::factory()->create()->id,
@@ -74,22 +74,25 @@ test('Sales manager or sales rep cannot manage sales plan but view only.', funct
         'status' => SalesPlanStatus::DRAFT->value,
     ];
 
-    post(route('sales-plans.store'), $payload)->assertForbidden();
+    post(route('plans.store'), $payload)->assertForbidden();
 
-    get(route('sales-plans.index'))->assertForbidden();
+    get(route('plans.index'))->assertForbidden();
 
     $salesPlan = createSalesPlanWithUser($user);
-    get(route('sales-plans.show', $salesPlan))->assertOk();
-    get(route('sales-plans.edit', $salesPlan))->assertForbidden();
+    get(route('plans.show', $salesPlan))->assertOk();
+    get(route('plans.edit', $salesPlan))->assertForbidden();
 
     $payload = [
         'name' => 'Sales Plan 2022 Updated',
     ];
 
-    put(route('sales-plans.update', $salesPlan), $payload)->assertForbidden();
+    put(route('plans.update', $salesPlan), $payload)->assertForbidden();
 
-    delete(route('sales-plans.destroy', $salesPlan))->assertForbidden();
+    delete(route('plans.destroy', $salesPlan))->assertForbidden();
 })->with([
     fn () => createSalesManager(),
     fn () => createSalesRep(),
 ]);
+
+test('Sales Rep complete sales plan.', function () {
+});

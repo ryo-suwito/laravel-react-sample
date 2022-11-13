@@ -137,4 +137,9 @@ class User extends Authenticatable
     {
         return $this->hasOneThrough(SalesPlan::class, SalesPlanUser::class, 'user_id', 'id');
     }
+
+    public function objectives()
+    {
+        return $this->hasManyThrough(Objective::class, SalesPlanUser::class);
+    }
 }

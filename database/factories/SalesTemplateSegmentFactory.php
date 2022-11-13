@@ -6,9 +6,9 @@ use App\Models\SalesTemplate;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\SalesTemplateSegment>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Segment>
  */
-class SalesTemplateSegmentFactory extends Factory
+class SegmentFactory extends Factory
 {
     /**
      * Define the model's default state.

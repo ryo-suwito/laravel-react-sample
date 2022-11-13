@@ -4,7 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreSalesPlanUserRequest;
 use App\Http\Requests\UpdateSalesPlanUserRequest;
-use App\Models\SalesPlanUser;
+use App\Models\SalesPlan;
+use App\Models\User;
 
 class SalesPlanUserController extends Controller
 {
@@ -45,7 +46,7 @@ class SalesPlanUserController extends Controller
      * @param  \App\Models\SalesPlanUser  $salesPlanUser
      * @return \Illuminate\Http\Response
      */
-    public function show(SalesPlanUser $salesPlanUser)
+    public function show(SalesPlan $salesPlan, User $user)
     {
         //
     }
@@ -56,7 +57,7 @@ class SalesPlanUserController extends Controller
      * @param  \App\Models\SalesPlanUser  $salesPlanUser
      * @return \Illuminate\Http\Response
      */
-    public function edit(SalesPlanUser $salesPlanUser)
+    public function edit(SalesPlan $salesPlan, User $user)
     {
         //
     }
@@ -68,7 +69,7 @@ class SalesPlanUserController extends Controller
      * @param  \App\Models\SalesPlanUser  $salesPlanUser
      * @return \Illuminate\Http\Response
      */
-    public function update(UpdateSalesPlanUserRequest $request, SalesPlanUser $salesPlanUser)
+    public function update(UpdateSalesPlanUserRequest $request, SalesPlan $salesPlan, User $user)
     {
         //
     }
@@ -79,7 +80,7 @@ class SalesPlanUserController extends Controller
      * @param  \App\Models\SalesPlanUser  $salesPlanUser
      * @return \Illuminate\Http\Response
      */
-    public function destroy(SalesPlanUser $salesPlanUser)
+    public function destroy(SalesPlan $salesPlan, User $user)
     {
         //
     }

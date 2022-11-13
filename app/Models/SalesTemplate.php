@@ -18,11 +18,11 @@ class SalesTemplate extends Model
 
     public function primarySegments()
     {
-        return $this->hasMany(SalesTemplateSegment::class)->where('type', 1);
+        return $this->hasMany(Segment::class)->where('type', 1);
     }
 
     public function secondarySegments()
     {
-        return $this->hasMany(SalesTemplateSegment::class)->where('type', 2);
+        return $this->hasMany(Segment::class)->where('type', 2);
     }
 }

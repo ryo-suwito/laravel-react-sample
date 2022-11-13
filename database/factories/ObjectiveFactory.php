@@ -2,14 +2,13 @@
 
 namespace Database\Factories;
 
-use App\Models\SalesPlan;
-use App\Models\User;
+use App\Models\SalesPlanUser;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\SalesPlanObjective>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Objective>
  */
-class SalesPlanObjectiveFactory extends Factory
+class ObjectiveFactory extends Factory
 {
     /**
      * Define the model's default state.
@@ -19,8 +18,7 @@ class SalesPlanObjectiveFactory extends Factory
     public function definition()
     {
         return [
-            'user_id' => User::factory(),
-            'sales_plan_id' => SalesPlan::factory(),
+            'sales_plan_user_id' => SalesPlanUser::factory(),
             'objective' => fake()->text(),
             'action' => fake()->text(),
             'due_date' => fake()->dateTime(),

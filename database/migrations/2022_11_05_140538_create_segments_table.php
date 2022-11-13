@@ -14,7 +14,7 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('sales_template_segments', function (Blueprint $table) {
+        Schema::create('segments', function (Blueprint $table) {
             $table->id();
             $table->foreignIdFor(SalesTemplate::class)->constrained()->cascadeOnDelete()->cascadeOnUpdate();
             $table->string('name');
@@ -30,6 +30,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('sales_template_segments');
+        Schema::dropIfExists('segments');
     }
 };

@@ -4,6 +4,7 @@ namespace Database\Factories;
 
 use App\Enums\SalesPlanUserStatus;
 use App\Models\SalesPlan;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -20,6 +21,7 @@ class SalesPlanUserFactory extends Factory
     {
         return [
             'sales_plan_id' => SalesPlan::factory(),
+            'user_id' => User::factory(),
             'assigned_date' => fake()->dateTime(),
             'status' => SalesPlanUserStatus::INCOMPLETE,
         ];

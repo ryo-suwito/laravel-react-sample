@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\StoreSalesTemplateSegmentRequest;
-use App\Http\Requests\UpdateSalesTemplateSegmentRequest;
-use App\Models\SalesTemplateSegment;
+use App\Http\Requests\StoreSegmentRequest;
+use App\Http\Requests\UpdateSegmentRequest;
+use App\Models\Segment;
 
 class SalesTemplateSegmentController extends Controller
 {
@@ -31,10 +31,10 @@ class SalesTemplateSegmentController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \App\Http\Requests\StoreSalesTemplateSegmentRequest  $request
+     * @param  \App\Http\Requests\StoreSegmentRequest  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(StoreSalesTemplateSegmentRequest $request)
+    public function store(StoreSegmentRequest $request)
     {
         //
     }
@@ -42,10 +42,10 @@ class SalesTemplateSegmentController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  \App\Models\SalesTemplateSegment  $SalesTemplateSegment
+     * @param  \App\Models\Segment  $Segment
      * @return \Illuminate\Http\Response
      */
-    public function show(SalesTemplateSegment $SalesTemplateSegment)
+    public function show(Segment $Segment)
     {
         //
     }
@@ -53,10 +53,10 @@ class SalesTemplateSegmentController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\Models\SalesTemplateSegment  $SalesTemplateSegment
+     * @param  \App\Models\Segment  $Segment
      * @return \Illuminate\Http\Response
      */
-    public function edit(SalesTemplateSegment $SalesTemplateSegment)
+    public function edit(Segment $Segment)
     {
         //
     }
@@ -64,11 +64,11 @@ class SalesTemplateSegmentController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \App\Http\Requests\UpdateSalesTemplateSegmentRequest  $request
-     * @param  \App\Models\SalesTemplateSegment  $SalesTemplateSegment
+     * @param  \App\Http\Requests\UpdateSegmentRequest  $request
+     * @param  \App\Models\Segment  $Segment
      * @return \Illuminate\Http\Response
      */
-    public function update(UpdateSalesTemplateSegmentRequest $request, SalesTemplateSegment $SalesTemplateSegment)
+    public function update(UpdateSegmentRequest $request, Segment $Segment)
     {
         //
     }
@@ -76,10 +76,10 @@ class SalesTemplateSegmentController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Models\SalesTemplateSegment  $SalesTemplateSegment
+     * @param  \App\Models\Segment  $Segment
      * @return \Illuminate\Http\Response
      */
-    public function destroy(SalesTemplateSegment $SalesTemplateSegment)
+    public function destroy(Segment $Segment)
     {
         //
     }

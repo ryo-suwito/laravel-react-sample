@@ -6,7 +6,7 @@ use App\Enums\ReviewCycle;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class SalesPlanUserTarget extends Model
+class Target extends Model
 {
     use HasFactory;
 

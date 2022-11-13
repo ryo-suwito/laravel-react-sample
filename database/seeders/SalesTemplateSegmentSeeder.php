@@ -3,10 +3,10 @@
 namespace Database\Seeders;
 
 use App\Models\SalesTemplate;
-use App\Models\SalesTemplateSegment;
+use App\Models\Segment;
 use Illuminate\Database\Seeder;
 
-class SalesTemplateSegmentSeeder extends Seeder
+class SegmentSeeder extends Seeder
 {
     /**
      * Run the database seeds.
@@ -19,38 +19,38 @@ class SalesTemplateSegmentSeeder extends Seeder
             return;
         }
         foreach (SalesTemplate::get() as $salesTemplate) {
-            SalesTemplateSegment::create([
+            Segment::create([
                 'sales_template_id' => $salesTemplate->id,
                 'name' => 'Building',
                 'vertical' => 1,
                 'horizontal' => 0,
             ]);
-            SalesTemplateSegment::create([
+            Segment::create([
                 'sales_template_id' => $salesTemplate->id,
                 'name' => 'Shipping',
                 'vertical' => 1,
                 'horizontal' => 0,
             ]);
-            SalesTemplateSegment::create([
+            Segment::create([
                 'sales_template_id' => $salesTemplate->id,
                 'name' => 'Automotive',
                 'vertical' => 1,
                 'horizontal' => 0,
             ]);
 
-            SalesTemplateSegment::create([
+            Segment::create([
                 'sales_template_id' => $salesTemplate->id,
                 'name' => 'Satisfy',
                 'vertical' => 0,
                 'horizontal' => 1,
             ]);
-            SalesTemplateSegment::create([
+            Segment::create([
                 'sales_template_id' => $salesTemplate->id,
                 'name' => 'Grow',
                 'vertical' => 0,
                 'horizontal' => 1,
             ]);
-            SalesTemplateSegment::create([
+            Segment::create([
                 'sales_template_id' => $salesTemplate->id,
                 'name' => 'New',
                 'vertical' => 0,

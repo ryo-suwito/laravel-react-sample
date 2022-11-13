@@ -10,13 +10,13 @@ use function Pest\Laravel\put;
 
 test('Sales director can create/update/delete sales template.', function () {
     actingAs(createSalesDirector());
-    get(route('sales-templates.create'))->assertOk();
+    get(route('templates.create'))->assertOk();
 
     $payload = [
         'name' => 'New Sales Plan Template',
     ];
 
-    post(route('sales-templates.store', $payload))->assertCreated();
+    post(route('templates.store', $payload))->assertCreated();
 
     assertDatabaseHas('sales_templates', $payload);
 
@@ -25,23 +25,23 @@ test('Sales director can create/update/delete sales template.', function () {
     ];
 
     $salesTemplate = SalesTemplate::first();
-    get(route('sales-templates.edit', $salesTemplate))->assertOk();
-    put(route('sales-templates.update', $salesTemplate), $payload)->assertOk();
+    get(route('templates.edit', $salesTemplate))->assertOk();
+    put(route('templates.update', $salesTemplate), $payload)->assertOk();
 
-    get(route('sales-templates.index'))->assertOk();
+    get(route('templates.index'))->assertOk();
 
-    delete(route('sales-templates.destroy', $salesTemplate))->assertOk();
+    delete(route('templates.destroy', $salesTemplate))->assertOk();
 });
 
 test('Staff can create/update/delete sales template.', function () {
     actingAs(createStaff());
-    get(route('sales-templates.create'))->assertOk();
+    get(route('templates.create'))->assertOk();
 
     $payload = [
         'name' => 'New Sales Plan Template',
     ];
 
-    post(route('sales-templates.store', $payload))->assertCreated();
+    post(route('templates.store', $payload))->assertCreated();
 
     assertDatabaseHas('sales_templates', $payload);
 
@@ -50,10 +50,10 @@ test('Staff can create/update/delete sales template.', function () {
     ];
 
     $salesTemplate = SalesTemplate::first();
-    get(route('sales-templates.edit', $salesTemplate))->assertOk();
-    put(route('sales-templates.update', $salesTemplate), $payload)->assertOk();
+    get(route('templates.edit', $salesTemplate))->assertOk();
+    put(route('templates.update', $salesTemplate), $payload)->assertOk();
 
-    get(route('sales-templates.index'))->assertOk();
+    get(route('templates.index'))->assertOk();
 
-    delete(route('sales-templates.destroy', $salesTemplate))->assertOk();
+    delete(route('templates.destroy', $salesTemplate))->assertOk();
 });

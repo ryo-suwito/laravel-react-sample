@@ -4,7 +4,7 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 
-class SalesPlanUserTargetSeeder extends Seeder
+class ObjectiveSeeder extends Seeder
 {
     /**
      * Run the database seeds.

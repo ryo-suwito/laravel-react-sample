@@ -2,11 +2,11 @@
 
 namespace App\Policies;
 
-use App\Models\SalesPlanObjective;
+use App\Models\Objective;
 use App\Models\User;
 use Illuminate\Auth\Access\HandlesAuthorization;
 
-class SalesPlanObjectivePolicy
+class ObjectivePolicy
 {
     use HandlesAuthorization;
 
@@ -25,10 +25,10 @@ class SalesPlanObjectivePolicy
      * Determine whether the user can view the model.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\SalesPlanObjective  $salesPlanObjective
+     * @param  \App\Models\Objective  $Objective
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function view(User $user, SalesPlanObjective $salesPlanObjective)
+    public function view(User $user, SalesPlan $salesPlan, User $user, Objective $objective)
     {
         //
     }
@@ -48,10 +48,10 @@ class SalesPlanObjectivePolicy
      * Determine whether the user can update the model.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\SalesPlanObjective  $salesPlanObjective
+     * @param  \App\Models\Objective  $Objective
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function update(User $user, SalesPlanObjective $salesPlanObjective)
+    public function update(User $user, SalesPlan $salesPlan, User $user, Objective $objective)
     {
         //
     }
@@ -60,10 +60,10 @@ class SalesPlanObjectivePolicy
      * Determine whether the user can delete the model.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\SalesPlanObjective  $salesPlanObjective
+     * @param  \App\Models\Objective  $Objective
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function delete(User $user, SalesPlanObjective $salesPlanObjective)
+    public function delete(User $user, SalesPlan $salesPlan, User $user, Objective $objective)
     {
         //
     }
@@ -72,10 +72,10 @@ class SalesPlanObjectivePolicy
      * Determine whether the user can restore the model.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\SalesPlanObjective  $salesPlanObjective
+     * @param  \App\Models\Objective  $Objective
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function restore(User $user, SalesPlanObjective $salesPlanObjective)
+    public function restore(User $user, SalesPlan $salesPlan, User $user, Objective $objective)
     {
         //
     }
@@ -84,10 +84,10 @@ class SalesPlanObjectivePolicy
      * Determine whether the user can permanently delete the model.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\SalesPlanObjective  $salesPlanObjective
+     * @param  \App\Models\Objective  $Objective
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function forceDelete(User $user, SalesPlanObjective $salesPlanObjective)
+    public function forceDelete(User $user, SalesPlan $salesPlan, User $user, Objective $objective)
     {
         //
     }

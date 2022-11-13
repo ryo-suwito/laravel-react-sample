@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\StoreSalesPlanUserTargetRequest;
-use App\Http\Requests\UpdateSalesPlanUserTargetRequest;
-use App\Models\SalesPlanUserTarget;
+use App\Http\Requests\StoreTargetRequest;
+use App\Http\Requests\UpdateTargetRequest;
+use App\Models\SalesPlan;
+use App\Models\Target;
+use App\Models\User;
 
 class SalesPlanUserTargetController extends Controller
 {
@@ -31,10 +33,10 @@ class SalesPlanUserTargetController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \App\Http\Requests\StoreSalesPlanUserTargetRequest  $request
+     * @param  \App\Http\Requests\StoreTargetRequest  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(StoreSalesPlanUserTargetRequest $request)
+    public function store(StoreTargetRequest $request)
     {
         //
     }
@@ -42,10 +44,10 @@ class SalesPlanUserTargetController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  \App\Models\SalesPlanUserTarget  $SalesPlanUserTarget
+     * @param  \App\Models\Target  $Target
      * @return \Illuminate\Http\Response
      */
-    public function show(SalesPlanUserTarget $SalesPlanUserTarget)
+    public function show(SalesPlan $salesPlan, User $user, Target $target)
     {
         //
     }
@@ -53,10 +55,10 @@ class SalesPlanUserTargetController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\Models\SalesPlanUserTarget  $SalesPlanUserTarget
+     * @param  \App\Models\Target  $Target
      * @return \Illuminate\Http\Response
      */
-    public function edit(SalesPlanUserTarget $SalesPlanUserTarget)
+    public function edit(SalesPlan $salesPlan, User $user, Target $target)
     {
         //
     }
@@ -64,11 +66,11 @@ class SalesPlanUserTargetController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \App\Http\Requests\UpdateSalesPlanUserTargetRequest  $request
-     * @param  \App\Models\SalesPlanUserTarget  $SalesPlanUserTarget
+     * @param  \App\Http\Requests\UpdateTargetRequest  $request
+     * @param  \App\Models\Target  $Target
      * @return \Illuminate\Http\Response
      */
-    public function update(UpdateSalesPlanUserTargetRequest $request, SalesPlanUserTarget $SalesPlanUserTarget)
+    public function update(UpdateTargetRequest $request, SalesPlan $salesPlan, User $user, Target $target)
     {
         //
     }
@@ -76,10 +78,10 @@ class SalesPlanUserTargetController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Models\SalesPlanUserTarget  $SalesPlanUserTarget
+     * @param  \App\Models\Target  $Target
      * @return \Illuminate\Http\Response
      */
-    public function destroy(SalesPlanUserTarget $SalesPlanUserTarget)
+    public function destroy(SalesPlan $salesPlan, User $user, Target $target)
     {
         //
     }
