@@ -15,7 +15,7 @@ return [
         5 => 'Annually',
         6 => 'Half-Yearly',
     ],
-    'sales_plan_status' => [
+    'plan_status' => [
         1 => 'Drafted',
         2 => 'Pending Approval',
         3 => 'Approved',

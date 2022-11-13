@@ -11,11 +11,11 @@ class Objective extends Model
 
     public function user()
     {
-        return $this->hasOneThrough(User::class, SalesPlanUser::class);
+        return $this->hasOneThrough(User::class, PlanUser::class);
     }
 
-    public function salesPlan()
+    public function Plan()
     {
-        return $this->hasOneThrough(SalesPlan::class, SalesPlanUser::class);
+        return $this->hasOneThrough(Plan::class, PlanUser::class);
     }
 }

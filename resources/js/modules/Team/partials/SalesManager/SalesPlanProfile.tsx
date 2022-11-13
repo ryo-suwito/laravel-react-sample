@@ -3,7 +3,7 @@ import ActivityTable from "../ActivityTable"
 import ObjectiveTable from "../ObjectiveTable"
 import TotalSalesTable from "../TotalSalesTable"
 
-const SalesPlanProfile = () => {
+const PlanProfile = () => {
   return (
     <>
       <Grid container spacing={3}>
@@ -24,4 +24,4 @@ const SalesPlanProfile = () => {
   )
 }
 
-export default SalesPlanProfile
+export default PlanProfile

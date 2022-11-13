@@ -1,8 +1,8 @@
 <?php
 
 use App\Models\Role;
-use App\Models\SalesPlan;
-use App\Models\SalesPlanUser;
+use App\Models\Plan;
+use App\Models\PlanUser;
 use App\Models\User;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
@@ -88,16 +88,16 @@ function createStaff($actingAs = true): User|Authenticatable
     return $staff;
 }
 
-function createSalesPlanForTemplate($template)
+function createPlanForTemplate($template)
 {
-    return SalesPlan::factory()->for($template)->create();
+    return Plan::factory()->for($template)->create();
 }
 
-function createSalesPlanWithUser($model)
+function createPlanWithUser($model)
 {
-    $salesPlan = SalesPlan::factory()->state(['tenant_id' => $model->tenant_id])->create();
+    $Plan = Plan::factory()->state(['tenant_id' => $model->tenant_id])->create();
 
-    SalesPlanUser::factory()->for($model)->for($salesPlan)->create();
+    PlanUser::factory()->for($model)->for($Plan)->create();
 
-    return $salesPlan;
+    return $Plan;
 }

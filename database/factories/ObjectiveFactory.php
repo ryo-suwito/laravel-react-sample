@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\Models\SalesPlanUser;
+use App\Models\PlanUser;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -18,7 +18,7 @@ class ObjectiveFactory extends Factory
     public function definition()
     {
         return [
-            'sales_plan_user_id' => SalesPlanUser::factory(),
+            'plan_user_id' => PlanUser::factory(),
             'objective' => fake()->text(),
             'action' => fake()->text(),
             'due_date' => fake()->dateTime(),

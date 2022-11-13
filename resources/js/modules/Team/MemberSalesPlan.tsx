@@ -4,11 +4,11 @@ import { Grid } from "@mui/material"
 import route from "ziggy-js"
 import { useState, } from "react"
 import MemberTabs from "./partials/MemberTabs"
-import SMSalesPlanTeam from "./partials/SalesManager/SalesPlanTeam"
-import SMSalesPlanProfile from "./partials/SalesManager/SalesPlanProfile"
-import SRSalesPlanProfile from "./partials/SalesRep/SalesPlanProfile"
+import SMPlanTeam from "./partials/SalesManager/PlanTeam"
+import SMPlanProfile from "./partials/SalesManager/PlanProfile"
+import SRPlanProfile from "./partials/SalesRep/PlanProfile"
 
-const MemberSalesPlan = ({ personal_info }) => {
+const MemberPlan = ({ personal_info }) => {
   const [activeTab, setActiveTab] = useState('team')
 
   return (
@@ -37,11 +37,11 @@ const MemberSalesPlan = ({ personal_info }) => {
                     </div>
                   </div>
                   <div>
-                    {activeTab == 'team' ? <SMSalesPlanTeam  /> : <SMSalesPlanProfile />}
+                    {activeTab == 'team' ? <SMPlanTeam  /> : <SMPlanProfile />}
                   </div>
                 </>
               ) : undefined}
-              {personal_info.is_sales_rep ? (<SRSalesPlanProfile />) : undefined}
+              {personal_info.is_sales_rep ? (<SRPlanProfile />) : undefined}
             </Grid>
           </Grid>
         </div>
@@ -50,4 +50,4 @@ const MemberSalesPlan = ({ personal_info }) => {
   )
 }
 
-export default MemberSalesPlan
+export default MemberPlan

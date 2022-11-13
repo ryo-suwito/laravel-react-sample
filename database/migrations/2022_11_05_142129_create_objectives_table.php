@@ -1,6 +1,6 @@
 <?php
 
-use App\Models\SalesPlanUser;
+use App\Models\PlanUser;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -16,7 +16,7 @@ return new class extends Migration
     {
         Schema::create('objectives', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(SalesPlanUser::class)->constrained()->cascadeOnDelete()->cascadeOnUpdate();
+            $table->foreignIdFor(PlanUser::class)->constrained()->cascadeOnDelete()->cascadeOnUpdate();
             $table->string('objective');
             $table->string('action');
             $table->dateTime('due_date');

@@ -20,8 +20,8 @@ class Segment extends Model
      */
     protected $guarded = [];
 
-    public function salesTemplate()
+    public function Template()
     {
-        return $this->belongsTo(SalesTemplate::class);
+        return $this->belongsTo(Template::class);
     }
 }

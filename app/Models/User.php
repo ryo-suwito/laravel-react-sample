@@ -97,8 +97,8 @@ class User extends Authenticatable
         if ($search) {
             return $query->where(
                 fn ($query) => $query
-                    ->where('first_name', 'like', '%'.$search.'%')
-                    ->orWhere('last_name', 'like', '%'.$search.'%')
+                    ->where('first_name', 'like', '%' . $search . '%')
+                    ->orWhere('last_name', 'like', '%' . $search . '%')
             );
         }
     }
@@ -133,13 +133,13 @@ class User extends Authenticatable
         ];
     }
 
-    public function salesPlan()
+    public function Plan()
     {
-        return $this->hasOneThrough(SalesPlan::class, SalesPlanUser::class, 'user_id', 'id');
+        return $this->hasOneThrough(Plan::class, PlanUser::class, 'user_id', 'id');
     }
 
     public function objectives()
     {
-        return $this->hasManyThrough(Objective::class, SalesPlanUser::class);
+        return $this->hasManyThrough(Objective::class, PlanUser::class);
     }
 }

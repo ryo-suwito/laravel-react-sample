@@ -23,10 +23,10 @@ class DatabaseSeeder extends Seeder
             InitialSeeder::class,
             TenantSeeder::class,
             UserSeeder::class,
-            // SalesTemplateSeeder::class,
+            // TemplateSeeder::class,
             // SegmentSeeder::class,
-            SalesPlanSeeder::class,
-            // SalesPlanUserSeeder::class,
+            PlanSeeder::class,
+            // PlanUserSeeder::class,
         ]);
     }
 }

@@ -1,6 +1,6 @@
 <?php
 
-use App\Models\SalesPlanUser;
+use App\Models\PlanUser;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -16,10 +16,10 @@ return new class extends Migration
     {
         Schema::create('targets', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(SalesPlanUser::class)->constrained()->cascadeOnDelete()->cascadeOnUpdate();
+            $table->foreignIdFor(PlanUser::class)->constrained()->cascadeOnDelete()->cascadeOnUpdate();
             $table->foreignId('primary_segment_id')->constrained('segments')->cascadeOnDelete()->cascadeOnUpdate();
             $table->foreignId('secondary_segment_id')->constrained('segments')->cascadeOnDelete()->cascadeOnUpdate();
-            $table->string('review_cycle')->comment('for reference only, should match with the sales_plans table.');
+            $table->string('review_cycle')->comment('for reference only, should match with the plans table.');
             $table->unsignedTinyInteger('period')->comment('2022, 2022-Q1, 2022-Q2, 2022-Q3, 2022-Q4');
             $table->unsignedInteger('assigned_target_result')->nullable()->comment('for top-down plan_type, director/manager assign target.');
             $table->unsignedInteger('assigned_target_activity')->nullable()->comment('for top-down plan_type, director/manager assign target.');

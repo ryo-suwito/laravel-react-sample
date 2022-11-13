@@ -28,7 +28,7 @@ class TargetPolicy
      * @param  \App\Models\Target  $Target
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function view(User $user, SalesPlan $salesPlan, User $user, Target $target)
+    public function view(User $user, Plan $Plan, User $user, Target $target)
     {
         //
     }
@@ -51,7 +51,7 @@ class TargetPolicy
      * @param  \App\Models\Target  $Target
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function update(User $user, SalesPlan $salesPlan, User $user, Target $target)
+    public function update(User $user, Plan $Plan, User $user, Target $target)
     {
         //
     }
@@ -63,7 +63,7 @@ class TargetPolicy
      * @param  \App\Models\Target  $Target
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function delete(User $user, SalesPlan $salesPlan, User $user, Target $target)
+    public function delete(User $user, Plan $Plan, User $user, Target $target)
     {
         //
     }
@@ -75,7 +75,7 @@ class TargetPolicy
      * @param  \App\Models\Target  $Target
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function restore(User $user, SalesPlan $salesPlan, User $user, Target $target)
+    public function restore(User $user, Plan $Plan, User $user, Target $target)
     {
         //
     }
@@ -87,7 +87,7 @@ class TargetPolicy
      * @param  \App\Models\Target  $Target
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function forceDelete(User $user, SalesPlan $salesPlan, User $user, Target $target)
+    public function forceDelete(User $user, Plan $Plan, User $user, Target $target)
     {
         //
     }

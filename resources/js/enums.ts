@@ -13,19 +13,19 @@ export enum Permission {
 
   FORCE_DELETE_USER = 'force-delete-user',
 
-  MANAGE_SALES_TEMPLATE = 'manager-sales-template',
+  MANAGE_SALES_TEMPLATE = 'manager-template',
 
   APPROVE_ORG_PLANS = 'approve-org-plans',
 
   APPROVE_TEAM_PLANS = 'approve-team-plans',
 
-  PUBLISH_SALES_PLAN = 'publish-sales-plan',
+  PUBLISH_SALES_PLAN = 'publish-plan',
 
-  VIEW_ORG_SALES_PLAN = 'view-org-sales-plan',
+  VIEW_ORG_SALES_PLAN = 'view-org-plan',
 
-  VIEW_TEAM_SALES_PLAN = 'view-team-sales-plan',
+  VIEW_TEAM_SALES_PLAN = 'view-team-plan',
 
-  VIEW_REP_SALES_PLAN = 'view-rep-sales-plan',
+  VIEW_REP_SALES_PLAN = 'view-rep-plan',
 
   MANAGE_LABELS = 'manage-labels',
 

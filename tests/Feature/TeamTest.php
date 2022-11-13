@@ -2,7 +2,7 @@
 
 use App\Models\Role;
 use App\Models\User;
-use Database\Seeders\SalesPlanSeeder;
+use Database\Seeders\PlanSeeder;
 use Inertia\Testing\AssertableInertia;
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\delete;
@@ -176,11 +176,11 @@ test('Sales manager can view team member dashboard.', function () {
 //     actingAs($boss);
 //     $member = createSalesRep($boss);
 
-//     seed(SalesPlanSeeder::class);
+//     seed(PlanSeeder::class);
 
-//     $response = get(route('teams.member.sales_plan', $member))->assertOk();
+//     $response = get(route('teams.member.plan', $member))->assertOk();
 //     $response->assertInertia(
-//         fn (AssertableInertia $page) => $page->component('Team/MemberSalesPlan')
+//         fn (AssertableInertia $page) => $page->component('Team/MemberPlan')
 //             ->hasAll(['personal', 'team'])
 //     );
 // })->only();
