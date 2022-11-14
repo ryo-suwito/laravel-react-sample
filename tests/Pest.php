@@ -1,9 +1,11 @@
 <?php
 
 use App\Models\Role;
+use App\Models\SalesPlan;
+use App\Models\SalesPlanUser;
 use App\Models\User;
+use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
-use function Pest\Laravel\actingAs;
 
 /*
 |--------------------------------------------------------------------------
@@ -43,74 +45,57 @@ expect()->extend('toBeOne', function () {
 | global functions to help you to reduce the number of lines of code in your test files.
 |
 */
-function createSalesDirector()
+function createSalesDirector(): User|Authenticatable
 {
     $salesDirectorRole = Role::whereName(Role::SALES_DIRECTOR)->first();
 
     return User::factory()->hasAttached($salesDirectorRole)->create();
 }
 
-function actingAsSalesDirector()
-{
-    $salesDirector = createSalesDirector();
-    actingAs($salesDirector);
-
-    return $salesDirector;
-}
-
-function createSalesManager($boss = null)
+function createSalesManager($boss = null): User|Authenticatable
 {
     $salesManagerRole = Role::whereName(Role::SALES_MANAGER)->first();
 
-    $return = User::factory()->hasAttached($salesManagerRole);
+    $user = User::factory()->hasAttached($salesManagerRole);
 
     if ($boss) {
-        $return = $return->for($boss, 'parent')->state(['tenant_id' => $boss->tenant_id]);
+        $user = $user->for($boss, 'parent')->state(['tenant_id' => $boss->tenant_id]);
     }
 
-    return $return->create();
+    return $user->create();
 }
 
-function createSalesRep($boss = null)
+function createSalesRep($boss = null): User|Authenticatable
 {
     $salesRepRole = Role::whereName(Role::SALES_REP)->first();
 
-    $return = User::factory()->hasAttached($salesRepRole);
+    $user = User::factory()->hasAttached($salesRepRole);
     if ($boss) {
-        $return = $return->for($boss, 'parent')->state(['tenant_id' => $boss->tenant_id]);
+        $user = $user->for($boss, 'parent')->state(['tenant_id' => $boss->tenant_id]);
     }
 
-    return $return->create();
+    return $user->create();
 }
 
-function actingAsSalesManager()
-{
-    $salesManager = createSalesManager();
-    actingAs($salesManager);
-
-    return $salesManager;
-}
-
-function actingAsSalesRep()
-{
-    $salesRep = createSalesRep();
-    actingAs($salesRep);
-
-    return $salesRep;
-}
-
-function createStaff()
+function createStaff($actingAs = true): User|Authenticatable
 {
     $staffRole = Role::whereName(Role::STAFF)->first();
-
-    return User::factory()->hasAttached($staffRole)->create();
-}
-
-function actingAsStaff()
-{
-    $staff = createStaff();
-
-    actingAs($staff);
+    $staff = User::factory()->hasAttached($staffRole)->create();
+    if ($actingAs) {
+        test()->actingAs($staff);
+    }
 
     return $staff;
+}
+
+function createSalesPlanForTemplate($template)
+{
+    return SalesPlan::factory()->for($template)->create();
+}
+
+function createSalesPlanForUser($model)
+{
+    $salesPlanUser = SalesPlanUser::factory()->for($model)->create();
+
+    return SalesPlan::find($salesPlanUser->sales_plan_id);
 }

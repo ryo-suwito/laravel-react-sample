@@ -41,6 +41,13 @@ interface BackendInertiaProps extends PageProps {
   color_themes?: Record<string, string>,
 }
 
+InertiaProgress.init({
+  delay: 0,
+  color: 'var(--color-warning)', //'#4B5563',
+  includeCSS: true,
+  showSpinner: false,
+});
+
 createInertiaApp({
   title: (title) => `${title} - ${appName}`,
   resolve: (name) => resolvePageComponent<any>(
@@ -110,5 +117,3 @@ createInertiaApp({
     );
   },
 });
-
-InertiaProgress.init({ color: '#4B5563' });

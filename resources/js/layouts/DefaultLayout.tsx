@@ -10,7 +10,7 @@ interface Props {
 
 const DefaultLayout = (props: Props) => {
   return (
-    <div className={props.theme}>
+    <div className={props.theme ?? ''}>
       <div className="w-full flex h-full bg-main-bg text-main-fg">
         <Drawer variant="persistent" anchor="left" open={true}
           className="border-box w-[248px] h-full overflow-hidden border-0"

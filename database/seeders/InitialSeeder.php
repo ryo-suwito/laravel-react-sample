@@ -23,27 +23,28 @@ class InitialSeeder extends Seeder
         ])->create();
 
         // Staff
-        $staffRole = Role::whereName(Role::TENANT_ADMIN)->first();
+        $staffRole = Role::whereName(Role::STAFF)->first();
+        $admin = Role::whereName(Role::TENANT_ADMIN)->first();
 
         User::factory()->state([
             'tenant_id' => $tenant->id,
             'first_name' => 'Eric',
             'last_name' => 'San',
             'email' => 'eric.san@altern8.sg',
-        ])->create()->assignRole($staffRole);
+        ])->create()->assignRole([$staffRole, $admin]);
 
         User::factory()->state([
             'tenant_id' => $tenant->id,
             'first_name' => 'Kenneth',
             'last_name' => 'Lim',
             'email' => 'kenneth.lim@altern8.sg',
-        ])->create()->assignRole($staffRole);
+        ])->create()->assignRole([$staffRole, $admin]);
 
         User::factory()->state([
             'tenant_id' => $tenant->id,
             'first_name' => 'Joseph',
             'last_name' => 'Dicdican',
             'email' => 'jdicdican@nerubia.com',
-        ])->create()->assignRole($staffRole);
+        ])->create()->assignRole([$staffRole, $admin]);
     }
 }
