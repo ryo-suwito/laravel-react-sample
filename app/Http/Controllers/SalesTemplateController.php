@@ -26,7 +26,9 @@ class SalesTemplateController extends Controller
     public function index()
     {
         try {
-            return inertia('SalesTemplate/Index');
+            $sales_templates = SalesTemplate::select('id', 'name')->get();
+
+            return inertia('SalesTemplate/Index', compact('sales_templates'));
         } catch (\Throwable $th) {
             report($th);
             abort(500);
@@ -112,5 +114,12 @@ class SalesTemplateController extends Controller
      */
     public function destroy(SalesTemplate $salesTemplate)
     {
+        try {
+            $salesTemplate->delete();
+            return redirect()->route('sales-templates.index')->with('message', 'Sales plan template deleted');
+        } catch (\Throwable $th) {
+            report($th);
+            return back()->with('error', config('system-text.error'));
+        }
     }
 }

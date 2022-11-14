@@ -1,4 +1,6 @@
+import ConfirmDeleteDialog from "@/components/ConfirmDeleteDialog"
 import Header from "@/components/Header"
+import useConfirmDeletes from "@/hooks/useConfirmDeletes"
 import { Inertia } from "@inertiajs/inertia"
 import { Add } from "@mui/icons-material"
 import { Button, Grid } from "@mui/material"
@@ -6,27 +8,35 @@ import { useState } from "react"
 import route from "ziggy-js"
 import SalesTemplateTabs from "./partials/SalesTemplateTabs"
 
-const Index = (_props) => {
-  const [hasData, setHasData] = useState(false)
-  const data = [
-    { id: 1, name: 'Sales Plan Template 1' },
-    { id: 2, name: 'Sales Plan Template 2' },
-  ]
+type SalesTemplateData = {
+  id: number,
+  name: string,
+}
+interface Props {
+  sales_templates: SalesTemplateData[],
+}
+
+const Index = (props: Props) => {
+  const {
+    deleteOpen,
+    isDeleting,
+    recordToDelete: record,
+    confirmDelete,
+    cancelDelete,
+    confirmedDelete,
+  } = useConfirmDeletes({ routeName: 'sales-templates.destroy' })
 
   return (
     <>
       <Header
         title="Sales Plan Configuration"
-        endHeader={(
-          <button className="bg-success px-2 py-1 rounded-md" onClick={() => setHasData(!hasData)}>toggle with data</button>
-        )}
       />
       <div className="w-full">
         <SalesTemplateTabs active="templates" />
         <div className="px-8 py-6">
-          {!hasData ? <Grid container spacing={3}>
+          {props.sales_templates.length == 0  ? <Grid container spacing={3}>
             <Grid item md={9}>
-              <div className="h-[calc(100vh-260px)] border border-gray-200 rounded-lg px-8 py-6 flex flex-col items-center justify-center space-y-2">
+              <div className="min-h-[calc(100vh-215px)] border border-gray-200 rounded-lg px-8 py-6 flex flex-col items-center justify-center space-y-2">
                 <div className="text-[30px] text-black">{'Sales Plan Template'}</div>
                 <div className="text-xl text-black">{"You haven't any sales plan template, you can create sales plan template here"}</div>
                 <div className="pt-5 flex flex-row items-center justify-center space-x-6">
@@ -41,7 +51,7 @@ const Index = (_props) => {
               </div>
             </Grid>
             <Grid item md={3}>
-              <div className="h-[calc(100vh-260px)] border border-gray-200 rounded-lg px-8 py-6">
+              <div className="min-h-[calc(100vh-215px)] border border-gray-200 rounded-lg px-8 py-6">
                 <Grid container spacing={3}>
                   <Grid item md={12}>
                     <div className="text-xl font-semibold">What is RACE Plan Template?</div>
@@ -68,7 +78,7 @@ const Index = (_props) => {
                 </div>
               </div>
               <Grid container spacing={1.5} className="mt-2">
-                {data.map(row => (
+                {props.sales_templates.map(row => (
                   <Grid key={row.id} item md={12}>
                     <div className="rounded-lg border border-gray-200 px-6 py-2.5 flex items-center justify-between">
                       <div className="grow text-2xl font-medium truncate text-ellipsis">{row.name}</div>
@@ -79,7 +89,10 @@ const Index = (_props) => {
                         >
                           {'Make Sales Plan'}
                         </Button>
-                        <button className="px-4 py-2 text-error flex items-center justify-start space-x-2 opacity-90 hover:opacity-100">
+                        <button
+                          className="px-4 py-2 text-error flex items-center justify-start space-x-2 opacity-90 hover:opacity-100"
+                          onClick={(e) => confirmDelete(e, row)}
+                        >
                           <div className="w-3 h-3 rounded-full bg-error"></div>
                           <div>Delete</div>
                         </button>
@@ -92,6 +105,16 @@ const Index = (_props) => {
           )}
         </div>
       </div>
+
+      <ConfirmDeleteDialog
+        role="confirm-delete-sales-template"
+        title={'Delete Sales Plan Template'}
+        body={'Are you sure to delete ' + (record?.name ?? '') + '?'}
+        deleteOpen={deleteOpen}
+        isDeleting={isDeleting}
+        cancelDelete={cancelDelete}
+        confirmedDelete={confirmedDelete}
+      />
     </>
   )
 }
