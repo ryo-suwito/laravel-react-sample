@@ -1,19 +1,30 @@
 import Header from "@/components/Header"
 import { Inertia } from "@inertiajs/inertia"
+import { Add } from "@mui/icons-material"
 import { Button, Grid } from "@mui/material"
+import { useState } from "react"
 import route from "ziggy-js"
 import SalesTemplateTabs from "./partials/SalesTemplateTabs"
 
 const Index = (_props) => {
+  const [hasData, setHasData] = useState(false)
+  const data = [
+    { id: 1, name: 'Sales Plan Template 1' },
+    { id: 2, name: 'Sales Plan Template 2' },
+  ]
+
   return (
     <>
       <Header
         title="Sales Plan Configuration"
+        endHeader={(
+          <button className="bg-success px-2 py-1 rounded-md" onClick={() => setHasData(!hasData)}>toggle with data</button>
+        )}
       />
       <div className="w-full">
         <SalesTemplateTabs active="templates" />
-        <div className="px-8 py-10">
-          <Grid container spacing={3}>
+        <div className="px-8 py-6">
+          {!hasData ? <Grid container spacing={3}>
             <Grid item md={9}>
               <div className="h-[calc(100vh-260px)] border border-gray-200 rounded-lg px-8 py-6 flex flex-col items-center justify-center space-y-2">
                 <div className="text-[30px] text-black">{'Sales Plan Template'}</div>
@@ -43,7 +54,42 @@ const Index = (_props) => {
                 </Grid>
               </div>
             </Grid>
-          </Grid>
+          </Grid> : (
+            <>
+              <div className="flex items-center justify-start space-x-4">
+                <div className="text-2xl font-medium">Sales Plan Templates</div>
+                <div>
+                  <Button
+                    onClick={() => Inertia.visit(route('sales-templates.create'))}
+                    className="w-full bg-primary rounded-lg px-4 py-2 text-white opacity-90 hover:bg-primary hover:opacity-100"
+                  >
+                    {'Create New Template'}
+                  </Button>
+                </div>
+              </div>
+              <Grid container spacing={1.5} className="mt-2">
+                {data.map(row => (
+                  <Grid key={row.id} item md={12}>
+                    <div className="rounded-lg border border-gray-200 px-6 py-2.5 flex items-center justify-between">
+                      <div className="grow text-2xl font-medium truncate text-ellipsis">{row.name}</div>
+                      <div className="flex items-center justify-end space-x-4">
+                        <Button
+                          onClick={() => Inertia.visit(route('sales-templates.create'))}
+                          className="bg-success rounded-lg px-4 py-2 text-white opacity-90 hover:bg-success hover:opacity-100"
+                        >
+                          {'Make Sales Plan'}
+                        </Button>
+                        <button className="px-4 py-2 text-error flex items-center justify-start space-x-2 opacity-90 hover:opacity-100">
+                          <div className="w-3 h-3 rounded-full bg-error"></div>
+                          <div>Delete</div>
+                        </button>
+                      </div>
+                    </div>
+                  </Grid>
+                ))}
+              </Grid>
+            </>
+          )}
         </div>
       </div>
     </>

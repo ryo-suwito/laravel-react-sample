@@ -10,7 +10,7 @@ import AddStep3Energy from "./partials/AddStep3Energy"
 import AddSuccess from "./partials/AddSuccess"
 
 const SalesTemplateAdd = () => {
-  const [step, setStep] = useState('step2')
+  const [step, setStep] = useState('intro1')
   const steps = {
     intro1: <AddIntro1 next={() => setStep('intro2')} />,
     intro2: <AddIntro2 next={() => setStep('step0')} back={() => setStep('intro1')} />,
