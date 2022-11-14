@@ -2,10 +2,12 @@ import GuestLayout from "@/layouts/GuestLayout"
 import { useState } from "react"
 import AddIntro1 from "./partials/AddIntro1"
 import AddIntro2 from "./partials/AddIntro2"
+import AddReview from "./partials/AddReview"
 import AddTemplateName from "./partials/AddStep0TemplateName"
 import AddStep1SegmentationWizard from "./partials/AddStep1SegmentationWizard"
 import AddStep2Competence from "./partials/AddStep2Competence"
 import AddStep3Energy from "./partials/AddStep3Energy"
+import AddSuccess from "./partials/AddSuccess"
 
 const SalesTemplateAdd = () => {
   const [step, setStep] = useState('step2')
@@ -15,7 +17,9 @@ const SalesTemplateAdd = () => {
     step0: <AddTemplateName next={() => setStep('step1')} />,
     step1: <AddStep1SegmentationWizard next={() => setStep('step2')} back={() => setStep('step0')} />,
     step2: <AddStep2Competence next={() => setStep('step3')} back={() => setStep('step1')} />,
-    step3: <AddStep3Energy next={() => setStep('step4')} back={() => setStep('step2')} />,
+    step3: <AddStep3Energy next={() => setStep('review')} back={() => setStep('step2')} />,
+    review: <AddReview next={() => setStep('success')} back={() => setStep('step3')} />,
+    success: <AddSuccess />
   }
 
   return (

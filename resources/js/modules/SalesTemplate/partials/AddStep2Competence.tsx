@@ -21,7 +21,7 @@ const AddStep2Competence = (props: Props) => {
           cbBack={props.back}
         />
 
-        <div className="mt-8 min-h-[calc(100vh-154px)] border border-t border-gray-200 flex">
+        <div className="mt-8 min-h-[calc(100vh-154px)] border-t border-gray-200 flex">
           <div className="min-h-[calc(100vh-154px)] w-80 bg-gray-200 px-11 py-14">
             <ul className="flex flex-col space-y-14 -py-4 border-l-2 border-main-fg">
               <li className="text-xl flex items-center justify-start space-x-4">
