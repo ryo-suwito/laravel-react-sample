@@ -6,10 +6,11 @@ interface Props {
   active: string,
   personal_info: any,
 }
+// NOTE: upon merge, follow version with overflow-x-auto for horizontal scrolling on smaller windows
 const MemberTabs = (props: Props) => {
   return (
-    <div className="flex overflow-auto mb-6 -mx-4 mt-4">
-      <div className="flex justify-between min-w-full px-[60px] border-b border-gray-200">
+    <div className="flex overflow-hidden mb-6 -mx-4 mt-4">
+      <div className="flex justify-between space-x-12 overflow-y-hidden overflow-x-auto w-full max-w-full px-[60px] border-b border-gray-200">
         <ul className="grow space-x-8 flex whitespace-nowrap">
           <li className="cursor-pointer">
             <a className={`flex text-xl font-semibold pt-3 pb-2.5 border-b-2 -mb-px ${props.active == 'overview' ? 'text-primary border-current' : 'text-gray-400 border-transparent hover:border-gray-400'}`}

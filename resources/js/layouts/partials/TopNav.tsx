@@ -37,7 +37,7 @@ const TopNav = () => {
           <AccountCircle color="inherit" />
         </div>
         <div className="w-36 flex flex-col -space-y-0.5">
-          <div className="w-full text-lg font-semibold truncate text-ellipsis overflow-hidden group-hover:text-primary">
+          <div className="w-full text-lg truncate text-ellipsis overflow-hidden group-hover:text-primary">
             {auth_user.name ?? 'Username'}
           </div>
           <div className="w-full text-sm font-light truncate text-ellipsis overflow-hidden group-hover:text-info">

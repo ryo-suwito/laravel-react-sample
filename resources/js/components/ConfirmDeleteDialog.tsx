@@ -27,12 +27,17 @@ const ConfirmDeleteDialog = (props: Props) => {
         {props.title}
       </DialogTitle>
       <DialogContent>
-        <DialogContentText className="text-sm font-semibold">
+        <DialogContentText className="font-semibold">
           {props.body}
         </DialogContentText>
       </DialogContent>
       <DialogActions className="px-4 pb-4 flex items-center justify-end space-x-4">
-        <Button onClick={props.cancelDelete}>{props.cancelText ?? 'Cancel'}</Button>
+        <Button
+          className="bg-secondary rounded-lg px-6 py-2.5 text-white hover:bg-secondary"
+          onClick={props.cancelDelete}
+        >
+          {props.cancelText ?? 'Cancel'}
+        </Button>
         <Button variant="contained"
           color="error"
           className="bg-error rounded-lg px-6 py-2.5 text-white hover:bg-error"
