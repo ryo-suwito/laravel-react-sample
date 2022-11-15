@@ -37,6 +37,18 @@ Route::group(['middleware' => 'auth'], function () {
         // Route::get('{member}/team', [MemberController::class, 'team'])->name('member.team');
     });
 
+    Route::group(['prefix' => 'sales-templates', 'as' => 'sales-templates.'], function() {
+        Route::group(['prefix' => 'create', 'as' => 'create.', 'middleware' => ['can:create,App\Models\SalesTemplate']], function() {
+            Route::get('intro2', [SalesTemplateController::class,'createIntro2'])->name('intro2');
+            Route::get('step0/{sales_template?}', [SalesTemplateController::class,'createStep0'])->name('step0');
+            Route::get('step1/{sales_template}', [SalesTemplateController::class,'createStep1'])->name('step1');
+            Route::get('step2/{sales_template}', [SalesTemplateController::class,'createStep2'])->name('step2');
+            Route::get('step3/{sales_template}', [SalesTemplateController::class,'createStep3'])->name('step3');
+            Route::get('review/{sales_template}', [SalesTemplateController::class,'createReview'])->name('review');
+            Route::get('success/{sales_template}', [SalesTemplateController::class,'createSuccess'])->name('success');
+        });
+    });
+
     Route::resource('sales-templates', SalesTemplateController::class);
     Route::resource('sales-plans', SalesPlanController::class);
     Route::resource('tenants', TenantController::class);

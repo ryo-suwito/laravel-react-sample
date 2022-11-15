@@ -1,26 +1,24 @@
 import Header from "@/components/Header"
 import StaticTable from "@/components/StaticTable"
 import DefaultLayout from "@/layouts/DefaultLayout"
-import { SharedProps } from "@/types"
 import { Page } from "@inertiajs/inertia"
 import { usePage } from "@inertiajs/inertia-react"
 import { Grid } from "@mui/material"
+import { Props } from "../SalesTemplateAdd"
 
-interface Props {
-  back: () => void,
+interface AddReviewProps {
   next: () => void,
+  back: () => void,
 }
 
-const AddReview = (props: Props) => {
-  const { theme } = usePage<Page<SharedProps>>().props
-  const name = 'Sales Plan template 1'
-  const updated_at = 'Jan 01, 2022'
+const AddReview = (props: AddReviewProps) => {
+  const addProps = usePage<Page<Props>>().props
 
   return (
-    <DefaultLayout theme={theme}>
+    <DefaultLayout theme={addProps.theme}>
       <>
         <Header
-          title={name}
+          title={addProps.sales_template?.name ?? 'Untitled'}
           cbBack={props.back}
           endHeader={(
             <div>
@@ -28,7 +26,7 @@ const AddReview = (props: Props) => {
             </div>
           )}
         />
-        <div className="ml-[90px]">Last Edited: {updated_at}</div>
+        <div className="ml-[90px]">Last Edited: {addProps.sales_template?.updated_at ?? '-'}</div>
         <div className="mt-4 min-h-[calc(100vh-154px)] border-t border-gray-200 flex">
           <div className="mx-12 my-8">
             <Grid container spacing={3}>

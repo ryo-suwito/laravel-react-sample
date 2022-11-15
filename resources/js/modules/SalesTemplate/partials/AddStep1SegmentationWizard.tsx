@@ -11,7 +11,7 @@ interface Props {
   next: () => void,
 }
 
-const SalesTemplateAddStep1SegmentationWizard = (props: Props) => {
+const AddStep1SegmentationWizard = (props: Props) => {
   const { theme } = usePage<Page<SharedProps>>().props
   return (
     <DefaultLayout theme={theme}>
@@ -56,25 +56,25 @@ const SalesTemplateAddStep1SegmentationWizard = (props: Props) => {
                           <th className="w-40 bg-gray-200 border-2 border-gray-200 border-r-0 last:border-r-2 border-b-main-bg first:rounded-tl-xl last:rounded-tr-xl truncate text-ellipsis overflow-hidden text-center p-2"></th>
                           <th className="w-40 bg-gray-200 border-2 border-gray-200 border-r-0 last:border-r-2 border-b-main-bg first:rounded-tl-xl last:rounded-tr-xl truncate text-ellipsis overflow-hidden text-center font-normal p-2">
                             <div className="flex items-center justify-center space-x-1">
-                              <input className="w-full bg-gray-200 text-center px-1 focus:outline-primary" value="Buildings" />
+                              <input className="w-full bg-gray-200 text-center px-1 focus:outline-primary" defaultValue="Buildings" />
                               <IconButton size="small"><HighlightOff /></IconButton>
                             </div>
                           </th>
                           <th className="w-40 bg-gray-200 border-2 border-gray-200 border-r-0 last:border-r-2 border-b-main-bg first:rounded-tl-xl last:rounded-tr-xl truncate text-ellipsis overflow-hidden text-center font-normal p-2">
                             <div className="flex items-center justify-center space-x-1">
-                              <input className="w-full bg-gray-200 text-center px-1 focus:outline-primary" value="Industry" />
+                              <input className="w-full bg-gray-200 text-center px-1 focus:outline-primary" defaultValue="Industry" />
                               <IconButton size="small"><HighlightOff /></IconButton>
                             </div>
                           </th>
                           <th className="w-40 bg-gray-200 border-2 border-gray-200 border-r-0 last:border-r-2 border-b-main-bg first:rounded-tl-xl last:rounded-tr-xl truncate text-ellipsis overflow-hidden text-center font-normal p-2">
                             <div className="flex items-center justify-center space-x-1">
-                              <input className="w-full bg-gray-200 text-center px-1 focus:outline-primary" value="Automotive" />
+                              <input className="w-full bg-gray-200 text-center px-1 focus:outline-primary" defaultValue="Automotive" />
                               <IconButton size="small"><HighlightOff /></IconButton>
                             </div>
                           </th>
                           <th className="w-40 bg-gray-200 border-2 border-gray-200 border-r-0 last:border-r-2 border-b-main-bg first:rounded-tl-xl last:rounded-tr-xl truncate text-ellipsis overflow-hidden text-center font-normal p-2">
                             <div className="flex items-center justify-center space-x-1">
-                              <input className="w-full bg-gray-200 text-center px-1 focus:outline-primary" placeholder="Type segment" value="" />
+                              <input className="w-full bg-gray-200 text-center px-1 focus:outline-primary" placeholder="Type segment" defaultValue="" />
                               <IconButton size="small"><HighlightOff /></IconButton>
                             </div>
                           </th>
@@ -84,7 +84,7 @@ const SalesTemplateAddStep1SegmentationWizard = (props: Props) => {
                         <tr>
                           <td className="p-2 border-2 first:border-l-2 last:border-r-2 border-t-0 border-r-0">
                             <div className="flex items-center justify-center space-x-1">
-                              <input className="w-full px-1 focus:outline-primary" value="Satisfy" />
+                              <input className="w-full px-1 focus:outline-primary" defaultValue="Satisfy" />
                               <IconButton size="small"><HighlightOff /></IconButton>
                             </div>
                           </td>
@@ -96,7 +96,7 @@ const SalesTemplateAddStep1SegmentationWizard = (props: Props) => {
                         <tr>
                           <td className="p-2 border-2 first:border-l-2 last:border-r-2 border-t-0 border-r-0">
                             <div className="flex items-center justify-center space-x-1">
-                              <input className="w-full px-1 focus:outline-primary" value="Grow" />
+                              <input className="w-full px-1 focus:outline-primary" defaultValue="Grow" />
                               <IconButton size="small"><HighlightOff /></IconButton>
                             </div>
                           </td>
@@ -108,7 +108,7 @@ const SalesTemplateAddStep1SegmentationWizard = (props: Props) => {
                         <tr>
                           <td className="p-2 border-2 first:border-l-2 last:border-r-2 border-t-0 border-r-0 first:rounded-bl-xl last:rounded-br-xl">
                             <div className="flex items-center justify-center space-x-1">
-                              <input className="w-full px-1 focus:outline-primary" placeholder="Type segment" value="" />
+                              <input className="w-full px-1 focus:outline-primary" placeholder="Type segment" defaultValue="" />
                               <IconButton size="small"><HighlightOff /></IconButton>
                             </div>
                           </td>
@@ -142,4 +142,4 @@ const SalesTemplateAddStep1SegmentationWizard = (props: Props) => {
   )
 }
 
-export default SalesTemplateAddStep1SegmentationWizard
+export default AddStep1SegmentationWizard

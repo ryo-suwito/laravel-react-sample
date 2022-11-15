@@ -80,12 +80,12 @@ const Index = (props: Props) => {
               <Grid container spacing={1.5} className="mt-2">
                 {props.sales_templates.map(row => (
                   <Grid key={row.id} item md={12}>
-                    <div className="rounded-lg border border-gray-200 px-6 py-2.5 flex items-center justify-between">
+                    <div className="cursor-pointer rounded-lg border border-gray-200 px-6 py-2.5 flex items-center justify-between space-x-4">
                       <div className="grow text-2xl font-medium truncate text-ellipsis">{row.name}</div>
                       <div className="flex items-center justify-end space-x-4">
                         <Button
                           onClick={() => Inertia.visit(route('sales-templates.create'))}
-                          className="bg-success rounded-lg px-4 py-2 text-white opacity-90 hover:bg-success hover:opacity-100"
+                          className="w-36 bg-success rounded-lg px-4 py-2 text-white text-center transition duration-150 ease-in-out opacity-90 hover:bg-success hover:opacity-100"
                         >
                           {'Make Sales Plan'}
                         </Button>

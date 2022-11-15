@@ -2,7 +2,7 @@ interface Props {
   next: () => void,
 }
 
-const SalesTemplateAddIntro1 = (props: Props) =>  {
+const AddIntro1 = (props: Props) =>  {
   const race = [
     { key: 'R', title: 'Results (Targets)', description: 'The Sales objectives broken down on different segments, customers groups, verticals or however you set your sales objectives' },
     { key: 'A', title: 'Activity', description: 'The Activities needed to do to reach your above sales objectives.' },
@@ -14,7 +14,7 @@ const SalesTemplateAddIntro1 = (props: Props) =>  {
       <div className="m-auto w-8/12 lg:w-9/12 md:w-11/12 sm:w-full xs:w-full h-[702px] shadow-xl rounded-3xl overflow-hidden grid grid-cols-2 gap-0">
         <div className="flex min-h-full bg-primary lg:px-16 lg:py-28 md:px-8 md:py-10">
           <div className="my-auto w-full flex flex-col items-center justify-start space-y-8">
-            {race.map(row => (<div className="flex flex-row items-start justify-start space-x-4">
+            {race.map(row => (<div key={row.key} className="flex flex-row items-start justify-start space-x-4">
               <div className="rounded-xl bg-main-bg text-main-fg text-[35px] font-bold px-[19px] py-2">{row.key}</div>
               <div className="-mt-1 grow text-main-bg flex flex-col items-start space-y-1">
                 <div className="text-[26px] font-semibold leading-0">{row.title}</div>
@@ -53,4 +53,4 @@ const SalesTemplateAddIntro1 = (props: Props) =>  {
   )
 }
 
-export default SalesTemplateAddIntro1
+export default AddIntro1

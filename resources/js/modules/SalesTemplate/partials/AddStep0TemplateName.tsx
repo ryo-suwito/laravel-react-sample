@@ -1,10 +1,54 @@
 import FormField from "@/components/FormField"
+import { Errors, Page } from "@inertiajs/inertia"
+import { useForm, usePage } from "@inertiajs/inertia-react"
+import { useState, useEffect } from "react"
+import toast from "react-hot-toast"
+import route from "ziggy-js"
+import { Props } from "../SalesTemplateAdd"
 
-interface Props {
-  next: () => void,
-}
+const Step0AddTemplateName = () =>  {
+  const props = usePage<Page<Props>>().props
 
-const SalesTemplateAddTemplateName = (props: Props) =>  {
+  // const [step, setStep] = useState('intro1')
+  const [name, setName] = useState(props.sales_template?.name ?? '')
+
+  // Template name
+  const [submit, setSubmit] = useState(false)
+  const form = useForm()
+  const { processing, errors } = form
+  const handleSubmit = () => {
+    const formData = {
+      name: name,
+    }
+    form.setData(formData)
+    setSubmit(true)
+  }
+  useEffect(() => {
+    if (!submit) {
+      return
+    }
+
+    const onError = (_errors: Errors) => {
+      if (_errors != null) {
+        toast.error('Please review and update or remove all the invalid fields before submitting')
+      }
+    }
+    const onSuccess = (page) => {
+      if (page.props?.flash?.message) {
+        toast.success(page.props?.flash?.message)
+      } else if (page.props?.flash?.error) {
+        toast.error(page.props?.flash?.error)
+      }
+    }
+    const options = {
+      preserveScroll: true,
+      preserveState: true,
+      onError: onError,
+      onSuccess: onSuccess,
+    }
+    form.post(route('sales-templates.store'), options)
+    setSubmit(false)
+  }, [form, submit])
 
   return (
     <div className="flex min-h-screen p-8 bg-gray-300">
@@ -16,18 +60,20 @@ const SalesTemplateAddTemplateName = (props: Props) =>  {
               <FormField
                 label={'Sales Plan Template Name'}
                 placeholder={'Enter Sales Plan Template Name'}
-                value={''}
-                onChange={() => false}
+                value={props.name}
+                onChange={(v) => setName(v)}
+                error={errors?.name ?? undefined}
               />
             </div>
           </div>
 
           <div className="w-full flex items-center justify-center">
             <button
-              className="w-40 text-2xl bg-primary text-main-bg py-3 px-6 rounded-lg hover:bg-primary hover:text-main-bg"
-              onClick={props.next}
+              className="w-40 text-2xl bg-primary text-main-bg py-3 px-6 rounded-lg hover:bg-primary hover:text-main-bg disabled:opacity-50 disabled:cursor-disabled"
+              disabled={processing}
+              onClick={() => handleSubmit()}
             >
-              Next
+              {props.saving ? 'Saving...' : 'Next'}
             </button>
           </div>
         </div>
@@ -36,4 +82,4 @@ const SalesTemplateAddTemplateName = (props: Props) =>  {
   )
 }
 
-export default SalesTemplateAddTemplateName
+export default Step0AddTemplateName

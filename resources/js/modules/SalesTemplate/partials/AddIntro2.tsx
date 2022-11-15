@@ -4,7 +4,7 @@ interface Props {
   back: () => void,
 }
 
-const SalesTemplateAddIntro2 = (props: Props) =>  {
+const AddIntro2 = (props: Props) =>  {
 
   return (
     <div className="flex min-h-screen p-8 bg-gray-300">
@@ -88,4 +88,4 @@ const SalesTemplateAddIntro2 = (props: Props) =>  {
   )
 }
 
-export default SalesTemplateAddIntro2
+export default AddIntro2
