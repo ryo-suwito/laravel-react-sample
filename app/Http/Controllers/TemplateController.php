@@ -133,10 +133,10 @@ class TemplateController extends Controller
         }
     }
 
-    public function createSuccess()
+    public function createSuccess(Template $template)
     {
         try {
-            $step = 'intro2';
+            $step = 'success';
             $next = route('templates.index');
             $back = null;
             return inertia('SalesTemplate/TemplateAdd', compact('step', 'next', 'back', 'template'));
