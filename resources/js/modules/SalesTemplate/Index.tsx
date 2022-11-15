@@ -2,18 +2,16 @@ import ConfirmDeleteDialog from "@/components/ConfirmDeleteDialog"
 import Header from "@/components/Header"
 import useConfirmDeletes from "@/hooks/useConfirmDeletes"
 import { Inertia } from "@inertiajs/inertia"
-import { Add } from "@mui/icons-material"
 import { Button, Grid } from "@mui/material"
-import { useState } from "react"
 import route from "ziggy-js"
-import SalesTemplateTabs from "./partials/SalesTemplateTabs"
+import TemplateTabs from "./partials/TemplateTabs"
 
-type SalesTemplateData = {
+type TemplateData = {
   id: number,
   name: string,
 }
 interface Props {
-  sales_templates: SalesTemplateData[],
+  templates: TemplateData[],
 }
 
 const Index = (props: Props) => {
@@ -24,7 +22,7 @@ const Index = (props: Props) => {
     confirmDelete,
     cancelDelete,
     confirmedDelete,
-  } = useConfirmDeletes({ routeName: 'sales-templates.destroy' })
+  } = useConfirmDeletes({ routeName: 'templates.destroy' })
 
   return (
     <>
@@ -32,9 +30,9 @@ const Index = (props: Props) => {
         title="Sales Plan Configuration"
       />
       <div className="w-full">
-        <SalesTemplateTabs active="templates" />
+        <TemplateTabs active="templates" />
         <div className="px-8 py-6">
-          {props.sales_templates.length == 0  ? <Grid container spacing={3}>
+          {props.templates.length == 0  ? <Grid container spacing={3}>
             <Grid item md={9}>
               <div className="min-h-[calc(100vh-215px)] border border-gray-200 rounded-lg px-8 py-6 flex flex-col items-center justify-center space-y-2">
                 <div className="text-[30px] text-black">{'Sales Plan Template'}</div>
@@ -42,7 +40,7 @@ const Index = (props: Props) => {
                 <div className="pt-5 flex flex-row items-center justify-center space-x-6">
                   <div>
                     <Button className="w-full bg-primary rounded-lg px-6 py-2.5 text-main-bg hover:bg-primary"
-                      onClick={() => Inertia.visit(route('sales-templates.create'))}
+                      onClick={() => Inertia.visit(route('templates.create'))}
                     >
                       {'Create new Sales Plan template'}
                     </Button>
@@ -70,7 +68,7 @@ const Index = (props: Props) => {
                 <div className="text-2xl font-medium">Sales Plan Templates</div>
                 <div>
                   <Button
-                    onClick={() => Inertia.visit(route('sales-templates.create'))}
+                    onClick={() => Inertia.visit(route('templates.create'))}
                     className="w-full bg-primary rounded-lg px-4 py-2 text-white opacity-90 hover:bg-primary hover:opacity-100"
                   >
                     {'Create New Template'}
@@ -78,13 +76,13 @@ const Index = (props: Props) => {
                 </div>
               </div>
               <Grid container spacing={1.5} className="mt-2">
-                {props.sales_templates.map(row => (
+                {props.templates.map(row => (
                   <Grid key={row.id} item md={12}>
                     <div className="cursor-pointer rounded-lg border border-gray-200 px-6 py-2.5 flex items-center justify-between space-x-4">
                       <div className="grow text-2xl font-medium truncate text-ellipsis">{row.name}</div>
                       <div className="flex items-center justify-end space-x-4">
                         <Button
-                          onClick={() => Inertia.visit(route('sales-templates.create'))}
+                          onClick={() => Inertia.visit(route('templates.create'))}
                           className="w-36 bg-success rounded-lg px-4 py-2 text-white text-center transition duration-150 ease-in-out opacity-90 hover:bg-success hover:opacity-100"
                         >
                           {'Make Sales Plan'}

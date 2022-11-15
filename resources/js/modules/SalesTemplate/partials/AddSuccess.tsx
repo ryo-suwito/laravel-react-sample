@@ -16,7 +16,7 @@ const AddSuccess = () =>  {
           <div className="w-full flex items-center justify-center">
             <button
               className="w-40 text-2xl bg-primary text-main-bg py-3 px-6 rounded-lg hover:bg-primary hover:text-main-bg"
-              onClick={() => Inertia.visit(route('sales-templates.index'))}
+              onClick={() => Inertia.visit(route('templates.index'))}
             >
               Ok!
             </button>

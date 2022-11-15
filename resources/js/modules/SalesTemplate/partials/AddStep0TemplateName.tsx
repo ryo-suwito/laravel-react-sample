@@ -4,7 +4,7 @@ import { useForm, usePage } from "@inertiajs/inertia-react"
 import { useState, useEffect } from "react"
 import toast from "react-hot-toast"
 import route from "ziggy-js"
-import { Props } from "../SalesTemplateAdd"
+import { Props } from "../TemplateAdd"
 
 const Step0AddTemplateName = () =>  {
   const props = usePage<Page<Props>>().props
@@ -46,7 +46,7 @@ const Step0AddTemplateName = () =>  {
       onError: onError,
       onSuccess: onSuccess,
     }
-    form.post(route('sales-templates.store'), options)
+    form.post(route('templates.store'), options)
     setSubmit(false)
   }, [form, submit])
 

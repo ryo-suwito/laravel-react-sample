@@ -4,7 +4,7 @@ import DefaultLayout from "@/layouts/DefaultLayout"
 import { Page } from "@inertiajs/inertia"
 import { usePage } from "@inertiajs/inertia-react"
 import { Grid } from "@mui/material"
-import { Props } from "../SalesTemplateAdd"
+import { Props } from "../TemplateAdd"
 
 interface AddReviewProps {
   next: () => void,

@@ -36,8 +36,8 @@ const SidebarMenu = () => {
   if (auth_user.can[Permission.MANAGE_SALES_TEMPLATE] || true) {
     menu_items.push({
       id: 'Sales Plan',
-      active: route().current('sales-templates.*'),
-      url: route('sales-templates.index')
+      active: route().current('templates.*'),
+      url: route('templates.index')
     })
   }
 

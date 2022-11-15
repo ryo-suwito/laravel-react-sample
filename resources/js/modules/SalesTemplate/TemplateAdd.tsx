@@ -16,7 +16,7 @@ export interface Props extends SharedProps {
   back: string,
   sales_template?: { id: number, name: string, updated_at: string }
 }
-const SalesTemplateAdd = (props: Props) => {
+const TemplateAdd = (props: Props) => {
   const handleNext = () => props.next ? Inertia.visit(props.next) : false
   const handleBack = () => props.back ? Inertia.visit(props.back) : false
 
@@ -39,6 +39,6 @@ const SalesTemplateAdd = (props: Props) => {
   )
 }
 
-SalesTemplateAdd.layout = page => <GuestLayout children={page} />
+TemplateAdd.layout = page => <GuestLayout children={page} />
 
-export default SalesTemplateAdd
+export default TemplateAdd

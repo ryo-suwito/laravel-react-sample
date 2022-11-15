@@ -29,8 +29,9 @@ class TemplateController extends Controller
         try {
             $templates = Template::select('id', 'name')->get();
 
-            return inertia('Template/Index', compact('templates'));
+            return inertia('SalesTemplate/Index', compact('templates'));
         } catch (\Throwable $th) {
+            throw $th;
             report($th);
             abort(500);
         }
@@ -47,7 +48,7 @@ class TemplateController extends Controller
             $step = 'intro1';
             $next = route('templates.create.intro2');
             $back = null;
-            return inertia('Template/TemplateAdd', compact('step', 'next', 'back'));
+            return inertia('SalesTemplate/TemplateAdd', compact('step', 'next', 'back'));
         } catch (\Throwable $th) {
             report($th);
             abort(500);
@@ -60,7 +61,7 @@ class TemplateController extends Controller
             $step = 'intro2';
             $next = route('templates.create.step0');
             $back = route('templates.create');
-            return inertia('Template/TemplateAdd', compact('step', 'next', 'back'));
+            return inertia('SalesTemplate/TemplateAdd', compact('step', 'next', 'back'));
         } catch (\Throwable $th) {
             report($th);
             abort(500);
@@ -73,7 +74,7 @@ class TemplateController extends Controller
             $step = 'step0';
             $next = null; // will post name to store and store will redirect
             $back = null;
-            return inertia('Template/TemplateAdd', compact('step', 'next', 'back', 'template'));
+            return inertia('SalesTemplate/TemplateAdd', compact('step', 'next', 'back', 'template'));
         } catch (\Throwable $th) {
             report($th);
             abort(500);
@@ -86,7 +87,7 @@ class TemplateController extends Controller
             $step = 'step1';
             $next = route('templates.create.step2', $template);
             $back = route('templates.create.step0', $template);
-            return inertia('Template/TemplateAdd', compact('step', 'next', 'back', 'template'));
+            return inertia('SalesTemplate/TemplateAdd', compact('step', 'next', 'back', 'template'));
         } catch (\Throwable $th) {
             report($th);
             abort(500);
@@ -99,7 +100,7 @@ class TemplateController extends Controller
             $step = 'step2';
             $next = route('templates.create.step3', $template);
             $back = route('templates.create.step1', $template);
-            return inertia('Template/TemplateAdd', compact('step', 'next', 'back', 'template'));
+            return inertia('SalesTemplate/TemplateAdd', compact('step', 'next', 'back', 'template'));
         } catch (\Throwable $th) {
             report($th);
             abort(500);
@@ -112,7 +113,7 @@ class TemplateController extends Controller
             $step = 'step3';
             $next = route('templates.create.review', $template);
             $back = route('templates.create.step2', $template);
-            return inertia('Template/TemplateAdd', compact('step', 'next', 'back', 'template'));
+            return inertia('SalesTemplate/TemplateAdd', compact('step', 'next', 'back', 'template'));
         } catch (\Throwable $th) {
             report($th);
             abort(500);
@@ -125,7 +126,7 @@ class TemplateController extends Controller
             $step = 'review';
             $next = route('templates.create.success', $template);
             $back = route('templates.create.step3', $template);
-            return inertia('Template/TemplateAdd', compact('step', 'next', 'back', 'template'));
+            return inertia('SalesTemplate/TemplateAdd', compact('step', 'next', 'back', 'template'));
         } catch (\Throwable $th) {
             report($th);
             abort(500);
@@ -138,7 +139,7 @@ class TemplateController extends Controller
             $step = 'intro2';
             $next = route('templates.index');
             $back = null;
-            return inertia('Template/TemplateAdd', compact('step', 'next', 'back', 'template'));
+            return inertia('SalesTemplate/TemplateAdd', compact('step', 'next', 'back', 'template'));
         } catch (\Throwable $th) {
             report($th);
             abort(500);
