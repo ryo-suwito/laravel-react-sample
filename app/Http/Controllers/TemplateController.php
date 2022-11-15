@@ -163,8 +163,7 @@ class TemplateController extends Controller
             ]);
             $template->refresh();
 
-            return redirect()->route('templates.create.step1', $template)
-                ->with('message', 'Save template created');
+            return redirect()->route('templates.create.step1', $template)->with('message', 'Save template created');
         } catch (\Throwable $th) {
             report($th);
             return back()->with('error', config('system-text.error'));
@@ -172,13 +171,9 @@ class TemplateController extends Controller
     }
 
     /**
-     * Update sales template name on Create Wizard Step 0 - Get template name
-     *
-     * @param \Illuminate\Http\Request $request
-     * @param \App\Models\Template $template
-     * @return \Illuminate\Http\Response
+     * Update Step 0 - Name
      */
-    public function updateStep0(Request $request, Template $template)
+    public function updateStep0Name(Request $request, Template $template)
     {
         $data = $request->validate(['name' => 'required|string']);
 
@@ -187,8 +182,44 @@ class TemplateController extends Controller
             $template->save();
             $template->refresh();
 
-            return redirect()->route('templates.create.step1', $template)
-                ->with('message', 'Template updated');
+            return redirect()->route('templates.create.step1', $template)->with('message', 'Template updated');
+        } catch (\Throwable $th) {
+            report($th);
+            return back()->with('error', config('system-text.error'));
+        }
+    }
+
+    /**
+     * Update Step 2 - Competence
+     */
+    public function updateStep2Competence(Request $request, Template $template)
+    {
+        $data = $request->validate(['competence' => 'nullable|in:0,1']);
+        try {
+            $template->competence = $data['competence'] ?? 0;
+            $template->save();
+            $template->refresh();
+
+            return redirect()->route('templates.create.step3', $template)->with('message', 'Template updated');
+        } catch (\Throwable $th) {
+            report($th);
+            return back()->with('error', config('system-text.error'));
+        }
+    }
+
+    /**
+     * Update Step 3 - Energy
+     */
+    public function updateStep3Energy(Request $request, Template $template)
+    {
+        $data = $request->validate(['energy' => 'nullable|in:0,1']);
+
+        try {
+            $template->energy = $data['energy'] ?? 0;
+            $template->save();
+            $template->refresh();
+
+            return redirect()->route('templates.create.review', $template)->with('message', 'Template updated');
         } catch (\Throwable $th) {
             report($th);
             return back()->with('error', config('system-text.error'));

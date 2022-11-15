@@ -14,7 +14,7 @@ export interface Props extends SharedProps {
   step: string,
   next: string,
   back: string,
-  sales_template?: { id: number, name: string, updated_at: string }
+  template?: { id: number, name: string, competence: number, energy: number, updated_at: string }
 }
 const TemplateAdd = (props: Props) => {
   const handleNext = () => props.next ? Inertia.visit(props.next) : false

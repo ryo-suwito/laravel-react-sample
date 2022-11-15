@@ -9,8 +9,7 @@ import { Props } from "../TemplateAdd"
 const Step0AddTemplateName = () =>  {
   const props = usePage<Page<Props>>().props
 
-  // const [step, setStep] = useState('intro1')
-  const [name, setName] = useState(props.sales_template?.name ?? '')
+  const [name, setName] = useState(props.template?.name ?? '')
 
   // Template name
   const [submit, setSubmit] = useState(false)
@@ -34,6 +33,7 @@ const Step0AddTemplateName = () =>  {
       }
     }
     const onSuccess = (page) => {
+      console.log('onSuccess', page)
       if (page.props?.flash?.message) {
         toast.success(page.props?.flash?.message)
       } else if (page.props?.flash?.error) {
@@ -42,11 +42,14 @@ const Step0AddTemplateName = () =>  {
     }
     const options = {
       preserveScroll: true,
-      preserveState: true,
       onError: onError,
       onSuccess: onSuccess,
     }
-    form.post(route('templates.store'), options)
+    if (props.template != undefined) {
+      form.put(route('templates.create.step0.save', props.template?.id), options)
+    } else {
+      form.post(route('templates.store'), options)
+    }
     setSubmit(false)
   }, [form, submit])
 
@@ -60,7 +63,7 @@ const Step0AddTemplateName = () =>  {
               <FormField
                 label={'Sales Plan Template Name'}
                 placeholder={'Enter Sales Plan Template Name'}
-                value={props.name}
+                value={name}
                 onChange={(v) => setName(v)}
                 error={errors?.name ?? undefined}
               />

@@ -18,7 +18,7 @@ const AddReview = (props: AddReviewProps) => {
     <DefaultLayout theme={addProps.theme}>
       <>
         <Header
-          title={addProps.sales_template?.name ?? 'Untitled'}
+          title={addProps.template?.name ?? 'Untitled'}
           cbBack={props.back}
           endHeader={(
             <div>
@@ -26,7 +26,7 @@ const AddReview = (props: AddReviewProps) => {
             </div>
           )}
         />
-        <div className="ml-[90px]">Last Edited: {addProps.sales_template?.updated_at ?? '-'}</div>
+        <div className="ml-[90px]">Last Edited: {addProps.template?.updated_at ?? '-'}</div>
         <div className="mt-4 min-h-[calc(100vh-154px)] border-t border-gray-200 flex">
           <div className="mx-12 my-8">
             <Grid container spacing={3}>
@@ -76,7 +76,7 @@ const AddReview = (props: AddReviewProps) => {
                   />
                 </div>
               </Grid>
-              <Grid item lg={7} md={8} sm={10} xs={12}>
+              {addProps.template?.competence == 1 ? (<Grid item lg={7} md={8} sm={10} xs={12}>
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="text-xl font-medium">Competence Objective</div>
@@ -93,8 +93,8 @@ const AddReview = (props: AddReviewProps) => {
                     borderType="line"
                   />
                 </div>
-              </Grid>
-              <Grid item lg={7} md={8} sm={10} xs={12}>
+              </Grid>) : undefined}
+              {addProps.template?.energy == 1 ? (<Grid item lg={7} md={8} sm={10} xs={12}>
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="text-xl font-medium">Energy Objective</div>
@@ -111,7 +111,7 @@ const AddReview = (props: AddReviewProps) => {
                     borderType="line"
                   />
                 </div>
-              </Grid>
+              </Grid>) : undefined}
               <Grid item md={12}>
                 <div className="w-full flex items-center justify-start space-x-3">
                   <button

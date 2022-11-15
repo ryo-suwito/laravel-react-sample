@@ -1,20 +1,65 @@
 import Header from "@/components/Header"
 import DefaultLayout from "@/layouts/DefaultLayout"
 import { SharedProps } from "@/types"
-import { Page } from "@inertiajs/inertia"
-import { usePage } from "@inertiajs/inertia-react"
+import { Errors, Page } from "@inertiajs/inertia"
+import { useForm, usePage } from "@inertiajs/inertia-react"
 import { Check } from "@mui/icons-material"
 import { FormControlLabel, Switch } from "@mui/material"
+import { useState, useEffect } from "react"
+import toast from "react-hot-toast"
+import route from "ziggy-js"
+import { Props } from "../TemplateAdd"
 
-interface Props {
+interface AddStep3Props {
   back: () => void,
   next: () => void,
 }
 
-const AddStep3Energy = (props: Props) => {
-  const { theme } = usePage<Page<SharedProps>>().props
+const AddStep3Energy = (props: AddStep3Props) => {
+  const addProps = usePage<Page<Props>>().props
+
+  const [energy, setEnergy] = useState(addProps.template?.energy ?? 0)
+
+  // Template competence
+  const [submit, setSubmit] = useState(false)
+  const form = useForm()
+  const { processing } = form
+  const handleSubmit = () => {
+    const formData = {
+      energy: energy,
+    }
+    form.setData(formData)
+    setSubmit(true)
+  }
+  useEffect(() => {
+    if (!submit) {
+      return
+    }
+
+    const onError = (_errors: Errors) => {
+      if (_errors != null) {
+        toast.error('Please review and update or remove all the invalid fields before submitting')
+      }
+    }
+    const onSuccess = (page) => {
+      if (page.props?.flash?.message) {
+        toast.success(page.props?.flash?.message)
+      } else if (page.props?.flash?.error) {
+        toast.error(page.props?.flash?.error)
+      }
+    }
+    const options = {
+      preserveScroll: true,
+      onError: onError,
+      onSuccess: onSuccess,
+    }
+
+    form.put(route('templates.create.step3.save', addProps.template?.id), options)
+    setSubmit(false)
+  }, [form, submit])
+
   return (
-    <DefaultLayout theme={theme}>
+    <DefaultLayout theme={addProps.theme}>
       <>
         <Header
           title={'Sales Plan Template Configuration'}
@@ -91,7 +136,12 @@ const AddStep3Energy = (props: Props) => {
               </div>
               <div className="mt-6">
                 <FormControlLabel
-                  control={<Switch defaultChecked />}
+                  control={(
+                    <Switch
+                      checked={energy == 1}
+                      onChange={e => setEnergy(e.target.checked ? 1 : 0)}
+                    />
+                  )}
                   label={<div className="text-lg select-none">Add Energy?</div>}
                 />
               </div>
@@ -104,10 +154,11 @@ const AddStep3Energy = (props: Props) => {
                 Back
               </button>
               <button
-                className="text-2xl bg-primary text-main-bg py-3 px-6 rounded-lg hover:bg-primary hover:text-main-bg"
-                onClick={props.next}
+                className="text-2xl bg-primary text-main-bg py-3 px-6 rounded-lg hover:bg-primary hover:text-main-bg disabled:opacity-50 disabled:cursor-disabled"
+                disabled={processing}
+                onClick={() => handleSubmit()}
               >
-                Save & Review
+                {processing ? 'Saving...' : 'Save & Review'}
               </button>
             </div>
           </div>

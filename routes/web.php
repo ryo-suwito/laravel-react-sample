@@ -50,6 +50,10 @@ Route::group(['middleware' => 'auth'], function () {
             Route::get('step3/{template}', [TemplateController::class,'createStep3'])->name('step3');
             Route::get('review/{template}', [TemplateController::class,'createReview'])->name('review');
             Route::get('success/{template}', [TemplateController::class,'createSuccess'])->name('success');
+
+            Route::put('step0/{template}/save', [TemplateController::class, 'updateStep0Name'])->name('step0.save');
+            Route::put('step2/{template}/save', [TemplateController::class, 'updateStep2Competence'])->name('step2.save');
+            Route::put('step3/{template}/save', [TemplateController::class, 'updateStep3Energy'])->name('step3.save');
         });
     });
 
