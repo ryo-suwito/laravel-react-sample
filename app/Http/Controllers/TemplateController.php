@@ -1,0 +1,246 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\StoreTemplateRequest;
+use App\Http\Requests\UpdateTemplateRequest;
+use App\Models\Template;
+use Illuminate\Http\Request;
+
+class TemplateController extends Controller
+{
+    /**
+     * Create the controller instance.
+     *
+     * @return void
+     */
+    public function __construct()
+    {
+        $this->authorizeResource(Template::class);
+    }
+
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index()
+    {
+        try {
+            $templates = Template::select('id', 'name')->get();
+
+            return inertia('Template/Index', compact('templates'));
+        } catch (\Throwable $th) {
+            report($th);
+            abort(500);
+        }
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create(Request $request)
+    {
+        try {
+            $step = 'intro1';
+            $next = route('templates.create.intro2');
+            $back = null;
+            return inertia('Template/TemplateAdd', compact('step', 'next', 'back'));
+        } catch (\Throwable $th) {
+            report($th);
+            abort(500);
+        }
+    }
+
+    public function createIntro2()
+    {
+        try {
+            $step = 'intro2';
+            $next = route('templates.create.step0');
+            $back = route('templates.create');
+            return inertia('Template/TemplateAdd', compact('step', 'next', 'back'));
+        } catch (\Throwable $th) {
+            report($th);
+            abort(500);
+        }
+    }
+
+    public function createStep0(?Template $template = null)
+    {
+        try {
+            $step = 'step0';
+            $next = null; // will post name to store and store will redirect
+            $back = null;
+            return inertia('Template/TemplateAdd', compact('step', 'next', 'back', 'template'));
+        } catch (\Throwable $th) {
+            report($th);
+            abort(500);
+        }
+    }
+
+    public function createStep1(Template $template)
+    {
+        try {
+            $step = 'step1';
+            $next = route('templates.create.step2', $template);
+            $back = route('templates.create.step0', $template);
+            return inertia('Template/TemplateAdd', compact('step', 'next', 'back', 'template'));
+        } catch (\Throwable $th) {
+            report($th);
+            abort(500);
+        }
+    }
+
+    public function createStep2(Template $template)
+    {
+        try {
+            $step = 'step2';
+            $next = route('templates.create.step3', $template);
+            $back = route('templates.create.step1', $template);
+            return inertia('Template/TemplateAdd', compact('step', 'next', 'back', 'template'));
+        } catch (\Throwable $th) {
+            report($th);
+            abort(500);
+        }
+    }
+
+    public function createStep3(Template $template)
+    {
+        try {
+            $step = 'step3';
+            $next = route('templates.create.review', $template);
+            $back = route('templates.create.step2', $template);
+            return inertia('Template/TemplateAdd', compact('step', 'next', 'back', 'template'));
+        } catch (\Throwable $th) {
+            report($th);
+            abort(500);
+        }
+    }
+
+    public function createReview(Template $template)
+    {
+        try {
+            $step = 'review';
+            $next = route('templates.create.success', $template);
+            $back = route('templates.create.step3', $template);
+            return inertia('Template/TemplateAdd', compact('step', 'next', 'back', 'template'));
+        } catch (\Throwable $th) {
+            report($th);
+            abort(500);
+        }
+    }
+
+    public function createSuccess()
+    {
+        try {
+            $step = 'intro2';
+            $next = route('templates.index');
+            $back = null;
+            return inertia('Template/TemplateAdd', compact('step', 'next', 'back', 'template'));
+        } catch (\Throwable $th) {
+            report($th);
+            abort(500);
+        }
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \App\Http\Requests\StoreTemplateRequest  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(StoreTemplateRequest $request)
+    {
+        $data = $request->validated();
+
+        try {
+            $template = Template::create([
+                ...$data,
+                'tenant_id' => getTenantId(),
+            ]);
+            $template->refresh();
+
+            return redirect()->route('templates.create.step1', $template)
+                ->with('message', 'Save template created');
+        } catch (\Throwable $th) {
+            report($th);
+            return back()->with('error', config('system-text.error'));
+        }
+    }
+
+    /**
+     * Update sales template name on Create Wizard Step 0 - Get template name
+     *
+     * @param \Illuminate\Http\Request $request
+     * @param \App\Models\Template $template
+     * @return \Illuminate\Http\Response
+     */
+    public function updateStep0(Request $request, Template $template)
+    {
+        $data = $request->validate(['name' => 'required|string']);
+
+        try {
+            $template->name = $data['name'];
+            $template->save();
+            $template->refresh();
+
+            return redirect()->route('templates.create.step1', $template)
+                ->with('message', 'Template updated');
+        } catch (\Throwable $th) {
+            report($th);
+            return back()->with('error', config('system-text.error'));
+        }
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  \App\Models\Template  $template
+     * @return \Illuminate\Http\Response
+     */
+    public function show(Template $template)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  \App\Models\Template  $template
+     * @return \Illuminate\Http\Response
+     */
+    public function edit(Template $template)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \App\Http\Requests\UpdateTemplateRequest  $request
+     * @param  \App\Models\Template  $template
+     * @return \Illuminate\Http\Response
+     */
+    public function update(UpdateTemplateRequest $request, Template $template)
+    {
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  \App\Models\Template  $template
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy(Template $template)
+    {
+        try {
+            $template->delete();
+            return redirect()->route('templates.index')->with('message', 'Template deleted');
+        } catch (\Throwable $th) {
+            report($th);
+            return back()->with('error', config('system-text.error'));
+        }
+    }
+}

@@ -3,8 +3,8 @@ import ActivityTable from "../ActivityTable"
 import ObjectiveTable from "../ObjectiveTable"
 import TotalSalesTable from "../TotalSalesTable"
 
-const SalesPlanProfile = () => {
-  // NOTE: if no key difference from SM SalesPlanProfile, can fuse to one component
+const PlanProfile = () => {
+  // NOTE: if no key difference from SM PlanProfile, can fuse to one component
   return (
     <>
       <Grid container spacing={3}>
@@ -25,4 +25,4 @@ const SalesPlanProfile = () => {
   )
 }
 
-export default SalesPlanProfile
+export default PlanProfile

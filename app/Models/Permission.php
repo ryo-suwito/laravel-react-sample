@@ -23,19 +23,19 @@ class Permission extends SpatiePermission
 
     const FORCE_DELETE_USER = 'force-delete-user';
 
-    const MANAGE_SALES_TEMPLATE = 'manager-sales-template';
+    const MANAGE_TEMPLATE = 'manager-template';
 
     const APPROVE_ORG_PLANS = 'approve-org-plans';
 
     const APPROVE_TEAM_PLANS = 'approve-team-plans';
 
-    const PUBLISH_SALES_PLAN = 'publish-sales-plan';
+    const PUBLISH_PLAN = 'publish-plan';
 
-    const VIEW_ORG_SALES_PLAN = 'view-org-sales-plan';
+    const VIEW_ORG_PLAN = 'view-org-plan';
 
-    const VIEW_TEAM_SALES_PLAN = 'view-team-sales-plan';
+    const VIEW_TEAM_PLAN = 'view-team-plan';
 
-    const VIEW_REP_SALES_PLAN = 'view-rep-sales-plan';
+    const VIEW_REP_PLAN = 'view-rep-plan';
 
     const MANAGE_LABELS = 'manage-labels';
 

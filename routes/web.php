@@ -3,8 +3,11 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MemberController;
-use App\Http\Controllers\SalesPlanController;
-use App\Http\Controllers\SalesTemplateController;
+use App\Http\Controllers\PlanController;
+use App\Http\Controllers\PlanUserController;
+use App\Http\Controllers\PlanUserObjectiveController;
+use App\Http\Controllers\PlanUserTargetController;
+use App\Http\Controllers\TemplateController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TenantController;
 use Illuminate\Support\Facades\Route;
@@ -27,33 +30,35 @@ Route::get('logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::group(['middleware' => 'auth'], function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard.index');
+    Route::resource('tenants', TenantController::class);
 
-    Route::resource('teams', TeamController::class)->parameter('teams', 'member');
-
+    // https://laravel.com/docs/9.x/controllers#restful-supplementing-resource-controllers
     Route::group(['prefix' => 'teams', 'as' => 'teams.', 'middleware' => ['can:view,member']], function () {
         Route::get('{member}/dashboard', [MemberController::class, 'dashboard'])->name('member.dashboard');
-        // Route::get('{member}/sales-plan', [MemberController::class, 'salesPlan'])->name('member.sales_plan');
+        // Route::get('{member}/plan', [MemberController::class, 'Plan'])->name('member.plan');
         // Route::get('{member}/performance', [MemberController::class, 'performance'])->name('member.performance');
         // Route::get('{member}/team', [MemberController::class, 'team'])->name('member.team');
     });
+    Route::resource('teams', TeamController::class)->parameter('teams', 'member');
 
-    Route::group(['prefix' => 'sales-templates', 'as' => 'sales-templates.'], function() {
+    Route::group(['prefix' => 'templates', 'as' => 'templates.'], function() {
         Route::group(['prefix' => 'create', 'as' => 'create.', 'middleware' => ['can:create,App\Models\SalesTemplate']], function() {
-            Route::get('intro2', [SalesTemplateController::class,'createIntro2'])->name('intro2');
-            Route::get('step0/{sales_template?}', [SalesTemplateController::class,'createStep0'])->name('step0');
-            Route::get('step1/{sales_template}', [SalesTemplateController::class,'createStep1'])->name('step1');
-            Route::get('step2/{sales_template}', [SalesTemplateController::class,'createStep2'])->name('step2');
-            Route::get('step3/{sales_template}', [SalesTemplateController::class,'createStep3'])->name('step3');
-            Route::get('review/{sales_template}', [SalesTemplateController::class,'createReview'])->name('review');
-            Route::get('success/{sales_template}', [SalesTemplateController::class,'createSuccess'])->name('success');
+            Route::get('intro2', [TemplateController::class,'createIntro2'])->name('intro2');
+            Route::get('step0/{template?}', [TemplateController::class,'createStep0'])->name('step0');
+            Route::get('step1/{template}', [TemplateController::class,'createStep1'])->name('step1');
+            Route::get('step2/{template}', [TemplateController::class,'createStep2'])->name('step2');
+            Route::get('step3/{template}', [TemplateController::class,'createStep3'])->name('step3');
+            Route::get('review/{template}', [TemplateController::class,'createReview'])->name('review');
+            Route::get('success/{template}', [TemplateController::class,'createSuccess'])->name('success');
         });
     });
 
-    Route::resource('sales-templates', SalesTemplateController::class);
-    Route::resource('sales-plans', SalesPlanController::class);
-    Route::resource('tenants', TenantController::class);
-
-    Route::resource('sales-templates', SalesTemplateController::class);
+    Route::resource('templates', TemplateController::class)->parameter('templates', 'template');
+    Route::resource('plans', PlanController::class)->parameter('plans', 'plan');
+    // https://laravel.com/docs/9.x/controllers#restful-nested-resources
+    Route::resource('plans.users', PlanUserController::class);
+    Route::resource('plans.users.targets', PlanUserTargetController::class);
+    Route::resource('plans.users.objectives', PlanUserObjectiveController::class);
 });
 
 // require __DIR__.'/auth.php';
