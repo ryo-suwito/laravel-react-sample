@@ -5,7 +5,7 @@ const ActivityTable = () => {
     <>
       <StaticTable
         columns={[
-          { field: 'id', header: 'Segment', fieldClassName: 'bg-blue-light border-gray-200', headerClassName: 'font-normal' },
+          { field: 'id', header: 'Segment', fieldClassName: 'bg-brand-blue-light border-gray-200', headerClassName: 'font-normal' },
           { field: 'buildings', header: 'Buildings', fieldClassName: 'text-center', headerClassName: 'font-normal' },
           { field: 'industry', header: 'Industry', fieldClassName: 'text-center', headerClassName: 'font-normal' },
           { field: 'automotive', header: 'Automotive', fieldClassName: 'text-center', headerClassName: 'font-normal' },

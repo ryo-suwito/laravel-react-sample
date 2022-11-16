@@ -23,6 +23,16 @@ class Plan extends Model
         'status' => PlanStatus::class,
     ];
 
+    protected $dates = [
+        'start_date',
+        'end_date',
+        'due_date',
+        'published_at',
+        'completed_on',
+        'created_at',
+        'updated_at',
+    ];
+
     /**
      * The attributes that aren't mass assignable.
      *

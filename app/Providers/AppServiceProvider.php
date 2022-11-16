@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Http\Resources\SalesPlanResource;
 use Illuminate\Http\Response;
 use Illuminate\Routing\ResponseFactory;
 use Illuminate\Support\ServiceProvider;
@@ -28,5 +29,7 @@ class AppServiceProvider extends ServiceProvider
         ResponseFactory::macro('created', function () {
             return $this->noContent(Response::HTTP_CREATED);
         });
+
+        SalesPlanResource::withoutWrapping(); // remove data wrapper
     }
 }

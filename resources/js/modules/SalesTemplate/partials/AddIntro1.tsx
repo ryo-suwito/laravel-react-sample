@@ -36,7 +36,7 @@ const AddIntro1 = (props: Props) =>  {
               <div className="w-[30px] h-[30px] rounded-full border border-primary p-1 flex items-center justify-center">
                 <div className="w-4 h-4 rounded-full bg-primary"></div>
               </div>
-              <div className="w-5 h-5 rounded-full bg-blue-light"></div>
+              <div className="w-5 h-5 rounded-full bg-brand-blue-light"></div>
             </div>
             <div>
               <button

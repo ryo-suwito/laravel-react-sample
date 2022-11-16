@@ -6,6 +6,7 @@ use App\Enums\PlanStatus;
 use App\Enums\ReviewCycle;
 use App\Http\Requests\StorePlanRequest;
 use App\Http\Requests\UpdatePlanRequest;
+use App\Http\Resources\SalesPlanResource;
 use App\Models\Plan;
 
 class PlanController extends Controller
@@ -23,9 +24,9 @@ class PlanController extends Controller
     public function index()
     {
         try {
-            $data['active'] = Plan::whereStatus(PlanStatus::ACTIVE)->first();
-            $data['historic_plans'] = Plan::whereNotNull('completed_on')->get();
-            $data['to_be_completed'] = Plan::whereDate('due_date', '>', today())->get();
+            $data['active'] = new SalesPlanResource(Plan::whereStatus(PlanStatus::ACTIVE)->first());
+            $data['historic_plans'] = SalesPlanResource::collection(Plan::whereNotNull('completed_on')->get());
+            $data['to_be_completed'] = SalesPlanResource::collection(Plan::whereDate('due_date', '>', today())->get());
 
             return inertia('SalesPlan/Index', $data);
         } catch (\Throwable $th) {
