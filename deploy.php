@@ -7,7 +7,6 @@ require 'recipe/laravel.php';
 // Config
 
 set('repository', 'git@bitbucket.org:altern8/sales-management-toolbox.git');
-set('deploy_path', '/home/forge/sales_management_toolbox');
 add('shared_files', []);
 add('shared_dirs', []);
 add('writable_dirs', []);
@@ -20,7 +19,16 @@ add('writable_dirs', []);
 // Host smt-prod
 //   HostName {SERVER_IP_ADDRESS_OR_DOMAIN_NAME}
 //   User forge
-host('smt-prod');
+host('smt-prod')
+    ->set('hostname', 'smt.3s.se')
+    ->set('remote_user', 'forge')
+    ->set('deploy_path', '/home/forge/sales_management_toolbox');
+
+host('smt-staging')
+    ->set('hostname', 'smt-staging.3s.se')
+    ->set('remote_user', 'smt-staging')
+    ->set('deploy_path', '/home/smt-staging/staging');
+
 // Hooks
 task('local:install', function () {
     runLocally('git fetch && git checkout {{target}} && composer install && yarn install --frozen-lockfile');
