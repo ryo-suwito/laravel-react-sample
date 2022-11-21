@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Role;
 use App\Models\Tenant;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -43,6 +44,7 @@ class AuthController extends Controller
             $user->ms_open_id = $sso_user->id;
             $user->tenant_id = Tenant::whereName('3S')->first()->id;
             $user->save();
+            $user->assignRole(Role::STAFF);
             $user->refresh();
 
             auth()->login($user);
