@@ -13,8 +13,29 @@ import { StrictMode } from 'react';
 import '../css/app.css';
 import '../css/styles.scss';
 import { PageProps } from '@inertiajs/inertia';
+import { Toaster } from 'react-hot-toast';
+import DefaultLayout from './layouts/DefaultLayout';
 
-const appName = window.document.getElementsByTagName('title')[0]?.innerText || 'Laravel';
+import {
+  Chart as ChartJS,
+  CategoryScale,
+  LinearScale,
+  BarElement,
+  Title,
+  Tooltip,
+  Legend,
+} from 'chart.js'
+
+ChartJS.register(
+  CategoryScale,
+  LinearScale,
+  BarElement,
+  Title,
+  Tooltip,
+  Legend
+)
+
+const appName = window.document.getElementsByTagName('title')[0]?.innerText || 'SMT';
 
 interface BackendInertiaProps extends PageProps {
   color_themes?: Record<string, string>,
@@ -22,7 +43,24 @@ interface BackendInertiaProps extends PageProps {
 
 createInertiaApp({
   title: (title) => `${title} - ${appName}`,
-  resolve: (name) => resolvePageComponent<any>(`./modules/${name}.tsx`, import.meta.glob('./modules/**/*.tsx')),
+  resolve: (name) => resolvePageComponent<any>(
+    `./modules/${name}.tsx`,
+    import.meta.glob('./modules/**/*.tsx')
+    ).then(module => {
+    const page = module.default;
+
+    if (page.layout === undefined) {
+      page.layout = (InertiaPage) => {
+        return (
+          <DefaultLayout {...InertiaPage.props}>
+            {InertiaPage}
+            <Toaster position="bottom-right" />
+          </DefaultLayout>
+        )
+      }
+    }
+    return page
+  }),
   setup({ el: rootElement, App, props }) {
     const root = createRoot(rootElement);
     const _props: BackendInertiaProps = props.initialPage.props

@@ -1,12 +1,10 @@
 <?php
 
 return [
-    'color_themes' => [
-        'primary' => '#57849c',
-        'secondary' => '#4d4d4d',
-        'success' => '#94bfb5',
-        'info' => '#afc2c8',
-        'error' => '#b16160',
-        'warning' => '#ebb636',
+    'color_theme' => env('COLOR_THEME'),
+    'page_limit' => 50,
+    'email' => [
+        'from' => env('APP_FROM_EMAIL', 'noreply@smtemail.se'),
+        'support' => env('APP_SUPPORT_EMAIL', 'support@smtemail.se'),
     ],
 ];

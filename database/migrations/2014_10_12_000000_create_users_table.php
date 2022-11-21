@@ -15,12 +15,21 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
+            $table->foreignId('tenant_id')->nullable();
+            $table->foreignId('parent_id')->nullable();
+            $table->string('first_name');
+            $table->string('last_name');
             $table->string('email')->unique();
+            $table->text('about')->nullable();
             $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');
+            $table->string('password')->nullable();
             $table->rememberToken();
+            $table->string('ms_open_id')->nullable();
+            $table->boolean('status')->default(1);
+            $table->dateTime('last_seen')->nullable();
             $table->timestamps();
+
+            $table->unique('ms_open_id');
         });
     }
 

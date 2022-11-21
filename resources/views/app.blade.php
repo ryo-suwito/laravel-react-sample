@@ -12,20 +12,11 @@
     <!-- Scripts -->
     @routes
     @viteReactRefresh
-    @vite(['resources/js/app.tsx', "resources/js/modules/{$page['component']}.tsx"])
+    @vite(['resources/js/app.tsx'])
     @inertiaHead
+    <!--  "resources/js/modules/{$page['component']}.tsx" -->
   </head>
   <body class="font-sans antialiased">
     @inertia
-    <style lang="text/css">
-      :root {
-        --color-primary: {{ config('smt.color_themes.primary') }};
-        --color-secondary: {{ config('smt.color_themes.secondary') }};
-        --color-success: {{ config('smt.color_themes.success') }};
-        --color-info: {{ config('smt.color_themes.info') }};
-        --color-error: {{ config('smt.color_themes.error') }};
-        --color-warning: {{ config('smt.color_themes.warning') }};
-      }
-    </style>
   </body>
 </html>

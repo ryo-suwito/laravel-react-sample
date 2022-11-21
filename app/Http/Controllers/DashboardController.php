@@ -6,8 +6,13 @@ use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        return inertia('Dashboard/Index', []);
+        try {
+            return inertia('Dashboard/Index', []);
+        } catch (\Throwable $th) {
+            report($th);
+            abort(500);
+        }
     }
 }
