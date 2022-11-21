@@ -60,7 +60,7 @@ class User extends Authenticatable
     public function roleName(): Attribute
     {
         return new Attribute(
-            get: fn () => $this->roles->value('name')
+            get: fn () => $this->roles->sole(fn ($role) => in_array($role->name, [Role::SALES_DIRECTOR, Role::SALES_MANAGER, Role::SALES_REP, Role::STAFF]))?->name ?? 'Guest'
         );
     }
 

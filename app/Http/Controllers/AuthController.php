@@ -36,15 +36,16 @@ class AuthController extends Controller
     {
         try {
             $sso_user = Socialite::with('azure')->user();
-            $user = User::firstOrNew([
-                'email' => $sso_user->email,
-            ]);
+            $user = User::whereEmail($sso_user->email)->first();
+            if (!$user) {
+                return redirect()->route('login')->with('error', "Sorry, you don't have access to the system");
+            }
+
             $user->first_name = $sso_user->user['givenName'];
             $user->last_name = $sso_user->user['surname'];
             $user->ms_open_id = $sso_user->id;
-            $user->tenant_id = Tenant::whereName('3S')->first()->id;
+            $user->tenant_id = $user->tenant_id ?? Tenant::whereName('3S')->first()->id;
             $user->save();
-            $user->assignRole(Role::STAFF);
             $user->refresh();
 
             auth()->login($user);
