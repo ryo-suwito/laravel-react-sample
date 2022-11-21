@@ -51,11 +51,6 @@ class HandleInertiaRequests extends Middleware
 
                 return null;
             },
-            // 'ziggy' => function () use ($request) {
-            //     return array_merge((new Ziggy)->toArray(), [
-            //         'location' => $request->url(),
-            //     ]);
-            // },
             'theme' => fn () => config('smt.color_theme'), // this value should comes from database.
             'flash' => [
                 'message' => fn () => $request->session()->get('message'),

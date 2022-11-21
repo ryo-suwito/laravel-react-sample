@@ -61,7 +61,6 @@ createInertiaApp({
         return (
           <DefaultLayout {...InertiaPage.props}>
             {InertiaPage}
-            <Toaster position="bottom-right" />
           </DefaultLayout>
         )
       }
@@ -111,6 +110,7 @@ createInertiaApp({
           <ThemeProvider theme={theme}>
             <CssBaseline />
             <App {...props} />
+            <Toaster position="bottom-right" />
           </ThemeProvider>
         </StyledEngineProvider>
       </StrictMode>

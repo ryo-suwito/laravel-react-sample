@@ -18,13 +18,13 @@ class MemberController extends Controller
         }
     }
 
-    // public function salesPlan(User $member)
+    // public function Plan(User $member)
     // {
     //     try {
-    //         $return['personal'] = $member->personalSalesPlan();
-    //         $return['team'] = $member->teamSalesPlan();
+    //         $return['personal'] = $member->personalPlan();
+    //         $return['team'] = $member->teamPlan();
 
-    //         return inertia('Team/MemberSalesPlan', $return);
+    //         return inertia('Team/MemberPlan', $return);
     //     } catch (\Throwable $th) {
     //         report($th);
     //         abort(500);

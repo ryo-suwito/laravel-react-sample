@@ -108,7 +108,7 @@ class TeamController extends Controller
             // ! If not, we need to split the controller and have the below,
             // ! methods on another controller. Maybe call it MemberController or UserController.
             // $dashboard = $member->dashboard();
-            // $salesPlans = $member->salesPlans();
+            // $Plans = $member->Plans();
             // $performance = $member->performance();
             // $team = $member->team();
 
@@ -158,7 +158,7 @@ class TeamController extends Controller
             'about' => 'string',
             'first_name' => 'required|string',
             'last_name' => 'required|string',
-            'email' => 'bail|required|unique:App\Models\User,email,'.$member->id.'|max:191',
+            'email' => 'bail|required|unique:App\Models\User,email,' . $member->id . '|max:191',
             'line_manager' => 'required|integer',
         ]);
 

@@ -39,7 +39,7 @@ const MemberAddEdit = (props) => {
     }
 
     const onError = (_errors: Errors) => {
-      if (!_errors != null) {
+      if (_errors != null) {
         toast.error('Please review and update or remove all the invalid fields before submitting')
       }
     }
