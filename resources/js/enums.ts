@@ -13,7 +13,7 @@ export enum Permission {
 
   FORCE_DELETE_USER = 'force-delete-user',
 
-  MANAGE_SALES_PLAN_TEMPLATE = 'manager-sales-plan-template',
+  MANAGE_SALES_TEMPLATE = 'manager-sales-template',
 
   APPROVE_ORG_PLANS = 'approve-org-plans',
 

@@ -23,7 +23,7 @@ class Permission extends SpatiePermission
 
     const FORCE_DELETE_USER = 'force-delete-user';
 
-    const MANAGE_SALES_PLAN_TEMPLATE = 'manager-sales-plan-template';
+    const MANAGE_SALES_TEMPLATE = 'manager-sales-template';
 
     const APPROVE_ORG_PLANS = 'approve-org-plans';
 

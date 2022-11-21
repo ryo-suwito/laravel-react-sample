@@ -1,7 +1,7 @@
 import Header from "@/components/Header"
 import { Select, MenuItem } from "@mui/material"
 
-const Index = (props) => {
+const Index = () => {
   return (
     <>
       <Header

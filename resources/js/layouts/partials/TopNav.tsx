@@ -21,7 +21,7 @@ const TopNav = () => {
   const handleClose = () => setAnchorEl(null)
 
   return (
-    <Toolbar className="bg-main-bg text-main-fg flex justify-end space-x-7 -mr-4 min-h-[58px]">
+    <Toolbar className="bg-transparent text-main-fg flex justify-end space-x-7 -mr-4 min-h-[58px]">
       <div className="group select-none cursor-pointer flex items-center justify-start space-x-4">
         <div className="w-5 h-5 rounded-full bg-gray-300 group-hover:bg-primary"></div>
         <div className="text-lg group-hover:text-primary">Notifications</div>

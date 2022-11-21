@@ -41,6 +41,13 @@ interface BackendInertiaProps extends PageProps {
   color_themes?: Record<string, string>,
 }
 
+InertiaProgress.init({
+  delay: 0,
+  color: 'var(--color-warning)', //'#4B5563',
+  includeCSS: true,
+  showSpinner: false,
+});
+
 createInertiaApp({
   title: (title) => `${title} - ${appName}`,
   resolve: (name) => resolvePageComponent<any>(
@@ -66,6 +73,15 @@ createInertiaApp({
     const _props: BackendInertiaProps = props.initialPage.props
 
     const theme = createTheme({
+      breakpoints: {
+        values: { // follow tailwind breakpoints
+          xs: 0,
+          sm: 640,
+          md: 768,
+          lg: 1024,
+          xl: 1280,
+        },
+      },
       palette: {
         primary: { main: _props.color_themes?.primary ?? '#57849c' },
         secondary: { main: _props.color_themes?.secondary ?? '#94bfb5' },
@@ -101,5 +117,3 @@ createInertiaApp({
     );
   },
 });
-
-InertiaProgress.init({ color: '#4B5563' });

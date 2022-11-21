@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Tenant;
+use function Pest\Laravel\actingAs;
 use function Pest\Laravel\assertDatabaseCount;
 use function Pest\Laravel\assertDatabaseHas;
 use function Pest\Laravel\delete;
@@ -17,7 +18,7 @@ test('Tenant has name.', function () {
 });
 
 test('Staff can list,view,create,update,delete tenant', function () {
-    actingAsStaff();
+    actingAs(createStaff());
 
     $name = 'Banana Pte Ltd';
     get(route('tenants.index'))->assertOk();

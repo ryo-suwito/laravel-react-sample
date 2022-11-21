@@ -60,7 +60,7 @@ class User extends Authenticatable
     public function roleName(): Attribute
     {
         return new Attribute(
-            get: fn () => $this->roles->value('name')
+            get: fn () => $this->roles->sole(fn ($role) => in_array($role->name, [Role::SALES_DIRECTOR, Role::SALES_MANAGER, Role::SALES_REP, Role::STAFF]))->name
         );
     }
 
@@ -68,6 +68,27 @@ class User extends Authenticatable
     {
         return new Attribute(
             get: fn () => $this->parent?->name
+        );
+    }
+
+    public function isSalesDirector(): Attribute
+    {
+        return new Attribute(
+            get: fn () => $this->hasRole(Role::SALES_DIRECTOR),
+        );
+    }
+
+    public function isSalesManager(): Attribute
+    {
+        return new Attribute(
+            get: fn () => $this->hasRole(Role::SALES_MANAGER),
+        );
+    }
+
+    public function isSalesRep(): Attribute
+    {
+        return new Attribute(
+            get: fn () => $this->hasRole(Role::SALES_REP),
         );
     }
 
@@ -106,6 +127,14 @@ class User extends Authenticatable
             'status' => $this->status ? 'Active' : 'Suspend',
             'last_seen' => $this->last_seen ? now()->diffForHumans($this->last_seen) : '-',
             'about' => $this->about ?? '',
+            'is_sales_director' => $this->is_sales_director,
+            'is_sales_manager' => $this->is_sales_manager,
+            'is_sales_rep' => $this->is_sales_rep,
         ];
+    }
+
+    public function salesPlan()
+    {
+        return $this->hasOneThrough(SalesPlan::class, SalesPlanUser::class, 'user_id', 'id');
     }
 }
