@@ -8,6 +8,7 @@ use App\Http\Requests\StorePlanRequest;
 use App\Http\Requests\UpdatePlanRequest;
 use App\Http\Resources\SalesPlanResource;
 use App\Models\Plan;
+use Illuminate\Http\Request;
 
 class PlanController extends Controller
 {
@@ -21,10 +22,25 @@ class PlanController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
         try {
-            $data['active'] = new SalesPlanResource(Plan::whereStatus(PlanStatus::ACTIVE)->first());
+            $sales_plan = Plan::whereStatus(PlanStatus::ACTIVE)->first();
+            $active = (new SalesPlanResource($sales_plan))->toArray($request);
+            $active['steps'] = [
+                // color = background if completed, else default gray
+                ['name' => 'Sales Reps for review', 'completed' => true, 'color' => 'blue'],
+                ['name' => 'Sales Manager prepare for review', 'completed' => true, 'color' => 'teal'],
+                ['name' => 'Submit performance assessment', 'completed' => false, 'color' => 'sky'],
+            ];
+            $active['total_target'] = '$000,000';
+            $active['primary_segments'] = [
+                ['name' => 'Building', 'value' => '$55,000', 'color' => 'blue'],
+                ['name' => 'Industry', 'value' => '$25,000', 'color' => 'pink'],
+                ['name' => 'Automotive', 'value' => '$20,000', 'color' => 'sky'],
+            ];
+
+            $data['active'] = $active;
 
             return inertia('SalesPlan/Index', $data);
         } catch (\Throwable $th) {

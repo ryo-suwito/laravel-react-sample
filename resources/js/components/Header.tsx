@@ -24,7 +24,7 @@ const Header = (props: Props) => {
           <ArrowBack />
         </IconButton>
       </div> : undefined}
-      {typeof props.title == 'string' ? <div className="text-4xl font-bold">{props.title ?? ''}</div> : (props.title ?? undefined)}
+      {typeof props.title == 'string' ? <div className="text-h1">{props.title ?? ''}</div> : (props.title ?? undefined)}
       {props.endHeader ?? undefined}
     </div>
   )

@@ -41,6 +41,15 @@ module.exports = {
           ...defaultTheme.fontFamily.sans
         ],
       },
+      fontSize: {
+        h1: '40px',
+        h3: '30px',
+        h4: '26px',
+        body2: '22px',
+        caption1: '22px',
+        caption2: '20px',
+        button1: '20px',
+      },
     },
   },
 
