@@ -25,8 +25,6 @@ class PlanController extends Controller
     {
         try {
             $data['active'] = new SalesPlanResource(Plan::whereStatus(PlanStatus::ACTIVE)->first());
-            $data['historic_plans'] = SalesPlanResource::collection(Plan::whereNotNull('completed_on')->get());
-            $data['to_be_completed'] = SalesPlanResource::collection(Plan::whereDate('due_date', '>', today())->get());
 
             return inertia('SalesPlan/Index', $data);
         } catch (\Throwable $th) {
