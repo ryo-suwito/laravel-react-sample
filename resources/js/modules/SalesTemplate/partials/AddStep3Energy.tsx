@@ -1,6 +1,5 @@
 import Header from "@/components/Header"
 import DefaultLayout from "@/layouts/DefaultLayout"
-import { SharedProps } from "@/types"
 import { Errors, Page } from "@inertiajs/inertia"
 import { useForm, usePage } from "@inertiajs/inertia-react"
 import { Check } from "@mui/icons-material"
