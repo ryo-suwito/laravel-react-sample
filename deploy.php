@@ -7,7 +7,7 @@ require 'recipe/laravel.php';
 // Config
 
 set('repository', 'git@bitbucket.org:altern8/sales-management-toolbox.git');
-set('target', 'master');
+set('branch', 'master');
 
 add('shared_files', []);
 add('shared_dirs', []);
