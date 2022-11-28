@@ -37,7 +37,7 @@ task('local:install', function () {
 })->once();
 
 task('local:build', function () {
-    runLocally('rm -rf public/build/assets && yarn build');
+    runLocally('rm -rf public/build && yarn build');
 })->once();
 
 task('upload', function () {
