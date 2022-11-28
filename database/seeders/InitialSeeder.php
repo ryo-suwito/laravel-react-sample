@@ -44,7 +44,7 @@ class InitialSeeder extends Seeder
             'tenant_id' => $tenant->id,
             'first_name' => 'Joseph',
             'last_name' => 'Dicdican',
-            'email' => 'jdicdican@nerubia.com',
+            'email' => 'jdicdican@altern8.sg',
         ])->create()->assignRole([$staffRole, $admin]);
     }
 }
