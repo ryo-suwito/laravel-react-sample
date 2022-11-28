@@ -24,13 +24,13 @@ class PlanSeeder extends Seeder
      */
     public function run()
     {
-        if (app()->environment('production')) {
+        if (!app()->environment('local')) {
             return;
         }
 
         Template::factory()
             ->count(2)
-            ->sequence(fn ($sequence) => ['name' => 'Sales Plan Template '.$sequence->index + 1])
+            ->sequence(fn ($sequence) => ['name' => 'Sales Plan Template ' . $sequence->index + 1])
             ->create();
 
         foreach (Template::get() as $Template) {
@@ -70,7 +70,7 @@ class PlanSeeder extends Seeder
         foreach (Template::get() as $Template) {
             Plan::factory()
                 ->for($Template)
-                ->sequence(fn ($sequence) => ['name' => 'Sales Plan 202'.$sequence->index + 1, 'plan_type' => PlanType::BOTTOM_UP], fn ($sequence) => ['name' => 'Sales Plan 202'.$sequence->index + 1, 'plan_type' => PlanType::TOP_DOWN])
+                ->sequence(fn ($sequence) => ['name' => 'Sales Plan 202' . $sequence->index + 1, 'plan_type' => PlanType::BOTTOM_UP], fn ($sequence) => ['name' => 'Sales Plan 202' . $sequence->index + 1, 'plan_type' => PlanType::TOP_DOWN])
                 ->state(['review_cycle' => ReviewCycle::QUARTERLY, 'status' => PlanStatus::ACTIVE, 'tenant_id' => $Template->tenant_id])
                 ->count(2)
                 ->create();

@@ -17,7 +17,7 @@ class PlanUserSeeder extends Seeder
      */
     public function run()
     {
-        if (app()->environment('production')) {
+        if (!app()->environment('local')) {
             return;
         }
         foreach (Plan::get() as $Plan) {
