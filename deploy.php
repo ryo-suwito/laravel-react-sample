@@ -3,6 +3,7 @@
 namespace Deployer;
 
 require 'recipe/laravel.php';
+require 'contrib/cachetool.php';
 
 // Config
 
@@ -29,6 +30,7 @@ host('smt-prod')
 host('smt-staging')
     ->set('hostname', 'smt-staging.3s.se')
     ->set('remote_user', 'smt-staging')
+    ->set('cachetool', '/var/run/php/php8.1-fpm-smt-staging.sock')
     ->set('deploy_path', '/home/smt-staging/staging');
 
 // Hooks
@@ -48,5 +50,5 @@ before('deploy', 'deploy:unlock');
 before('deploy', 'local:build');
 before('deploy', 'local:install');
 after('deploy:update_code', 'upload');
-
 after('deploy:failed', 'deploy:unlock');
+after('deploy:symlink', 'cachetool:clear:opcache');
