@@ -41,7 +41,7 @@ task('local:build', function () {
 })->once();
 
 task('upload', function () {
-    upload('public/', '{{release_path}}/public/');
+    upload('public/build/', '{{release_path}}/public/');
 });
 
 before('deploy', 'deploy:unlock');
