@@ -55,7 +55,10 @@ class TeamController extends Controller
             // Not sure if needs to get all descendents
             $line_managers = $user->childrenAndSelf()->select('id', 'first_name', 'last_name')->get();
 
-            if($user->isSalesDirector()){
+            if($user->isStaff){
+                $available_roles = [Role::SALES_DIRECTOR, Role::SALES_MANAGER, Role::SALES_REP];    
+            }
+            elseif($user->isSalesDirector){
                 $available_roles = [Role::SALES_MANAGER, Role::SALES_REP];    
             }
             
