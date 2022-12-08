@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreTemplateRequest;
 use App\Http\Requests\UpdateTemplateRequest;
+use App\Models\Segment;
 use App\Models\Template;
 use Illuminate\Http\Request;
 
@@ -183,6 +184,42 @@ class TemplateController extends Controller
             $template->refresh();
 
             return redirect()->route('templates.create.step1', $template)->with('message', 'Template updated');
+        } catch (\Throwable $th) {
+            report($th);
+            return back()->with('error', config('system-text.error'));
+        }
+    }
+
+
+    /**
+     * Update Step 1 - Name
+     */
+    public function updateStep1Segmentation(Request $request, Template $template)
+    {
+        $data = $request->validate([
+            'primary' => 'required|array',
+            'secondary' => 'required|array',
+        ]);
+
+
+        try {
+
+            foreach ($data['primary'] as $name) {
+                Segment::create([
+                    'template_id' => $template->id,
+                    'name' => $name,
+                    'type' => Segment::PRIMARY,
+                ]);
+            }
+
+            foreach ($data['secondary'] as $name) {
+                Segment::create([
+                    'template_id' => $template->id,
+                    'name' => $name,
+                    'type' => Segment::SECONDARY,
+                ]);
+            }
+            return redirect()->route('templates.create.step2', $template)->with('message', 'Template updated');
         } catch (\Throwable $th) {
             report($th);
             return back()->with('error', config('system-text.error'));
