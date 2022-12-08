@@ -20,4 +20,12 @@ return [
         2 => 'Pending Approval',
         3 => 'Approved',
     ],
+    'segments' => [
+        'primary' => [
+            'default_entries' => 3,
+        ],
+        'secondary' => [
+            'default_entries' => 2,
+        ],
+    ],
 ];

@@ -1,20 +1,116 @@
 import Header from "@/components/Header"
 import DefaultLayout from "@/layouts/DefaultLayout"
 import { SharedProps } from "@/types"
-import { Page } from "@inertiajs/inertia"
-import { usePage } from "@inertiajs/inertia-react"
+import { Errors, Page } from "@inertiajs/inertia"
+import { useForm, usePage } from "@inertiajs/inertia-react"
 import { HighlightOff } from "@mui/icons-material"
-import { IconButton } from "@mui/material"
+import { IconButton, Tooltip } from "@mui/material"
+import { useEffect, useState } from "react"
+import toast from "react-hot-toast"
 
 interface Props {
   back: () => void,
   next: () => void,
+
+}
+
+interface PageProps extends SharedProps {
+  save_url: string,
+  primary_entries: number,
+  secondary_entries: number,
 }
 
 const AddStep1SegmentationWizard = (props: Props) => {
-  const { theme } = usePage<Page<SharedProps>>().props
+  const pageProps = usePage<Page<PageProps>>().props
+
+  // const [segments, setSegments] = useState({
+  //   primary: [],
+  //   secondary: [],
+  // })
+  const [columns, setColumns] = useState<string[]>(new Array(pageProps.primary_entries ?? 3).fill('') as string[])
+  const [rows, setRows] = useState<string[]>(new Array(pageProps.secondary_entries ?? 2).fill('') as string[])
+
+  const addColumn = () => {
+    let _columns = [...columns]
+    _columns.push('')
+    setColumns(_columns)
+  }
+  const removeColumn = (index) => {
+    let _columns = [...columns]
+    _columns.splice(index, 1)
+    setColumns(_columns)
+  }
+  const updateColumn = (value, index) => {
+    let _columns = columns.map((col, colIndex) => {
+      if (colIndex == index) {
+        return value
+      } else {
+        return col
+      }
+    })
+    setColumns(_columns)
+  }
+
+  const addRows = () => {
+    let _rows = [...rows]
+    _rows.push('')
+    setRows(_rows)
+  }
+  const removeRow = (index) => {
+    let _rows = [...rows]
+    _rows.splice(index, 1)
+    setRows(_rows)
+  }
+  const updateRow = (value, index) => {
+    let _rows = rows.map((row, rowIndex) => {
+      if (rowIndex == index) {
+        return value
+      } else {
+        return row
+      }
+    })
+    setRows(_rows)
+  }
+
+  const [submit, setSubmit] = useState(false)
+  const form = useForm()
+  const { processing, errors } = form
+  const handleSave = () => {
+    form.setData({
+      primary: columns,
+      secondary: rows,
+    })
+    setSubmit(true)
+  }
+  useEffect(() => {
+    if (!submit) {
+      return
+    }
+
+    const onError = (_errors: Errors) => {
+      if (_errors != null) {
+        toast.error('Please review and update or remove all the invalid fields before submitting')
+      }
+    }
+    const onSuccess = (page) => {
+      if (page.props?.flash?.message) {
+        toast.success(page.props?.flash?.message)
+        props.next()
+      } else if (page.props?.flash?.error) {
+        toast.error(page.props?.flash?.error)
+      }
+    }
+    const options = {
+      preserveScroll: true,
+      onError: onError,
+      onSuccess: onSuccess,
+    }
+    form.put(pageProps.save_url, options)
+    setSubmit(false)
+  }, [form, submit])
+
   return (
-    <DefaultLayout theme={theme}>
+    <DefaultLayout theme={pageProps.theme}>
       <>
         <Header
           title={'Sales Plan Template Configuration'}
@@ -48,80 +144,67 @@ const AddStep1SegmentationWizard = (props: Props) => {
               </div>
 
               <div className="mt-8 rounded-xl border border-gray-200 min-h-[300px] max-w-full overflow-auto px-4 py-8">
-                <div className="max-w-fit min-h-[300px] m-auto px-4 py-8 flex items-stretch justify-center space-x-2">
-                  <div className="grow flex flex-col space-y-2 max-w-fit min-w-[520px] h-full">
+                <div className="max-w-sm min-h-[300px] m-auto px-4 py-8 flex items-stretch justify-center space-x-2">
+                  <div className="grow flex flex-col space-y-2">
                     <table className="table-fixed w-full border-separate border-spacing-0 overflow-hidden bg-main-bg rounded-lg text-base text-main-fg text-left">
                       <thead>
                         <tr>
-                          <th className="w-40 bg-gray-200 border-2 border-gray-200 border-r-0 last:border-r-2 border-b-main-bg first:rounded-tl-xl last:rounded-tr-xl truncate text-ellipsis overflow-hidden text-center p-2"></th>
-                          <th className="w-40 bg-gray-200 border-2 border-gray-200 border-r-0 last:border-r-2 border-b-main-bg first:rounded-tl-xl last:rounded-tr-xl truncate text-ellipsis overflow-hidden text-center font-normal p-2">
-                            <div className="flex items-center justify-center space-x-1">
-                              <input className="w-full bg-gray-200 text-center px-1 focus:outline-primary" defaultValue="Buildings" />
-                              <IconButton size="small"><HighlightOff /></IconButton>
-                            </div>
+                          <th className="w-40 bg-gray-200 text-gray-200 select-none border-2 border-gray-200 border-r-0 last:border-r-2 border-b-main-bg first:rounded-tl-xl last:rounded-tr-xl truncate text-ellipsis overflow-hidden text-center p-2">
+                            SEGMENTS
                           </th>
-                          <th className="w-40 bg-gray-200 border-2 border-gray-200 border-r-0 last:border-r-2 border-b-main-bg first:rounded-tl-xl last:rounded-tr-xl truncate text-ellipsis overflow-hidden text-center font-normal p-2">
-                            <div className="flex items-center justify-center space-x-1">
-                              <input className="w-full bg-gray-200 text-center px-1 focus:outline-primary" defaultValue="Industry" />
-                              <IconButton size="small"><HighlightOff /></IconButton>
-                            </div>
-                          </th>
-                          <th className="w-40 bg-gray-200 border-2 border-gray-200 border-r-0 last:border-r-2 border-b-main-bg first:rounded-tl-xl last:rounded-tr-xl truncate text-ellipsis overflow-hidden text-center font-normal p-2">
-                            <div className="flex items-center justify-center space-x-1">
-                              <input className="w-full bg-gray-200 text-center px-1 focus:outline-primary" defaultValue="Automotive" />
-                              <IconButton size="small"><HighlightOff /></IconButton>
-                            </div>
-                          </th>
-                          <th className="w-40 bg-gray-200 border-2 border-gray-200 border-r-0 last:border-r-2 border-b-main-bg first:rounded-tl-xl last:rounded-tr-xl truncate text-ellipsis overflow-hidden text-center font-normal p-2">
-                            <div className="flex items-center justify-center space-x-1">
-                              <input className="w-full bg-gray-200 text-center px-1 focus:outline-primary" placeholder="Type segment" defaultValue="" />
-                              <IconButton size="small"><HighlightOff /></IconButton>
-                            </div>
-                          </th>
+                          {columns.map((_col, colIndex) => (
+                            <th key={colIndex} className="w-40 bg-gray-200 border-2 border-gray-200 border-r-0 last:border-r-2 border-b-main-bg first:rounded-tl-xl last:rounded-tr-xl truncate text-ellipsis overflow-hidden text-center font-normal p-2">
+                              <div className="flex items-center justify-center space-x-1">
+                                <Tooltip title={errors[`primary.${colIndex}`] ?? `${columns[colIndex] ? 'Edit' : 'Type'} primary segment`}>
+                                  <input
+                                    className={[
+                                      'w-full bg-gray-200 rounded text-center px-1 placeholder:text-sm',
+                                      errors[`primary.${colIndex}`] ? 'border border-error focus:outline-error' : 'focus:outline-primary',
+                                    ].join(' ')}
+                                    placeholder="Primary segment"
+                                    value={columns[colIndex]}
+                                    onChange={(e) => updateColumn(e.target.value, colIndex)}
+                                  />
+                                </Tooltip>
+                                <IconButton size="small" tabIndex={-1} onClick={() => removeColumn(colIndex)}><HighlightOff /></IconButton>
+                              </div>
+                            </th>
+                          ))}
                         </tr>
                       </thead>
                       <tbody>
-                        <tr>
-                          <td className="p-2 border-2 first:border-l-2 last:border-r-2 border-t-0 border-r-0">
+                        {rows.map((_row, rowIndex) => (<tr key={rowIndex}>
+                          <td className={[
+                            'p-2 border-2 first:border-l-2 last:border-r-2 border-t-0 border-r-0',
+                            rowIndex == (rows.length-1) ? 'first:rounded-bl-xl last:rounded-br-xl' : '',
+                          ].join(' ')}>
                             <div className="flex items-center justify-center space-x-1">
-                              <input className="w-full px-1 focus:outline-primary" defaultValue="Satisfy" />
-                              <IconButton size="small"><HighlightOff /></IconButton>
+                              <Tooltip title={errors[`secondary.${rowIndex}`] ?? `${rows[rowIndex] ? 'Edit' : 'Type'} secondary segment`}>
+                                <input
+                                  className={[
+                                    'w-full rounded text-center px-1 focus:outline-primary placeholder:text-sm',
+                                    errors[`secondary.${rowIndex}`] ? 'border border-error focus:outline-error' : 'focus:outline-primary',
+                                  ].join(' ')}
+                                  placeholder="Secondary segment"
+                                  value={rows[rowIndex]}
+                                  onChange={(e) => updateRow(e.target.value, rowIndex)}
+                                />
+                              </Tooltip>
+                              <IconButton size="small" tabIndex={-1} onClick={() => removeRow(rowIndex)}><HighlightOff /></IconButton>
                             </div>
                           </td>
-                          <td className="p-2 border-2 first:border-l-2 last:border-r-2 border-t-0 border-r-0 bg-main-bg border-gray-200 text-sm text-gray-400 text-center">Sales ($)</td>
-                          <td className="p-2 border-2 first:border-l-2 last:border-r-2 border-t-0 border-r-0 bg-main-bg border-gray-200 text-sm text-gray-400 text-center">Sales ($)</td>
-                          <td className="p-2 border-2 first:border-l-2 last:border-r-2 border-t-0 border-r-0 bg-main-bg border-gray-200 text-sm text-gray-400 text-center">Sales ($)</td>
-                          <td className="p-2 border-2 first:border-l-2 last:border-r-2 border-t-0 border-r-0 bg-main-bg border-gray-200 text-sm text-gray-400 text-center">Sales ($)</td>
-                        </tr>
-                        <tr>
-                          <td className="p-2 border-2 first:border-l-2 last:border-r-2 border-t-0 border-r-0">
-                            <div className="flex items-center justify-center space-x-1">
-                              <input className="w-full px-1 focus:outline-primary" defaultValue="Grow" />
-                              <IconButton size="small"><HighlightOff /></IconButton>
-                            </div>
-                          </td>
-                          <td className="p-2 border-2 first:border-l-2 last:border-r-2 border-t-0 border-r-0 bg-main-bg border-gray-200 text-sm text-gray-400 text-center">Sales ($)</td>
-                          <td className="p-2 border-2 first:border-l-2 last:border-r-2 border-t-0 border-r-0 bg-main-bg border-gray-200 text-sm text-gray-400 text-center">Sales ($)</td>
-                          <td className="p-2 border-2 first:border-l-2 last:border-r-2 border-t-0 border-r-0 bg-main-bg border-gray-200 text-sm text-gray-400 text-center">Sales ($)</td>
-                          <td className="p-2 border-2 first:border-l-2 last:border-r-2 border-t-0 border-r-0 bg-main-bg border-gray-200 text-sm text-gray-400 text-center">Sales ($)</td>
-                        </tr>
-                        <tr>
-                          <td className="p-2 border-2 first:border-l-2 last:border-r-2 border-t-0 border-r-0 first:rounded-bl-xl last:rounded-br-xl">
-                            <div className="flex items-center justify-center space-x-1">
-                              <input className="w-full px-1 focus:outline-primary" placeholder="Type segment" defaultValue="" />
-                              <IconButton size="small"><HighlightOff /></IconButton>
-                            </div>
-                          </td>
-                          <td className="p-2 border-2 first:border-l-2 last:border-r-2 border-t-0 border-r-0 first:rounded-bl-xl last:rounded-br-xl bg-main-bg border-gray-200 text-sm text-gray-400 text-center">Sales ($)</td>
-                          <td className="p-2 border-2 first:border-l-2 last:border-r-2 border-t-0 border-r-0 first:rounded-bl-xl last:rounded-br-xl bg-main-bg border-gray-200 text-sm text-gray-400 text-center">Sales ($)</td>
-                          <td className="p-2 border-2 first:border-l-2 last:border-r-2 border-t-0 border-r-0 first:rounded-bl-xl last:rounded-br-xl bg-main-bg border-gray-200 text-sm text-gray-400 text-center">Sales ($)</td>
-                          <td className="p-2 border-2 first:border-l-2 last:border-r-2 border-t-0 border-r-0 first:rounded-bl-xl last:rounded-br-xl bg-main-bg border-gray-200 text-sm text-gray-400 text-center">Sales ($)</td>
-                        </tr>
+                          {columns.map((_col, colIndex) => (<td key={`cell-${rowIndex}-${colIndex}`}
+                            className={[
+                              'p-2 border-2 first:border-l-2 last:border-r-2 border-t-0 border-r-0 bg-main-bg border-gray-200 text-sm text-gray-400 text-center',
+                              rowIndex == (rows.length-1) ? 'first:rounded-bl-xl last:rounded-br-xl' : '',
+                            ].join(' ')}
+                          >Sales ($)</td>))}
+                        </tr>))}
                       </tbody>
                     </table>
-                    <div className="rounded-md bg-gray-200 text-center h-8 flex items-center justify-center cursor-pointer select-none text-sm">+ Add</div>
+                    <div className="rounded-md bg-gray-200 text-center h-8 flex items-center justify-center cursor-pointer select-none text-sm" onClick={() => addRows()}>+ Add</div>
                   </div>
-                  <div className="w-8 rounded-md bg-gray-200 flex items-center mb-10 cursor-pointer select-none">
+                  <div className="w-8 rounded-md bg-gray-200 flex items-center mb-10 cursor-pointer select-none" onClick={() => addColumn()}>
                     <div className="-rotate-90 whitespace-nowrap text-sm ml-[-2px]">+ Add</div>
                   </div>
                 </div>
@@ -130,9 +213,10 @@ const AddStep1SegmentationWizard = (props: Props) => {
             <div className="w-full flex items-center justify-start">
               <button
                 className="w-40 text-2xl bg-primary text-main-bg py-3 px-6 rounded-lg hover:bg-primary hover:text-main-bg"
-                onClick={props.next}
+                disabled={processing}
+                onClick={() => handleSave()}
               >
-                Next
+                {processing ? 'Saving...' : 'Next'}
               </button>
             </div>
           </div>

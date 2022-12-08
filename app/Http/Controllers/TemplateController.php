@@ -39,7 +39,7 @@ class TemplateController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
+     * Show create template wizard - Introduction 1 (Sales Planning Administration: Overview).
      *
      * @return \Illuminate\Http\Response
      */
@@ -56,6 +56,11 @@ class TemplateController extends Controller
         }
     }
 
+    /**
+     * Show create template wizard - Introduction 2 (Configuration wizard: example).
+     *
+     * @return \Illuminate\Http\Response
+     */
     public function createIntro2()
     {
         try {
@@ -69,6 +74,11 @@ class TemplateController extends Controller
         }
     }
 
+    /**
+     * Show create template wizard - Get template name
+     *
+     * @return \Illuminate\Http\Response
+     */
     public function createStep0(?Template $template = null)
     {
         try {
@@ -82,19 +92,32 @@ class TemplateController extends Controller
         }
     }
 
+    /**
+     * Show create template wizard - Segmentation wizard
+     *
+     * @return \Illuminate\Http\Response
+     */
     public function createStep1(Template $template)
     {
         try {
-            $step = 'step1';
-            $next = route('templates.create.step2', $template);
-            $back = route('templates.create.step0', $template);
-            return inertia('SalesTemplate/TemplateAdd', compact('step', 'next', 'back', 'template'));
+            $data['step'] = 'step1';
+            $data['next'] = route('templates.create.step2', $template);
+            $data['back'] = route('templates.create.step0', $template);
+            $data['save_url'] = route('templates.create.step1.save', $template);
+            $data['primary_entries'] = config('smt.segments.primary.default_entries');
+            $data['secondary_entries'] = config('smt.segments.secondary.default_entries');
+            return inertia('SalesTemplate/TemplateAdd', $data);
         } catch (\Throwable $th) {
             report($th);
             abort(500);
         }
     }
 
+    /**
+     * Show create template wizard - Configuration wizard: Competence
+     *
+     * @return \Illuminate\Http\Response
+     */
     public function createStep2(Template $template)
     {
         try {
@@ -108,6 +131,11 @@ class TemplateController extends Controller
         }
     }
 
+    /**
+     * Show create template wizard - Configuration wizard: Energy
+     *
+     * @return \Illuminate\Http\Response
+     */
     public function createStep3(Template $template)
     {
         try {
@@ -121,6 +149,11 @@ class TemplateController extends Controller
         }
     }
 
+    /**
+     * Show create template wizard - Review configuration
+     *
+     * @return \Illuminate\Http\Response
+     */
     public function createReview(Template $template)
     {
         try {
@@ -134,6 +167,11 @@ class TemplateController extends Controller
         }
     }
 
+    /**
+     * Show create template wizard - Success
+     *
+     * @return \Illuminate\Http\Response
+     */
     public function createSuccess(Template $template)
     {
         try {
@@ -198,7 +236,12 @@ class TemplateController extends Controller
     {
         $data = $request->validate([
             'primary' => 'required|array',
+            'primary.*' => 'required|string',
             'secondary' => 'required|array',
+            'secondary.*' => 'required|string',
+        ], [
+            'primary.*.required' => 'Please specify value',
+            'secondary.*.required' => 'Please specify value',
         ]);
 
 
