@@ -203,18 +203,18 @@ class TemplateController extends Controller
 
 
         try {
-
+            $template->primarySegments()->delete();
             foreach ($data['primary'] as $name) {
-                Segment::create([
-                    'template_id' => $template->id,
+                $template->primarySegments()->create([
                     'name' => $name,
                     'type' => Segment::PRIMARY,
                 ]);
             }
 
+            $template->secondarySegments()->delete();
             foreach ($data['secondary'] as $name) {
-                Segment::create([
-                    'template_id' => $template->id,
+
+                $template->secondarySegments()->create([
                     'name' => $name,
                     'type' => Segment::SECONDARY,
                 ]);
