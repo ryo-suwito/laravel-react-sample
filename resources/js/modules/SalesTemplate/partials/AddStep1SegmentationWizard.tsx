@@ -16,19 +16,15 @@ interface Props {
 
 interface PageProps extends SharedProps {
   save_url: string,
-  primary_entries: number,
-  secondary_entries: number,
+  primary_segments: string[],
+  secondary_segments: string[],
 }
 
 const AddStep1SegmentationWizard = (props: Props) => {
   const pageProps = usePage<Page<PageProps>>().props
 
-  // const [segments, setSegments] = useState({
-  //   primary: [],
-  //   secondary: [],
-  // })
-  const [columns, setColumns] = useState<string[]>(new Array(pageProps.primary_entries ?? 3).fill('') as string[])
-  const [rows, setRows] = useState<string[]>(new Array(pageProps.secondary_entries ?? 2).fill('') as string[])
+  const [columns, setColumns] = useState<string[]>(pageProps.primary_segments)
+  const [rows, setRows] = useState<string[]>(pageProps.secondary_segments)
 
   const addColumn = () => {
     let _columns = [...columns]

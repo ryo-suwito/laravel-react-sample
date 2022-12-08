@@ -105,8 +105,15 @@ class TemplateController extends Controller
             $data['back'] = route('templates.create.step0', $template);
             $data['template'] = $template;
             $data['save_url'] = route('templates.create.step1.save', $template);
-            $data['primary_entries'] = config('smt.segments.primary.default_entries');
-            $data['secondary_entries'] = config('smt.segments.secondary.default_entries');
+            $data['primary_segments'] = array_fill(0, config('smt.segments.primary.default_entries'), '');
+            $data['secondary_segments'] = array_fill(0, config('smt.segments.secondary.default_entries'), '');
+
+            if ($template->primarySegments->count() > 0) {
+                $data['primary_segments'] = $template->primarySegments->map(fn($row) => $row->name);
+            }
+            if ($template->secondarySegments->count() > 0) {
+                $data['secondary_segments'] = $template->secondarySegments->map(fn($row) => $row->name);
+            }
 
             return inertia('SalesTemplate/TemplateAdd', $data);
         } catch (\Throwable $th) {
