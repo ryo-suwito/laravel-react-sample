@@ -103,9 +103,11 @@ class TemplateController extends Controller
             $data['step'] = 'step1';
             $data['next'] = route('templates.create.step2', $template);
             $data['back'] = route('templates.create.step0', $template);
+            $data['template'] = $template;
             $data['save_url'] = route('templates.create.step1.save', $template);
             $data['primary_entries'] = config('smt.segments.primary.default_entries');
             $data['secondary_entries'] = config('smt.segments.secondary.default_entries');
+
             return inertia('SalesTemplate/TemplateAdd', $data);
         } catch (\Throwable $th) {
             report($th);
@@ -124,6 +126,7 @@ class TemplateController extends Controller
             $step = 'step2';
             $next = route('templates.create.step3', $template);
             $back = route('templates.create.step1', $template);
+
             return inertia('SalesTemplate/TemplateAdd', compact('step', 'next', 'back', 'template'));
         } catch (\Throwable $th) {
             report($th);
@@ -157,10 +160,14 @@ class TemplateController extends Controller
     public function createReview(Template $template)
     {
         try {
-            $step = 'review';
-            $next = route('templates.create.success', $template);
-            $back = route('templates.create.step3', $template);
-            return inertia('SalesTemplate/TemplateAdd', compact('step', 'next', 'back', 'template'));
+            $data['step'] = 'review';
+            $data['next'] = route('templates.create.success', $template);
+            $data['back'] = route('templates.create.step3', $template);
+            $data['template'] = $template;
+            $data['primary_segments'] = $template->primarySegments->map(fn($row) => $row->name);
+            $data['secondary_segments'] = $template->secondarySegments->map(fn($row) => $row->name);
+
+            return inertia('SalesTemplate/TemplateAdd', $data);
         } catch (\Throwable $th) {
             report($th);
             abort(500);
