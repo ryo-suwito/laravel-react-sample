@@ -1,7 +1,7 @@
 /// <reference types="vitest" />
 /// <reference types="vite/client" />
 
-import { defineConfig, splitVendorChunkPlugin } from 'vite'
+import { defineConfig, splitVendorChunkPlugin, loadEnv } from 'vite'
 import laravel from 'laravel-vite-plugin'
 import react from '@vitejs/plugin-react'
 import checker from 'vite-plugin-checker'
@@ -16,7 +16,7 @@ export default defineConfig({
         laravel({
             input: 'resources/js/app.tsx',
             refresh: true,
-            // valetTls: 'smt.test', 
+            // valetTls: 'smt.test',
         }),
         react(),
         checker({
@@ -42,5 +42,19 @@ export default defineConfig({
                 'src/setupTests.ts',
             ],
         },
-    }
-})
+        test: {
+            globals: true,
+            environment: 'jsdom',
+            setupFiles: ['./tests/setup.ts'],
+            reporters: 'verbose',
+            coverage: {
+                reporter: ['html'],
+                reportsDirectory: './coverage/vitest',
+                exclude: [
+                    'node_modules/',
+                    'src/setupTests.ts',
+                ],
+            },
+        }
+    })
+}
