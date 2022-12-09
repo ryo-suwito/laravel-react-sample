@@ -10,7 +10,7 @@ require 'contrib/cachetool.php';
 set('repository', 'git@bitbucket.org:altern8/sales-management-toolbox.git');
 set('branch', 'master');
 // https://github.com/deployphp/deployer/issues/1448
-set('cachetool_args', '--cli');
+// set('cachetool_args', '--cli');
 
 add('shared_files', []);
 add('shared_dirs', []);
@@ -45,7 +45,7 @@ task('local:build', function () {
 })->once();
 
 task('upload', function () {
-    upload('public/build/', '{{release_path}}/public/');
+    upload('public/build/', '{{release_path}}/public/build');
 });
 
 before('deploy', 'deploy:unlock');
@@ -53,4 +53,4 @@ before('deploy', 'local:build');
 before('deploy', 'local:install');
 after('deploy:update_code', 'upload');
 after('deploy:failed', 'deploy:unlock');
-after('deploy:symlink', 'cachetool:clear:opcache');
+// after('deploy:symlink', 'cachetool:clear:opcache');

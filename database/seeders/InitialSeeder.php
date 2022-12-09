@@ -31,7 +31,7 @@ class InitialSeeder extends Seeder
             'tenant_id' => $tenant->id,
             'first_name' => 'Eric',
             'last_name' => 'San',
-            'email' => 'eric.san@altern8.sg',
+            'email' => 'eric.san@3s.se',
             'email_verified_at' => now(),
         ])->assignRole([$staffRole, $admin]);
 
@@ -39,7 +39,7 @@ class InitialSeeder extends Seeder
             'tenant_id' => $tenant->id,
             'first_name' => 'Kenneth',
             'last_name' => 'Lim',
-            'email' => 'kenneth.lim@altern8.sg',
+            'email' => 'kenneth.lim@3s.se',
             'email_verified_at' => now(),
         ])->assignRole([$staffRole, $admin]);
 
@@ -47,7 +47,15 @@ class InitialSeeder extends Seeder
             'tenant_id' => $tenant->id,
             'first_name' => 'Joseph',
             'last_name' => 'Dicdican',
-            'email' => 'testjosephd1@josephdicdicangmail.onmicrosoft.com',
+            'email' => 'joseph.dicdican@3s.se',
+            'email_verified_at' => now(),
+        ])->assignRole([$staffRole, $admin]);
+
+        User::create([
+            'tenant_id' => $tenant->id,
+            'first_name' => 'Ian',
+            'last_name' => 'Crowley',
+            'email' => 'ian.crowley@3s.se',
             'email_verified_at' => now(),
         ])->assignRole([$staffRole, $admin]);
     }
