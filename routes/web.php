@@ -22,6 +22,9 @@ use Illuminate\Support\Facades\Route;
 | contains the "web" middleware group. Now create something great!
 |
 */
+Route::get('testing', function() {
+    dd(__('sales_director'));
+});
 
 Route::get('login', [AuthController::class, 'login'])->name('login');
 Route::get('sso/login', [AuthController::class, 'loginBySSO'])->name('sso.login');

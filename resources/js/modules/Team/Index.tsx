@@ -5,6 +5,7 @@ import Header from "@/components/Header"
 import PaginationBar from "@/components/PaginationBar"
 import useConfirmDeletes from "@/hooks/useConfirmDeletes"
 import usePagination from "@/hooks/usePagination"
+import { __ } from "@/locale"
 import { Inertia } from "@inertiajs/inertia"
 import { Search } from "@mui/icons-material"
 import { Button, Toolbar } from "@mui/material"
@@ -20,7 +21,7 @@ const Index = (props: Props) => {
   const tableColumns: GridColDef[] = [
     {
       field: 'name',
-      headerName: 'Name',
+      headerName: __('teams.name'),
       width: 250,
       sortable: false,
       renderCell: (params: GridRenderCellParams) => (
@@ -32,11 +33,11 @@ const Index = (props: Props) => {
         </div>
       ),
     },
-    { field: 'role', headerName: 'Role', width: 180, sortable: false },
-    { field: 'line_manager', headerName: 'Line Manager', width: 150, sortable: false },
+    { field: 'role', headerName: __('teams.role'), width: 180, sortable: false },
+    { field: 'line_manager', headerName: __('teams.line_manager'), width: 150, sortable: false },
     {
       field: 'status',
-      headerName: 'Status',
+      headerName: __('general.status'),
       width: 150,
       sortable: false,
       renderCell: (params: GridRenderCellParams) => (
@@ -48,7 +49,7 @@ const Index = (props: Props) => {
     },
     {
       field: 'activity_performance',
-      headerName: 'Activity Performance',
+      headerName: __('teams.activity_performance'),
       width: 180,
       sortable: false,
       renderCell: (params: GridRenderCellParams) => (
@@ -60,7 +61,7 @@ const Index = (props: Props) => {
     },
     {
       field: 'sales_performance',
-      headerName: 'Sales Performance',
+      headerName: __('teams.sales_performance'),
       width: 150,
       sortable: false,
       renderCell: (params: GridRenderCellParams) => (
@@ -70,8 +71,8 @@ const Index = (props: Props) => {
         </div>
       ),
     },
-    { field: 'last_activity', headerName: 'Last Activity', width: 150, sortable: false },
-    { field: 'next_activity', headerName: 'Next Activity', width: 150, sortable: false },
+    { field: 'last_activity', headerName: __('teams.last_activity'), width: 150, sortable: false },
+    { field: 'next_activity', headerName: __('teams.next_activity'), width: 150, sortable: false },
     {
       field: 'action',
       headerName: '',
@@ -141,7 +142,7 @@ const Index = (props: Props) => {
               <Search fontSize="small" className="text-primary absolute top-3 left-3" />
               <input
                 className="w-full pl-10 pr-4 py-2 rounded-lg placeholder:text-primary border border-gray-400 focus:outline-primary"
-                placeholder="Search member..."
+                placeholder={__('teams.search_member')+'...'}
                 onChange={(e: ChangeEvent<HTMLInputElement>) => setSearchQuery(e.target.value)}
                 onKeyPress={(e: KeyboardEvent<HTMLInputElement>) => {
                   if (e.key === 'Enter') {

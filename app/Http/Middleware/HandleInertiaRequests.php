@@ -36,6 +36,7 @@ class HandleInertiaRequests extends Middleware
     public function share(Request $request)
     {
         return array_merge(parent::share($request), [
+            'locale' => app()->getLocale(),
             'auth_user' => function () use ($request) {
                 if (auth()->check()) {
                     $return = $request->user()->toArray();

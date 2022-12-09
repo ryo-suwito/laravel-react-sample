@@ -1,0 +1,27 @@
+{
+    "general": {
+        "sales_director": "Sales Director",
+        "manager": "Manager",
+        "staff": "Staff",
+        "save": "Save",
+        "cancel": "Cancel",
+        "back": "Back",
+        "notifications": "Notifications",
+        "status": "Status",
+        "active": "Active",
+        "inactive": "Inactive"
+    },
+    "teams": {
+        "screen_name": "Teams",
+        "search_member": "Search member",
+        "add_member": "Add member",
+        "edit_member": "Edit member",
+        "name": "Name",
+        "role": "Role",
+        "line_manager": "Line manager",
+        "activity_performance": "Activity Performance",
+        "sales_performance": "Sales Performance",
+        "last_activity": "Last Activity",
+        "next_activity": "Next Activity"
+    }
+}

@@ -1,5 +1,6 @@
 import FormField from "@/components/FormField"
 import Header from "@/components/Header"
+import { __ } from "@/locale"
 import { Errors, Inertia } from "@inertiajs/inertia"
 import { useForm } from "@inertiajs/inertia-react"
 import {
@@ -66,7 +67,7 @@ const MemberAddEdit = (props) => {
   return (
     <>
       <Header
-        title={<div className="text-[31px] font-bold">{props.is_edit ? 'Edit Member' : 'Add Member'}</div>}
+        title={<div className="text-[31px] font-bold">{props.is_edit ? __('teams.edit_member') : __('teams.add_member')}</div>}
         backUrl={props.data?.id ? route('teams.show', props.data?.id) : route('teams.index')}
       />
       <div className="mx-8 mt-10 mb-5 space-y-5">

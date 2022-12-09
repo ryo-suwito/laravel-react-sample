@@ -14,8 +14,23 @@ import '../css/app.css';
 import '../css/styles.scss';
 import { PageProps } from '@inertiajs/inertia';
 import { Toaster } from 'react-hot-toast';
-import DefaultLayout from './layouts/DefaultLayout';
 
+// Translations
+import i18n from "i18next"
+import English from '../../resources/lang/en/translations.json'
+const resources = {
+  en: { translation: English },
+}
+i18n.init({
+  resources,
+  lng: globalThis?.document?.documentElement?.getAttribute('lang') ?? 'en',
+  fallbackLng: 'en',
+  interpolation: {
+    escapeValue: false // react already safes from xss
+  },
+})
+
+// ChartJS
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -34,6 +49,8 @@ ChartJS.register(
   Tooltip,
   Legend
 )
+
+import DefaultLayout from './layouts/DefaultLayout';
 
 const appName = window.document.getElementsByTagName('title')[0]?.innerText || 'SMT';
 
