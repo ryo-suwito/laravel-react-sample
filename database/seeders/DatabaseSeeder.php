@@ -18,15 +18,19 @@ class DatabaseSeeder extends Seeder
 
     public function run()
     {
-        $this->call([
-            RoleAndPermissionSeeder::class,
-            InitialSeeder::class,
-            TenantSeeder::class,
-            UserSeeder::class,
-            // TemplateSeeder::class,
-            // SegmentSeeder::class,
-            PlanSeeder::class,
-            // PlanUserSeeder::class,
-        ]);
+        if (!app()->environment('local')) {
+            $this->call([
+                RoleAndPermissionSeeder::class,
+                InitialSeeder::class,
+            ]);
+        } else {
+            $this->call([
+                RoleAndPermissionSeeder::class,
+                InitialSeeder::class,
+                TenantSeeder::class,
+                UserSeeder::class,
+                PlanSeeder::class,
+            ]);
+        }
     }
 }

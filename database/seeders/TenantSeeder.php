@@ -14,7 +14,7 @@ class TenantSeeder extends Seeder
      */
     public function run()
     {
-        if (app()->environment('production')) {
+        if (!app()->environment('local')) {
             return;
         }
         Tenant::factory()->count(10)->create();

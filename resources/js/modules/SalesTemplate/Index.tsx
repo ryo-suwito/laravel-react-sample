@@ -32,7 +32,7 @@ const Index = (props: Props) => {
       <div className="w-full">
         <TemplateTabs active="templates" />
         <div className="px-8 py-6">
-          {props.templates.length == 0  ? <Grid container spacing={3}>
+          {props.templates.length == 0 ? <Grid container spacing={3}>
             <Grid item md={9}>
               <div className="min-h-[calc(100vh-215px)] border border-gray-200 rounded-lg px-8 py-6 flex flex-col items-center justify-center space-y-2">
                 <div className="text-[30px] text-black">{'Sales Plan Template'}</div>
@@ -79,10 +79,10 @@ const Index = (props: Props) => {
                 {props.templates.map(row => (
                   <Grid key={row.id} item md={12}>
                     <div className="cursor-pointer rounded-lg border border-gray-200 px-6 py-2.5 flex items-center justify-between space-x-4">
-                      <div className="grow text-2xl font-medium truncate text-ellipsis">{row.name}</div>
+                      <div className="grow text-2xl font-medium truncate text-ellipsis" onClick={() => Inertia.visit(route('templates.create.step0', row.id))}>{row.name}</div>
                       <div className="flex items-center justify-end space-x-4">
                         <Button
-                          onClick={() => Inertia.visit(route('templates.create'))}
+                          onClick={() => alert('Make Sales Plan is yet to implement.')}
                           className="w-36 bg-success rounded-lg px-4 py-2 text-white text-center transition duration-150 ease-in-out opacity-90 hover:bg-success hover:opacity-100"
                         >
                           {'Make Sales Plan'}

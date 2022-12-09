@@ -16,6 +16,7 @@ export default defineConfig({
         laravel({
             input: 'resources/js/app.tsx',
             refresh: true,
+            // valetTls: 'smt.test', 
         }),
         react(),
         checker({

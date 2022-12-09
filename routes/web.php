@@ -41,17 +41,18 @@ Route::group(['middleware' => 'auth'], function () {
     });
     Route::resource('teams', TeamController::class)->parameter('teams', 'member');
 
-    Route::group(['prefix' => 'templates', 'as' => 'templates.'], function() {
-        Route::group(['prefix' => 'create', 'as' => 'create.', 'middleware' => ['can:create,App\Models\Template']], function() {
-            Route::get('intro2', [TemplateController::class,'createIntro2'])->name('intro2');
-            Route::get('step0/{template?}', [TemplateController::class,'createStep0'])->name('step0');
-            Route::get('step1/{template}', [TemplateController::class,'createStep1'])->name('step1');
-            Route::get('step2/{template}', [TemplateController::class,'createStep2'])->name('step2');
-            Route::get('step3/{template}', [TemplateController::class,'createStep3'])->name('step3');
-            Route::get('review/{template}', [TemplateController::class,'createReview'])->name('review');
-            Route::get('success/{template}', [TemplateController::class,'createSuccess'])->name('success');
+    Route::group(['prefix' => 'templates', 'as' => 'templates.'], function () {
+        Route::group(['prefix' => 'create', 'as' => 'create.', 'middleware' => ['can:create,App\Models\Template']], function () {
+            Route::get('intro2', [TemplateController::class, 'createIntro2'])->name('intro2');
+            Route::get('step0/{template?}', [TemplateController::class, 'createStep0'])->name('step0');
+            Route::get('step1/{template}', [TemplateController::class, 'createStep1'])->name('step1');
+            Route::get('step2/{template}', [TemplateController::class, 'createStep2'])->name('step2');
+            Route::get('step3/{template}', [TemplateController::class, 'createStep3'])->name('step3');
+            Route::get('review/{template}', [TemplateController::class, 'createReview'])->name('review');
+            Route::get('success/{template}', [TemplateController::class, 'createSuccess'])->name('success');
 
             Route::put('step0/{template}/save', [TemplateController::class, 'updateStep0Name'])->name('step0.save');
+            Route::put('step1/{template}/save', [TemplateController::class, 'updateStep1Segmentation'])->name('step1.save');
             Route::put('step2/{template}/save', [TemplateController::class, 'updateStep2Competence'])->name('step2.save');
             Route::put('step3/{template}/save', [TemplateController::class, 'updateStep3Energy'])->name('step3.save');
         });

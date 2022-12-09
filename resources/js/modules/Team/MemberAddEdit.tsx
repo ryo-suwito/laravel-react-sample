@@ -1,6 +1,6 @@
 import FormField from "@/components/FormField"
 import Header from "@/components/Header"
-import { Errors } from "@inertiajs/inertia"
+import { Errors, Inertia } from "@inertiajs/inertia"
 import { useForm } from "@inertiajs/inertia-react"
 import {
   Button, FormHelperText, FormLabel, Grid, MenuItem, Select,
@@ -67,7 +67,7 @@ const MemberAddEdit = (props) => {
     <>
       <Header
         title={<div className="text-[31px] font-bold">{props.is_edit ? 'Edit Member' : 'Add Member'}</div>}
-        backUrl={route('teams.index')}
+        backUrl={props.data?.id ? route('teams.show', props.data?.id) : route('teams.index')}
       />
       <div className="mx-8 mt-10 mb-5 space-y-5">
         <form noValidate onSubmit={handleSubmit} className="max-w-xl">
@@ -166,7 +166,9 @@ const MemberAddEdit = (props) => {
               </div>
             </Grid>
             <Grid item md={12} xs={12} className="flex items-center justify-start space-x-4 mb-4">
-              <Button className="w-30 bg-secondary rounded-lg px-6 py-2.5 text-white hover:bg-secondary">
+              <Button className="w-30 bg-secondary rounded-lg px-6 py-2.5 text-white hover:bg-secondary"
+                onClick={() => props.data?.id ? Inertia.visit(route('teams.show', props.data?.id)) : Inertia.visit(route('teams.index'))}
+              >
                 {'Cancel'}
               </Button>
               <Button type="submit"

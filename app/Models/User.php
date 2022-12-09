@@ -71,6 +71,13 @@ class User extends Authenticatable
         );
     }
 
+    public function isStaff(): Attribute
+    {
+        return new Attribute(
+            get: fn () => $this->hasRole(Role::STAFF),
+        );
+    }
+    
     public function isSalesDirector(): Attribute
     {
         return new Attribute(

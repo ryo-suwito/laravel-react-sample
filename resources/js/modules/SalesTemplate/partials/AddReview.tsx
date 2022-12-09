@@ -11,14 +11,23 @@ interface AddReviewProps {
   back: () => void,
 }
 
+interface PageProps extends Props {
+  primary_segments: string[],
+  secondary_segments: string[],
+}
+
 const AddReview = (props: AddReviewProps) => {
-  const addProps = usePage<Page<Props>>().props
+  const pageProps = usePage<Page<PageProps>>().props
+  const {
+    primary_segments,
+    secondary_segments
+  } = pageProps
 
   return (
-    <DefaultLayout theme={addProps.theme}>
+    <DefaultLayout theme={pageProps.theme}>
       <>
         <Header
-          title={addProps.template?.name ?? 'Untitled'}
+          title={pageProps.template?.name ?? 'Untitled'}
           cbBack={props.back}
           endHeader={(
             <div>
@@ -26,7 +35,7 @@ const AddReview = (props: AddReviewProps) => {
             </div>
           )}
         />
-        <div className="ml-[90px]">Last Edited: {addProps.template?.updated_at ?? '-'}</div>
+        <div className="ml-[90px]">Last Edited: {pageProps.template?.updated_at ?? '-'}</div>
         <div className="mt-4 min-h-[calc(100vh-154px)] border-t border-gray-200 flex">
           <div className="mx-12 my-8">
             <Grid container spacing={3}>
@@ -39,16 +48,19 @@ const AddReview = (props: AddReviewProps) => {
                   <StaticTable
                     columns={[
                       { field: 'id', header: '', fieldClassName: 'bg-gray-200 border-gray-200 font-medium', headerClassName: 'font-medium' },
-                      { field: 'buildings', header: 'Buildings', fieldClassName: 'text-center', headerClassName: 'text-center font-medium' },
-                      { field: 'industry', header: 'Industry', fieldClassName: 'text-center', headerClassName: 'text-center font-medium' },
-                      { field: 'automotive', header: 'Automotive', fieldClassName: 'text-center', headerClassName: 'text-center font-medium' },
-                      { field: 'shipping', header: 'Shipping', fieldClassName: 'text-center', headerClassName: 'text-center font-medium' },
+                      ...[...primary_segments.map((primary) => ({
+                        field: primary,
+                        header: primary,
+                        fieldClassName: 'text-center',
+                        headerClassName: 'text-center font-medium'
+                      }))],
                     ]}
-                    data={[
-                      { id: 'Satisfy', buildings: '$', industry: '$', automotive: '$', shipping: '$' },
-                      { id: 'New', buildings: '$', industry: '$', automotive: '$', shipping: '$' },
-                      { id: 'Grow', buildings: '$', industry: '$', automotive: '$', shipping: '$' },
-                    ]}
+                    // sample data = [{ id: 'Secondary 1', 'Primary 1': '$', 'Primary 2': '$' }]
+                    data={secondary_segments.map((secondary) => ({
+                      id: secondary,
+                      ...primary_segments
+                        .reduce((ac, item) => ({ ...ac, [item]: '$' }), {})
+                    }))}
                     borderType="line"
                   />
                 </div>
@@ -62,21 +74,24 @@ const AddReview = (props: AddReviewProps) => {
                   <StaticTable
                     columns={[
                       { field: 'id', header: '', fieldClassName: 'bg-gray-200 border-gray-200 font-medium', headerClassName: 'font-medium' },
-                      { field: 'buildings', header: 'Buildings', fieldClassName: 'text-center', headerClassName: 'text-center font-medium' },
-                      { field: 'industry', header: 'Industry', fieldClassName: 'text-center', headerClassName: 'text-center font-medium' },
-                      { field: 'automotive', header: 'Automotive', fieldClassName: 'text-center', headerClassName: 'text-center font-medium' },
-                      { field: 'shipping', header: 'Shipping', fieldClassName: 'text-center', headerClassName: 'text-center font-medium' },
+                      ...[...primary_segments.map((primary) => ({
+                        field: primary,
+                        header: primary,
+                        fieldClassName: 'text-center',
+                        headerClassName: 'text-center font-medium'
+                      }))],
                     ]}
-                    data={[
-                      { id: 'Satisfy', buildings: '%', industry: '%', automotive: '%', shipping: '%' },
-                      { id: 'New', buildings: '%', industry: '%', automotive: '%', shipping: '%' },
-                      { id: 'Grow', buildings: '%', industry: '%', automotive: '%', shipping: '%' },
-                    ]}
+                    // sample data = [{ id: 'Secondary 1', 'Primary 1': '$', 'Primary 2': '$' }]
+                    data={secondary_segments.map((secondary) => ({
+                      id: secondary,
+                      ...primary_segments
+                        .reduce((ac, item) => ({ ...ac, [item]: '%' }), {})
+                    }))}
                     borderType="line"
                   />
                 </div>
               </Grid>
-              {addProps.template?.competence == 1 ? (<Grid item lg={7} md={8} sm={10} xs={12}>
+              {pageProps.template?.competence == 1 ? (<Grid item lg={7} md={8} sm={10} xs={12}>
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="text-xl font-medium">Competence Objective</div>
@@ -94,7 +109,7 @@ const AddReview = (props: AddReviewProps) => {
                   />
                 </div>
               </Grid>) : undefined}
-              {addProps.template?.energy == 1 ? (<Grid item lg={7} md={8} sm={10} xs={12}>
+              {pageProps.template?.energy == 1 ? (<Grid item lg={7} md={8} sm={10} xs={12}>
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="text-xl font-medium">Energy Objective</div>
