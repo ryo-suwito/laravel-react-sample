@@ -37,18 +37,18 @@ module.exports = {
       },
       fontFamily: {
         sans: [
-          'Roboto', // 'Nunito',
+          'Open Sans',
           ...defaultTheme.fontFamily.sans
         ],
       },
       fontSize: {
-        h1: '40px',
-        h3: '30px',
-        h4: '26px',
-        body2: '22px',
-        caption1: '22px',
-        caption2: '20px',
-        button1: '20px',
+        h1: '36px',
+        h2: '24px',
+        h3: '20px',
+        h4: '16px',
+        body: '14px',
+        base: '14px',
+        caption: '12px',
       },
     },
   },

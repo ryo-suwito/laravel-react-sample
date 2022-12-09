@@ -10,14 +10,14 @@ const TemplateTabs = (props: Props) => {
       <div className="flex justify-between space-x-12 overflow-y-hidden overflow-x-auto w-full max-w-full px-[60px] border-b border-gray-200">
         <ul className="grow space-x-8 flex whitespace-nowrap">
           <li className="cursor-pointer">
-            <a className={`flex text-caption2 pt-3 pb-2.5 border-b-2 -mb-px ${props.active == 'plans' ? 'text-primary border-current' : 'text-gray-400 border-transparent hover:border-gray-400'}`}
-              onClick={() => Inertia.visit('/plans')}
+            <a className={`flex pt-3 pb-2.5 border-b-2 -mb-px ${props.active == 'plans' ? 'text-primary border-current' : 'text-gray-400 border-transparent hover:border-gray-400'}`}
+              onClick={() => Inertia.visit(route('plans.index'))}
             >
               Sales Plan
             </a>
           </li>
           <li className="cursor-pointer">
-            <a className={`flex text-caption2 pt-3 pb-2.5 border-b-2 -mb-px ${props.active == 'templates' ? 'text-primary border-current' : 'text-gray-400 border-transparent hover:border-gray-400'}`}
+            <a className={`flex pt-3 pb-2.5 border-b-2 -mb-px ${props.active == 'templates' ? 'text-primary border-current' : 'text-gray-400 border-transparent hover:border-gray-400'}`}
               onClick={() => Inertia.visit(route('templates.index'))}
             >
               Templates

@@ -20,7 +20,7 @@ const Index = (props) => {
         <div className="px-8 py-6 bg-gray-100 min-h-[calc(100vh-150px)]">
           <div className="mb-6">
             <button
-              className="bg-primary rounded-lg px-6 py-2.5 text-main-bg text-button1 hover:shadow-md"
+              className="bg-primary rounded-lg px-6 py-2.5 text-main-bg hover:shadow-md"
               onClick={() => Inertia.visit(route('plans.create'))}
             >
               New Sales Plan
@@ -33,11 +33,11 @@ const Index = (props) => {
                   <div className="w-2/5 flex items-center justify-start space-x-4">
                     <div className="w-1 h-10 bg-success rounded-md"></div>
                     <div className="text-h3 font-semibold truncate text-ellipsis">{props.active.name}</div>
-                    <div className="text-caption1 text-gray-600">{props.active.start_date} - {props.active.end_date}</div>
+                    <div className="text-gray-600">{props.active.start_date} - {props.active.end_date}</div>
                   </div>
                   <div className="w-3/5 flex items-center justify-end space-x-4">
                     <div className="w-60">
-                      <button className="bg-blue-200 w-full px-6 py-2.5 rounded-lg text-blue-500 text-button1 font-medium whitespace-nowrap flex items-center justify-center space-x-3 hover:shadow-md">
+                      <button className="bg-blue-200 w-full px-6 py-2.5 rounded-lg text-blue-500 font-medium whitespace-nowrap flex items-center justify-center space-x-3 hover:shadow-md">
                         <Visibility className="w-5 h-5" />
                         <div>View Plan</div>
                       </button>
@@ -54,7 +54,7 @@ const Index = (props) => {
                       {props.active.steps.map((step, step_index) => (
                         <>
                           <div className={[
-                            'w-1/3 py-2 text-lg text-center relative',
+                            'w-1/3 py-[10px] text-h4 text-center relative',
                             step.completed ? `bg-${step.color}-500 text-white` : 'bg-gray-200 text-gray-500',
                             step_index == 0 ? 'rounded-l-full z-30' : '',
                             step_index == (props.active.steps.length-1) ? 'rounded-r-full' : '',
@@ -91,9 +91,9 @@ const Index = (props) => {
                     </div>
 
                     <div className="mt-4 flex items-stretch justify-start">
-                      <div className="w-1/6">
+                      <div className="w-1/6 pt-2">
                         <div className="text-h4">Target</div>
-                        <div className="text-caption2 text-gray-400">Total Target</div>
+                        <div className="text-caption text-gray-400">Total Target</div>
                         <div className="text-h4">{props.active.total_target}</div>
                       </div>
                       <div className="grow border-l border-l-gray-[#E4EBFD]  px-10">
@@ -104,7 +104,7 @@ const Index = (props) => {
                         </div>
                         <div className="flex space-x-8">
                           {props.active.primary_segments.map(row => (<div>
-                            <div className="text-caption2 text-gray-400">{row.name}</div>
+                            <div className="text-caption text-gray-400">{row.name}</div>
                             <div className="mt-1 flex items-center space-x-2">
                               <div className={`w-4 h-4 bg-${row.color}-500 rounded-full`}></div>
                               <div>{row.value}</div>
