@@ -1,3 +1,4 @@
+import { __ } from "@/locale"
 import { Inertia } from "@inertiajs/inertia"
 import route from "ziggy-js"
 
@@ -13,14 +14,21 @@ const TemplateTabs = (props: Props) => {
             <a className={`flex pt-3 pb-2.5 border-b-2 -mb-px ${props.active == 'plans' ? 'text-primary border-current' : 'text-gray-400 border-transparent hover:border-gray-400'}`}
               onClick={() => Inertia.visit(route('plans.index'))}
             >
-              Sales Plan
+              {__('sales_plan.sales_plan')}
+            </a>
+          </li>
+          <li className="cursor-pointer">
+            <a className={`flex pt-3 pb-2.5 border-b-2 -mb-px ${props.active == 'historic' ? 'text-primary border-current' : 'text-gray-400 border-transparent hover:border-gray-400'}`}
+              onClick={() => Inertia.visit(route('plans.index'))}
+            >
+              {__('sales_plan.historic_sales_plan')}
             </a>
           </li>
           <li className="cursor-pointer">
             <a className={`flex pt-3 pb-2.5 border-b-2 -mb-px ${props.active == 'templates' ? 'text-primary border-current' : 'text-gray-400 border-transparent hover:border-gray-400'}`}
               onClick={() => Inertia.visit(route('templates.index'))}
             >
-              Templates
+              {__('sales_plan.templates')}
             </a>
           </li>
         </ul>

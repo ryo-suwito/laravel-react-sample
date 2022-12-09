@@ -6,13 +6,14 @@
         "save": "Save",
         "cancel": "Cancel",
         "back": "Back",
+        "delete": "Delete",
         "notifications": "Notifications",
         "status": "Status",
         "active": "Active",
         "inactive": "Inactive"
     },
     "teams": {
-        "screen_name": "Teams",
+        "screen_title": "Teams",
         "search_member": "Search member",
         "add_member": "Add member",
         "edit_member": "Edit member",
@@ -23,5 +24,16 @@
         "sales_performance": "Sales Performance",
         "last_activity": "Last Activity",
         "next_activity": "Next Activity"
+    },
+    "sales_plan": {
+        "screen_title": "Sales Plan",
+        "new_sales_plan": "New Sales Plan",
+        "view_plan": "View Plan",
+        "sales_plan": "Sales Plan",
+        "historic_sales_plan": "Historic Sales Plan",
+        "templates": "Templates",
+        "sales_plan_template": "Sales Plan Templates",
+        "create_new_template": "Create New Template",
+        "make_sales_plan": "Make Sales Plan"
     }
 }

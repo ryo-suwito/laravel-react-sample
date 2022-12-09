@@ -7,13 +7,14 @@ import Header from "@/components/Header"
 import TemplateTabs from "../SalesTemplate/partials/TemplateTabs"
 import Divider from "@mui/material/Divider"
 import { useState } from "react"
+import { __ } from "@/locale"
 
 const Index = (props) => {
   const [toggle, setToggle] = useState(false)
   return (
     <>
       <Header
-        title="Sales Plan"
+        title={__('sales_plan.screen_title')}
       />
       <div className="w-full">
         <TemplateTabs active="plans" />
@@ -23,7 +24,7 @@ const Index = (props) => {
               className="bg-primary rounded-lg px-6 py-2.5 text-main-bg hover:shadow-md"
               onClick={() => Inertia.visit(route('plans.create'))}
             >
-              New Sales Plan
+              {__('sales_plan.new_sales_plan')}
             </button>
           </div>
           <Grid container spacing={1}>
@@ -39,7 +40,7 @@ const Index = (props) => {
                     <div className="w-60">
                       <button className="bg-blue-200 w-full px-6 py-2.5 rounded-lg text-blue-500 font-medium whitespace-nowrap flex items-center justify-center space-x-3 hover:shadow-md">
                         <Visibility className="w-5 h-5" />
-                        <div>View Plan</div>
+                        <div>{__('sales_plan.view_plan')}</div>
                       </button>
                     </div>
                     <div className="text-gray-400">
