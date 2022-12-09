@@ -9,6 +9,8 @@ require 'contrib/cachetool.php';
 
 set('repository', 'git@bitbucket.org:altern8/sales-management-toolbox.git');
 set('branch', 'master');
+// https://github.com/deployphp/deployer/issues/1448
+set('cachetool_args', '--cli');
 
 add('shared_files', []);
 add('shared_dirs', []);
