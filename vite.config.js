@@ -6,13 +6,17 @@ import laravel from 'laravel-vite-plugin'
 import react from '@vitejs/plugin-react'
 import checker from 'vite-plugin-checker'
 import path from 'path'
+import sassGlobImports from 'vite-plugin-sass-glob-import';
+
 
 export default defineConfig({
     plugins: [
+        sassGlobImports(),
         splitVendorChunkPlugin(),
         laravel({
             input: 'resources/js/app.tsx',
             refresh: true,
+            // valetTls: 'smt.test', 
         }),
         react(),
         checker({
@@ -37,11 +41,6 @@ export default defineConfig({
                 'node_modules/',
                 'src/setupTests.ts',
             ],
-        },
-    },
-    server: {
-        hmr: {
-            host: 'localhost',
         },
     }
 })

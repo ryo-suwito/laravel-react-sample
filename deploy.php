@@ -3,10 +3,15 @@
 namespace Deployer;
 
 require 'recipe/laravel.php';
+require 'contrib/cachetool.php';
 
 // Config
 
 set('repository', 'git@bitbucket.org:altern8/sales-management-toolbox.git');
+set('branch', 'master');
+// https://github.com/deployphp/deployer/issues/1448
+// set('cachetool_args', '--cli');
+
 add('shared_files', []);
 add('shared_dirs', []);
 add('writable_dirs', []);
@@ -27,6 +32,7 @@ host('smt-prod')
 host('smt-staging')
     ->set('hostname', 'smt-staging.3s.se')
     ->set('remote_user', 'smt-staging')
+    ->set('cachetool', '/var/run/php/php8.1-fpm-smt-staging.sock')
     ->set('deploy_path', '/home/smt-staging/staging');
 
 // Hooks
@@ -35,16 +41,16 @@ task('local:install', function () {
 })->once();
 
 task('local:build', function () {
-    runLocally('rm -rf public/build/assets && yarn build');
+    runLocally('rm -rf public/build && yarn build');
 })->once();
 
 task('upload', function () {
-    upload('public/', '{{release_path}}/public/');
+    upload('public/build/', '{{release_path}}/public/build');
 });
 
 before('deploy', 'deploy:unlock');
 before('deploy', 'local:build');
 before('deploy', 'local:install');
 after('deploy:update_code', 'upload');
-
 after('deploy:failed', 'deploy:unlock');
+// after('deploy:symlink', 'cachetool:clear:opcache');
