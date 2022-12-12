@@ -19,9 +19,9 @@ const TemplateTabs = (props: Props) => {
           </li>
           <li className="cursor-pointer">
             <a className={`flex pt-3 pb-2.5 border-b-2 -mb-px ${props.active == 'historic' ? 'text-primary border-current' : 'text-gray-400 border-transparent hover:border-gray-400'}`}
-              onClick={() => Inertia.visit(route('plans.index'))}
+              onClick={() => Inertia.visit(route('plans.historic'))}
             >
-              {__('sales_plan.historic_sales_plan')}
+              {__('sales_plan.historic_plan')}
             </a>
           </li>
           <li className="cursor-pointer">

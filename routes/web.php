@@ -61,6 +61,10 @@ Route::group(['middleware' => 'auth'], function () {
         });
     });
 
+    Route::group(['prefix' => 'plans', 'as' => 'plans.'], function() {
+        Route::get('historic', [PlanController::class, 'historic'])->name('historic');
+    });
+
     Route::resource('templates', TemplateController::class)->parameter('templates', 'template');
     Route::resource('plans', PlanController::class)->parameter('plans', 'plan');
     // https://laravel.com/docs/9.x/controllers#restful-nested-resources

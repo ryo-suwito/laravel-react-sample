@@ -5,7 +5,6 @@ import ExpandMore from "@mui/icons-material/ExpandMore"
 import Visibility from "@mui/icons-material/Visibility"
 import Header from "@/components/Header"
 import TemplateTabs from "../SalesTemplate/partials/TemplateTabs"
-import Divider from "@mui/material/Divider"
 import { useState } from "react"
 import { __ } from "@/locale"
 
@@ -49,7 +48,7 @@ const Index = (props) => {
                   </div>
                 </div>
                 {toggle ? (<>
-                  <Divider sx={{ mt: 2, borderColor: '#E4EBFD' }} />
+                  <hr className="mt-2 border-gray-200" />
                   <div className="pt-3 pb-1 px-4">
                     <div className="flex items-center justify-start">
                       {props.active.steps.map((step, step_index) => (
@@ -104,7 +103,7 @@ const Index = (props) => {
                           <div className="w-1/4 h-3 bg-sky-500 rounded-full border-2 border-white -ml-2 z-10"></div>
                         </div>
                         <div className="flex space-x-8">
-                          {props.active.primary_segments.map(row => (<div>
+                          {props.active.primary_segments.map((row, rIndex) => (<div key={rIndex}>
                             <div className="text-caption text-gray-400">{row.name}</div>
                             <div className="mt-1 flex items-center space-x-2">
                               <div className={`w-4 h-4 bg-${row.color}-500 rounded-full`}></div>
