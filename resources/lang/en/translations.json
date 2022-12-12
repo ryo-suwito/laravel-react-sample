@@ -35,5 +35,8 @@
         "sales_plan_template": "Sales Plan Templates",
         "create_new_template": "Create New Template",
         "make_sales_plan": "Make Sales Plan"
+    },
+    "text": {
+        "no_records": "No records available"
     }
 }
