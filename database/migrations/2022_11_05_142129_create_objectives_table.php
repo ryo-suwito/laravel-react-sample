@@ -21,8 +21,7 @@ return new class extends Migration
             $table->string('action');
             $table->dateTime('due_date');
             $table->boolean('team');
-            $table->boolean('energy');
-            $table->boolean('competence');
+            $table->string('type');
             $table->boolean('need_help');
             $table->timestamps();
         });
