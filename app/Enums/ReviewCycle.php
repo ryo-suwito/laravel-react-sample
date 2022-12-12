@@ -2,7 +2,9 @@
 
 namespace App\Enums;
 
-enum ReviewCycle: string
+use App\Abilities\Selectable;
+
+enum ReviewCycle: string implements Selectable
 {
     case WEEKLY = 'weekly';
 
@@ -26,5 +28,17 @@ enum ReviewCycle: string
             ReviewCycle::HALF_YEARLY => 2,
             ReviewCycle::ANNUALLY => 1
         };
+    }
+
+    public static function getSelectOptions(): array
+    {
+        $options = [];
+        foreach(ReviewCycle::cases() as $case) {
+            $options[] = [
+                'label' => ucwords($case->value, '-'),
+                'value' => $case->value,
+            ];
+        }
+        return $options;
     }
 }

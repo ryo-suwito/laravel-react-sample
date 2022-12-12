@@ -20,3 +20,13 @@ export type Flash = {
   error: string,
   warning: string
 }
+
+export type TemplateData = {
+  id: number,
+  name: string,
+}
+
+export type SelectOption = {
+  label: string,
+  value: string|number,
+}

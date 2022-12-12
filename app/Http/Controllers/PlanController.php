@@ -3,15 +3,20 @@
 namespace App\Http\Controllers;
 
 use App\Enums\PlanStatus;
+use App\Enums\PlanType;
 use App\Enums\ReviewCycle;
 use App\Http\Requests\StorePlanRequest;
 use App\Http\Requests\UpdatePlanRequest;
 use App\Http\Resources\SalesPlanResource;
 use App\Models\Plan;
+use App\Models\Template;
 use Illuminate\Http\Request;
 
 class PlanController extends Controller
 {
+    private $default_review_cycle = ReviewCycle::QUARTERLY;
+    private $default_plan_type = PlanType::BOTTOM_UP;
+
     public function __construct()
     {
         $this->authorizeResource(Plan::class);
@@ -64,20 +69,115 @@ class PlanController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
+     * Add plan - Step 0 (Select Template)
      *
      * @return \Illuminate\Http\Response
      */
     public function create()
     {
         try {
-            // TODO: to be reviewd.
-            $data['review_cycles'] = ReviewCycle::cases();
+            $data['step'] = 'step0';
+            // $data['review_cycles'] = ReviewCycle::cases();
+            $data['templates'] = Template::select('id', 'name')->get();
 
-            return inertia('SalesPlan/Form', $data);
+            return inertia('SalesPlan/SalesPlanAdd', $data);
         } catch (\Throwable $th) {
             report($th);
+            return back()->with('error', config('system-text.error'));
+        }
+    }
 
+    /**
+     * Add plan - Step 1 (Sales Plan Configuration)
+     */
+    public function createStep1()
+    {
+        try {
+            $data['step'] = 'step1';
+            $data['plan_types'] = PlanType::getSelectOptions();
+
+            // can be used to prepopulate sales plan details if applies (saved from step0)
+            $selected_template = session()->get('selected_template');
+            $data['data'] = [
+                'template_id' => $selected_template,
+                'review_cycle' => $this->default_review_cycle,
+                'name' => '',
+                'plan_type' => $this->default_plan_type,
+                'due_date' => null,
+                'start_date' => null,
+                'end_date' => null,
+                'status' => PlanStatus::DRAFT,
+            ];
+
+            return inertia('SalesPlan/SalesPlanAdd', $data);
+        } catch (\Throwable $th) {
+            report($th);
+            return back()->with('error'. config('system-text.error'));
+        }
+    }
+
+    /**
+     * Add plan - Step 2 (Sales Plan Template Configuration)
+     */
+    public function createStep2(Plan $plan)
+    {
+        try {
+            $data['step'] = 'step2';
+            $data['data'] = [
+                'id' => $plan->id,
+                'review_cycle' => $plan->review_cycle,
+            ];
+            $data['review_cycles'] = ReviewCycle::getSelectOptions();
+
+            return inertia('SalesPlan/SalesPlanAdd', $data);
+        } catch (\Throwable $th) {
+            report($th);
+            return back()->with('error', config('system-text.error'));
+        }
+    }
+
+    /**
+     * Add plan - Step 3 (Review)
+     */
+    public function createReview(Plan $plan)
+    {
+        try {
+            $data['step'] = 'review';
+            $plan->load('template', 'template.primarySegments', 'template.secondarySegments');
+            $data['plan'] = $plan;
+            return inertia('SalesPlan/SalesPlanAdd', $data);
+        } catch (\Throwable $th) {
+            report($th);
+            return back()->with('error', config('system-text.error'));
+        }
+    }
+
+    /**
+     * Add plan - Step 4 (Success)
+     */
+    public function createSuccess(Plan $plan)
+    {
+        try {
+            $data['step'] = 'success';
+            $data['plan'] = $plan;
+            return inertia('SalesPlan/SalesPlanAdd', $data);
+        } catch (\Throwable $th) {
+            report($th);
+            return back()->with('error', config('system-text.error'));
+        }
+    }
+
+    public function updateStep0Template(Request $request)
+    {
+        $request->validate([
+            'template_id' => 'required|exists:templates,id'
+        ]);
+
+        try {
+            session()->put('selected_template', $request->template_id);
+            return redirect()->route('plans.create.step1');
+        } catch (\Throwable $th) {
+            report($th);
             return back()->with('error', config('system-text.error'));
         }
     }
@@ -93,17 +193,17 @@ class PlanController extends Controller
         $data = $request->validated();
 
         try {
-            $Plan = new Plan();
-            $Plan->name = $data['name'];
-            $Plan->tenant_id = getTenantId();
-            $Plan->template_id = $data['template'];
-            $Plan->review_cycle = $data['review_cycle'];
-            $Plan->plan_type = $data['plan_type'];
-            $Plan->start_date = $data['start_date'];
-            $Plan->end_date = $data['end_date'];
-            $Plan->due_date = $data['due_date'];
-            $Plan->status = $data['status'];
-            $Plan->save();
+            $plan = new Plan();
+            $plan->name = $data['name'];
+            $plan->tenant_id = getTenantId();
+            $plan->template_id = $data['template'];
+            $plan->review_cycle = $data['review_cycle'];
+            $plan->plan_type = $data['plan_type'];
+            $plan->start_date = $data['start_date'];
+            $plan->end_date = $data['end_date'];
+            $plan->due_date = $data['due_date'];
+            $plan->status = $data['status'];
+            $plan->save();
 
             return response()->created();
         } catch (\Throwable $th) {

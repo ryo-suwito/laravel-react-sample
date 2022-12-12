@@ -6,6 +6,7 @@
         "save": "Save",
         "cancel": "Cancel",
         "back": "Back",
+        "next": "Next",
         "delete": "Delete",
         "notifications": "Notifications",
         "status": "Status",
@@ -32,11 +33,21 @@
         "sales_plan": "Sales Plan",
         "historic_plan": "Historic Plan",
         "templates": "Templates",
-        "sales_plan_template": "Sales Plan Templates",
+        "sales_plan_templates": "Sales Plan Templates",
         "create_new_template": "Create New Template",
-        "make_sales_plan": "Make Sales Plan"
+        "make_sales_plan": "Make Sales Plan",
+        "select_sales_plan_template_note": "Select Sales Plan Template for New Sales Plan",
+        "use_template": "Use Template",
+        "sales_plan_configuration": "Sales Plan Configuration",
+        "configure_salesplan_note": "You can configure this salesplan by adding name and Effective date",
+        "sales_plan_name": "Sales Plan Name",
+        "completion_deadline": "Completion Deadline",
+        "start_date": "Start Date",
+        "end_date": "End Date",
+        "plan_type": "Plan Type"
     },
     "text": {
-        "no_records": "No records available"
+        "no_records": "No records available",
+        "review_validation_errors": "Please review and update or remove all the invalid fields before submitting"
     }
 }

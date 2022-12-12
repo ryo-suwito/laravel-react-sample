@@ -1,15 +1,12 @@
 import ConfirmDeleteDialog from "@/components/ConfirmDeleteDialog"
 import Header from "@/components/Header"
 import useConfirmDeletes from "@/hooks/useConfirmDeletes"
+import { TemplateData } from "@/types"
 import { Inertia } from "@inertiajs/inertia"
 import { Button, Grid } from "@mui/material"
 import route from "ziggy-js"
 import TemplateTabs from "./partials/TemplateTabs"
 
-type TemplateData = {
-  id: number,
-  name: string,
-}
 interface Props {
   templates: TemplateData[],
 }

@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\ReviewCycle;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MemberController;
@@ -23,7 +24,7 @@ use Illuminate\Support\Facades\Route;
 |
 */
 Route::get('testing', function() {
-    dd(__('sales_director'));
+    dd(ReviewCycle::getSelectOptions());
 });
 
 Route::get('login', [AuthController::class, 'login'])->name('login');
@@ -63,6 +64,10 @@ Route::group(['middleware' => 'auth'], function () {
 
     Route::group(['prefix' => 'plans', 'as' => 'plans.'], function() {
         Route::get('historic', [PlanController::class, 'historic'])->name('historic');
+        Route::group(['prefix' => 'create', 'as' => 'create.'], function() {
+            Route::get('step1', [PlanController::class, 'createStep1'])->name('step1');
+            Route::post('step0/save', [PlanController::class, 'updateStep0Template'])->name('step0.save');
+        });
     });
 
     Route::resource('templates', TemplateController::class)->parameter('templates', 'template');
