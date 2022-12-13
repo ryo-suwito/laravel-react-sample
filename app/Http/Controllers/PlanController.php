@@ -144,7 +144,7 @@ class PlanController extends Controller
         try {
             $data['step'] = 'review';
             $plan->load('template', 'template.primarySegments', 'template.secondarySegments');
-            $data['plan'] = (new SalesPlanResource($plan))->toArray($request);;
+            $data['plan'] = (new SalesPlanResource($plan))->toArray($request);
             $data['plan']['plan_type_label'] = $plan->plan_type->label();
             $data['plan']['status_label'] = ucfirst($plan->status->value ?? '');
             $data['plan']['template'] = [
@@ -152,9 +152,9 @@ class PlanController extends Controller
                 'name' => $plan->template->name,
                 'energy' => $plan->template->energy,
                 'competence' => $plan->template->competence,
+                'primary_segments' => $plan->template->primarySegments->map(fn($row) => $row->name),
+                'secondary_segments' => $plan->template->secondarySegments->map(fn($row) => $row->name),
             ];
-            $data['plan']['template']['primary_segments'] = $plan->template->primarySegments->map(fn($row) => $row->name);
-            $data['plan']['template']['secondary_segments'] = $plan->template->secondarySegments->map(fn($row) => $row->name);
 
             return inertia('SalesPlan/SalesPlanAdd', $data);
         } catch (\Throwable $th) {
@@ -166,11 +166,13 @@ class PlanController extends Controller
     /**
      * Add plan - Step 4 (Success)
      */
-    public function createSuccess(Plan $plan)
+    public function createSuccess(Request $request, Plan $plan)
     {
         try {
             $data['step'] = 'success';
-            $data['plan'] = $plan;
+            $data['plan'] = (new SalesPlanResource($plan))->toArray($request, 'm/d/Y');
+            $data['plan']['plan_type_label'] = $plan->plan_type->label();
+
             return inertia('SalesPlan/SalesPlanAdd', $data);
         } catch (\Throwable $th) {
             report($th);

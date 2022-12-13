@@ -9,7 +9,7 @@ import RadioGroup from "@mui/material/RadioGroup"
 import Grid from "@mui/material/Grid"
 import { Props } from "../SalesPlanAdd"
 import { SelectOption } from "@/types"
-import { useState } from "react"
+import { ChangeEvent, useState } from "react"
 import FormDatePicker from "@/components/FormDatePicker"
 import route from "ziggy-js"
 import PrimaryButton from "@/components/PrimaryButton"
@@ -18,13 +18,11 @@ interface PageProps extends Props {
   plan_types: SelectOption[],
   data: {
     template_id: number,
-    // review_cycle: string,
     name: string|null,
-    plan_type: 'bottom-up'|'top-down',
+    plan_type: string,
     due_date: string|null,
     start_date: string|null,
     end_date: string|null,
-    // status: 'draft'|'active'|'publish'
   },
 }
 
@@ -39,7 +37,7 @@ const AddStep1Configure = () => {
   const [endDate, setEndDate] = useState(data.end_date ? new Date(data.end_date) : null)
 
   const form = useForm()
-  const { processing, errors } = form
+  const { errors } = form
 
   return (
     <div className="flex min-h-screen p-8 bg-gray-300">
@@ -88,7 +86,11 @@ const AddStep1Configure = () => {
                 <Grid item md={12}>
                   <div className="flex flex-col space-y-2">
                     <FormLabel>{__('sales_plan.plan_type')}</FormLabel>
-                    <RadioGroup row value={pageProps.data.plan_type}>
+                    <RadioGroup
+                      row
+                      value={planType}
+                      onChange={(e: ChangeEvent<HTMLInputElement>) => setPlanType(e.target.value)}
+                    >
                       {pageProps.plan_types?.map(type => (
                         <FormControlLabel key={type.value}
                           value={type.value}

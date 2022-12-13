@@ -10,7 +10,7 @@ import { Chip, Grid } from "@mui/material"
 import route from "ziggy-js"
 import { Props } from "../SalesPlanAdd"
 
-type TemplateDetailed = {
+export type TemplateDetailed = {
   id: number,
   name: string,
   energy: 0|1,
@@ -19,7 +19,7 @@ type TemplateDetailed = {
   secondary_segments: string[],
 }
 
-type PlanDetailed = {
+export type PlanDetailed = {
   id: number,
   name: string,
   status: string,

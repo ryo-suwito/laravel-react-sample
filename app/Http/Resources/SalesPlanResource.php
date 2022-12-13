@@ -12,8 +12,9 @@ class SalesPlanResource extends JsonResource
      * @param  \Illuminate\Http\Request  $request
      * @return array|\Illuminate\Contracts\Support\Arrayable|\JsonSerializable
      */
-    public function toArray($request)
+    public function toArray($request, ?string $date_format = null)
     {
+        $dt_format = $date_format ?? 'M d, Y';
         return [
             'id' => $this->id,
             'tenant_id' => $this->tenant_id,
@@ -21,11 +22,11 @@ class SalesPlanResource extends JsonResource
             'review_cycle' => $this->review_cycle,
             'name' => $this->name,
             'plan_type' => $this->plan_type,
-            'start_date' => $this->start_date?->format('M d, Y'),
-            'end_date' => $this->end_date?->format('M d, Y'),
-            'due_date' => $this->due_date?->format('M d, Y'),
-            'completed_on' => $this->completed_on?->format('M d, Y'),
-            'published_at' => $this->published_at?->format('M d, Y'),
+            'start_date' => $this->start_date?->format($dt_format),
+            'end_date' => $this->end_date?->format($dt_format),
+            'due_date' => $this->due_date?->format($dt_format),
+            'completed_on' => $this->completed_on?->format($dt_format),
+            'published_at' => $this->published_at?->format($dt_format),
         ];
     }
 }

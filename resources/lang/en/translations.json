@@ -51,7 +51,8 @@
         "publish_and_notify": "Publish & Notify",
         "save_as_draft": "Save as Draft",
         "edit": "Edit",
-        "print": "Print"
+        "print": "Print",
+        "sales_plan_published_success": "Great, {{name}} is Published!"
     },
     "text": {
         "no_records": "No records available",

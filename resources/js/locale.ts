@@ -1,5 +1,5 @@
 import { t } from 'i18next';
 
-export function __(key) {
-    return t(key);
+export function __(key, replace?: Record<any,any>) {
+    return t(key, replace);
 }
