@@ -45,6 +45,11 @@ class Plan extends Model
         return $this->review_cycle->cycleCountPerYear();
     }
 
+    public function planTypeLabel()
+    {
+        return $this->plan_type->label();
+    }
+
     public function template()
     {
         return $this->belongsTo(Template::class);

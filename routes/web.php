@@ -1,6 +1,5 @@
 <?php
 
-use App\Enums\ReviewCycle;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MemberController;
@@ -24,7 +23,8 @@ use Illuminate\Support\Facades\Route;
 |
 */
 Route::get('testing', function() {
-    dd(ReviewCycle::getSelectOptions());
+    $dd = \App\Models\Plan::find(1);
+    dd($dd->plan_type);
 });
 
 Route::get('login', [AuthController::class, 'login'])->name('login');

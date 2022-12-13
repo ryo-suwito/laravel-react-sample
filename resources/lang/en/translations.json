@@ -47,6 +47,7 @@
         "plan_type": "Plan Type",
         "save_and_review": "Save & Review",
         "close": "Close",
+        "effective_from": "Effective from:",
         "publish_and_notify": "Publish & Notify",
         "save_as_draft": "Save as Draft"
     },

@@ -139,12 +139,23 @@ class PlanController extends Controller
     /**
      * Add plan - Step 3 (Review)
      */
-    public function createReview(Plan $plan)
+    public function createReview(Request $request, Plan $plan)
     {
         try {
             $data['step'] = 'review';
             $plan->load('template', 'template.primarySegments', 'template.secondarySegments');
-            $data['plan'] = $plan;
+            $data['plan'] = (new SalesPlanResource($plan))->toArray($request);;
+            $data['plan']['plan_type_label'] = $plan->plan_type->label();
+            $data['plan']['status_label'] = ucfirst($plan->status->value ?? '');
+            $data['plan']['template'] = [
+                'id' => $plan->template->id,
+                'name' => $plan->template->name,
+                'energy' => $plan->template->energy,
+                'competence' => $plan->template->competence,
+            ];
+            $data['plan']['template']['primary_segments'] = $plan->template->primarySegments->map(fn($row) => $row->name);
+            $data['plan']['template']['secondary_segments'] = $plan->template->secondarySegments->map(fn($row) => $row->name);
+
             return inertia('SalesPlan/SalesPlanAdd', $data);
         } catch (\Throwable $th) {
             report($th);

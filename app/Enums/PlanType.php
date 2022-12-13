@@ -10,6 +10,14 @@ enum PlanType: string implements Selectable
 
     case TOP_DOWN = 'top-down';
 
+    public function label()
+    {
+        return match ($this) {
+            PlanType::BOTTOM_UP => 'Bottom Up',
+            PlanType::TOP_DOWN => 'Top Down',
+        };
+    }
+
     public static function getSelectOptions(): array
     {
         $options = [];
