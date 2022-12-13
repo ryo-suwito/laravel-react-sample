@@ -32,9 +32,9 @@ const AddStep1Configure = () => {
 
   const [name, setName] = useState(data.name ?? '')
   const [planType, setPlanType] = useState(data.plan_type ?? '')
-  const [dueDate, setDueDate] = useState(data.due_date ?? null)
-  const [startDate, setStartDate] = useState(data.start_date ?? null)
-  const [endDate, setEndDate] = useState(data.end_date ?? null)
+  const [dueDate, setDueDate] = useState(data.due_date ? new Date(data.due_date) : null) // completion deadline
+  const [startDate, setStartDate] = useState(data.start_date ? new Date(data.start_date) : null)
+  const [endDate, setEndDate] = useState(data.end_date ? new Date(data.end_date) : null)
 
   const form = useForm()
   const { processing, errors } = form
@@ -54,32 +54,32 @@ const AddStep1Configure = () => {
                   <FormField
                     label={__('sales_plan.sales_plan_name')}
                     placeholder={__('sales_plan.sales_plan_name')}
-                    value={'Sales Plan 2022'}
-                    onChange={(_v) => false}
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
                     error={errors?.name ?? undefined}
                   />
                 </Grid>
                 <Grid item md={12}>
                   <FormDatePicker
                     label={__('sales_plan.completion_deadline')}
-                    value={null}
-                    onChange={(_v) => false}
+                    value={dueDate}
+                    onChange={(e) => setDueDate(e)}
                     error={errors?.name ?? undefined}
                   />
                 </Grid>
                 <Grid item md={6}>
                   <FormDatePicker
                     label ={__('sales_plan.start_date')}
-                    value={null}
-                    onChange={(_v) => false}
+                    value={startDate}
+                    onChange={(e) => setStartDate(e)}
                     error={errors?.name ?? undefined}
                   />
                 </Grid>
                 <Grid item md={6}>
                   <FormDatePicker
                     label ={__('sales_plan.end_date')}
-                    value={null}
-                    onChange={(_v) => false}
+                    value={endDate}
+                    onChange={(e) => setEndDate(e)}
                     error={errors?.name ?? undefined}
                   />
                 </Grid>

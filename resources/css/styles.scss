@@ -69,3 +69,16 @@
 .MuiButtonBase-root {
   text-transform: none;
 }
+
+.smt-textfield {
+  .MuiInputBase-root {
+    background: #e5e7eb;
+    input {
+      background: #e5e7eb;
+      padding: 12px 12px;
+    }
+    fieldset {
+      border: none;
+    }
+  }
+}

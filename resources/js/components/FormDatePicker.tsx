@@ -12,6 +12,7 @@ interface Props {
 }
 
 const FormDatePicker = (props: Props) => {
+  // TODO: need to skin to follow figma
   return (
     <div className="flex flex-col space-y-2">
       <FormLabel>{props.label}</FormLabel>
@@ -27,6 +28,7 @@ const FormDatePicker = (props: Props) => {
                 fullWidth
                 error={props.error != undefined}
                 helperText={props.error ?? ''}
+                className="smt-textfield"
               />
             )}
           />
