@@ -4,18 +4,7 @@ import AddStep0SelectTemplate from "./partials/AddStep0SelectTemplate"
 import AddStep1Configure from "./partials/AddStep1Configure"
 
 export interface Props extends SharedProps {
-  templates?: TemplateData[],
-  plan_types?: SelectOption[],
-  data?: {
-    template_id: number,
-    review_cycle: string,
-    name: string|null,
-    plan_type: 'bottom-up'|'top-down',
-    due_date: string|null,
-    start_date: string|null,
-    end_date: string|null,
-    status: 'draft'|'active'|'publish'
-  },
+  step: string,
 }
 
 const SalesPlanAdd = (props) => {

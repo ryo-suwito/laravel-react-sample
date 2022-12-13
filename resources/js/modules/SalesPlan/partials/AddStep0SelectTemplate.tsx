@@ -1,4 +1,5 @@
 import { __ } from "@/locale"
+import { TemplateData } from "@/types"
 import { Errors, Inertia, Page } from "@inertiajs/inertia"
 import { useForm, usePage } from "@inertiajs/inertia-react"
 import Grid from "@mui/material/Grid"
@@ -7,8 +8,12 @@ import toast from "react-hot-toast"
 import route from "ziggy-js"
 import { Props } from "../SalesPlanAdd"
 
+interface PageProps extends Props {
+  templates: TemplateData[],
+}
+
 const AddStep0SelectTemplate = () =>  {
-  const pageProps = usePage<Page<Props>>().props
+  const pageProps = usePage<Page<PageProps>>().props
 
   // Template name
   const [submit, setSubmit] = useState(false)
@@ -57,7 +62,7 @@ const AddStep0SelectTemplate = () =>  {
             </div>
             <div className="mx-auto w-full h-[410px] px-2 overflow-hidden overflow-y-auto">
               <Grid container spacing={1.5}>
-                {pageProps.templates?.map(row => (
+                {pageProps.templates.map(row => (
                   <Grid key={row.id} item md={12}>
                     <div className="rounded-lg border border-gray-200 px-6 py-2.5 flex items-center justify-between space-x-4">
                       <div className="grow text-h2 font-medium truncate text-ellipsis">

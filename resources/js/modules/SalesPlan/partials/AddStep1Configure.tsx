@@ -1,17 +1,44 @@
 import FormField from "@/components/FormField"
 import { __ } from "@/locale"
 import { Errors, Page } from "@inertiajs/inertia"
-import { usePage } from "@inertiajs/inertia-react"
+import { useForm, usePage } from "@inertiajs/inertia-react"
 import FormControlLabel from "@mui/material/FormControlLabel"
 import FormLabel from "@mui/material/FormLabel"
 import Radio from "@mui/material/Radio"
 import RadioGroup from "@mui/material/RadioGroup"
 import Grid from "@mui/material/Grid"
 import { Props } from "../SalesPlanAdd"
+import { SelectOption } from "@/types"
+import { useState } from "react"
+import FormDatePicker from "@/components/FormDatePicker"
+
+interface PageProps extends Props {
+  plan_types: SelectOption[],
+  data: {
+    template_id: number,
+    // review_cycle: string,
+    name: string|null,
+    plan_type: 'bottom-up'|'top-down',
+    due_date: string|null,
+    start_date: string|null,
+    end_date: string|null,
+    // status: 'draft'|'active'|'publish'
+  },
+}
 
 const AddStep1Configure = () => {
-  const pageProps = usePage<Page<Props>>().props
-  const errors: Errors = {}
+  const pageProps = usePage<Page<PageProps>>().props
+  const { data } = pageProps
+
+  const [name, setName] = useState(data.name ?? '')
+  const [planType, setPlanType] = useState(data.plan_type ?? '')
+  const [dueDate, setDueDate] = useState(data.due_date ?? null)
+  const [startDate, setStartDate] = useState(data.start_date ?? null)
+  const [endDate, setEndDate] = useState(data.end_date ?? null)
+
+  const form = useForm()
+  const { processing, errors } = form
+
   return (
     <div className="flex min-h-screen p-8 bg-gray-300">
       <div className="m-auto bg-white w-8/12 lg:w-9/12 md:w-11/12 sm:w-full xs:w-full h-[702px] shadow-xl rounded-3xl overflow-hidden">
@@ -33,28 +60,25 @@ const AddStep1Configure = () => {
                   />
                 </Grid>
                 <Grid item md={12}>
-                  <FormField
+                  <FormDatePicker
                     label={__('sales_plan.completion_deadline')}
-                    placeholder={__('sales_plan.completion_deadline')}
-                    value={''}
+                    value={null}
                     onChange={(_v) => false}
                     error={errors?.name ?? undefined}
                   />
                 </Grid>
                 <Grid item md={6}>
-                  <FormField
-                    label={__('sales_plan.start_date')}
-                    placeholder={__('sales_plan.start_date')}
-                    value={''}
+                  <FormDatePicker
+                    label ={__('sales_plan.start_date')}
+                    value={null}
                     onChange={(_v) => false}
                     error={errors?.name ?? undefined}
                   />
                 </Grid>
                 <Grid item md={6}>
-                  <FormField
-                    label={__('sales_plan.end_date')}
-                    placeholder={__('sales_plan.end_date')}
-                    value={''}
+                  <FormDatePicker
+                    label ={__('sales_plan.end_date')}
+                    value={null}
                     onChange={(_v) => false}
                     error={errors?.name ?? undefined}
                   />
@@ -62,7 +86,7 @@ const AddStep1Configure = () => {
                 <Grid item md={12}>
                   <div className="flex flex-col space-y-2">
                     <FormLabel>{__('sales_plan.plan_type')}</FormLabel>
-                    <RadioGroup row value={pageProps.data?.plan_type}>
+                    <RadioGroup row value={pageProps.data.plan_type}>
                       {pageProps.plan_types?.map(type => (
                         <FormControlLabel key={type.value}
                           value={type.value}
