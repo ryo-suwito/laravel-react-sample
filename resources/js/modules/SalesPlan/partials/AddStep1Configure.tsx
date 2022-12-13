@@ -1,6 +1,6 @@
 import FormField from "@/components/FormField"
 import { __ } from "@/locale"
-import { Errors, Page } from "@inertiajs/inertia"
+import { Errors, Inertia, Page } from "@inertiajs/inertia"
 import { useForm, usePage } from "@inertiajs/inertia-react"
 import FormControlLabel from "@mui/material/FormControlLabel"
 import FormLabel from "@mui/material/FormLabel"
@@ -11,6 +11,7 @@ import { Props } from "../SalesPlanAdd"
 import { SelectOption } from "@/types"
 import { useState } from "react"
 import FormDatePicker from "@/components/FormDatePicker"
+import route from "ziggy-js"
 
 interface PageProps extends Props {
   plan_types: SelectOption[],
@@ -103,7 +104,7 @@ const AddStep1Configure = () => {
             <div className="text-center pt-10">
               <button
                 className="w-40 text-2xl bg-primary text-main-bg py-3 px-6 rounded-lg hover:bg-primary hover:text-main-bg disabled:opacity-50 disabled:cursor-disabled"
-                onClick={() => false}
+                onClick={() => Inertia.visit(route('plans.create.step2', 1))} // NOTE: still pure navigation, TODO: need to submit to create plan
               >
                 {__('general.next')}
               </button>

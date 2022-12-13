@@ -44,7 +44,11 @@
         "completion_deadline": "Completion Deadline",
         "start_date": "Start Date",
         "end_date": "End Date",
-        "plan_type": "Plan Type"
+        "plan_type": "Plan Type",
+        "save_and_review": "Save & Review",
+        "close": "Close",
+        "publish_and_notify": "Publish & Notify",
+        "save_as_draft": "Save as Draft"
     },
     "text": {
         "no_records": "No records available",
