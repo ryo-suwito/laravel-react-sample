@@ -49,7 +49,9 @@
         "close": "Close",
         "effective_from": "Effective from:",
         "publish_and_notify": "Publish & Notify",
-        "save_as_draft": "Save as Draft"
+        "save_as_draft": "Save as Draft",
+        "edit": "Edit",
+        "print": "Print"
     },
     "text": {
         "no_records": "No records available",

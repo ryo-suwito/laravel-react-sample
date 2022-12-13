@@ -12,6 +12,7 @@ import { SelectOption } from "@/types"
 import { useState } from "react"
 import FormDatePicker from "@/components/FormDatePicker"
 import route from "ziggy-js"
+import PrimaryButton from "@/components/PrimaryButton"
 
 interface PageProps extends Props {
   plan_types: SelectOption[],
@@ -102,12 +103,10 @@ const AddStep1Configure = () => {
               </Grid>
             </div>
             <div className="text-center pt-10">
-              <button
-                className="w-40 text-2xl bg-primary text-main-bg py-3 px-6 rounded-lg hover:bg-primary hover:text-main-bg disabled:opacity-50 disabled:cursor-disabled"
+              <PrimaryButton
+                title={__('general.next')}
                 onClick={() => Inertia.visit(route('plans.create.step2', 1))} // NOTE: still pure navigation, TODO: need to submit to create plan
-              >
-                {__('general.next')}
-              </button>
+              />
             </div>
           </div>
         </div>

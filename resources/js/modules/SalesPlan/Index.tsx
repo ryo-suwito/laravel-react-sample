@@ -7,6 +7,7 @@ import Header from "@/components/Header"
 import TemplateTabs from "../SalesTemplate/partials/TemplateTabs"
 import { useState } from "react"
 import { __ } from "@/locale"
+import PrimaryButton from "@/components/PrimaryButton"
 
 const Index = (props) => {
   const [toggle, setToggle] = useState(false)
@@ -19,12 +20,10 @@ const Index = (props) => {
         <TemplateTabs active="plans" />
         <div className="px-8 py-6 bg-gray-100 min-h-[calc(100vh-150px)]">
           <div className="mb-6">
-            <button
-              className="bg-primary rounded-lg px-6 py-2.5 text-main-bg hover:shadow-md"
+            <PrimaryButton
+              title={__('sales_plan.new_sales_plan')}
               onClick={() => Inertia.visit(route('plans.create'))}
-            >
-              {__('sales_plan.new_sales_plan')}
-            </button>
+            />
           </div>
           <Grid container spacing={1}>
             <Grid item md={12}>

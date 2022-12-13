@@ -1,4 +1,6 @@
 import Header from "@/components/Header"
+import PrimaryButton from "@/components/PrimaryButton"
+import SecondaryButton from "@/components/SecondaryButton"
 import StaticTable from "@/components/StaticTable"
 import DefaultLayout from "@/layouts/DefaultLayout"
 import { __ } from "@/locale"
@@ -39,18 +41,28 @@ const AddReview = () => {
   const { template } = plan
   const { primary_segments, secondary_segments } = template
 
+  const handleBack = () => Inertia.visit(route('plans.create.step2', 1))
+  const handlePublish = () => Inertia.visit(route('plans.create.success', 1))
+  const handleSaveAsDraft = () => Inertia.visit(route('plans.index'))
+
   return (
     <DefaultLayout theme={pageProps.theme}>
       <>
         <Header
           title={plan.name ?? 'Untitled'}
-          cbBack={() => false}
+          cbBack={handleBack}
           endHeader={(
             <div className="flex items-center justify-start space-x-6">
               <div className="mt-3">{plan.plan_type_label}</div>
               <Chip label={plan.status_label} />
-              <button className="ml-4 text-h4 bg-primary text-main-bg py-2 px-6 rounded-lg hover:bg-primary hover:text-main-bg">Edit</button>
-              <button className="ml-4 text-h4 bg-primary text-main-bg py-2 px-6 rounded-lg hover:bg-primary hover:text-main-bg">Print</button>
+              <PrimaryButton
+                title={__('sales_plan.edit')}
+                onClick={() => false}
+              />
+              <PrimaryButton
+                title={__('sales_plan.print')}
+                onClick={() => false}
+              />
             </div>
           )}
         />
@@ -154,8 +166,14 @@ const AddReview = () => {
                 </div>
               </div>
               <div className="mt-4 space-x-4">
-                <button className="px-6 py-2.5 rounded bg-primary text-main-bg" onClick={() => Inertia.visit(route('plans.create.step2', 1))}>{__('sales_plan.publish_and_notify')}</button>
-                <button className="px-6 py-2.5 rounded bg-main-bg border border-primary text-primary" onClick={() => Inertia.visit(route('plans.create.success', 1))}>{__('sales_plan.save_as_draft')}</button>
+                <PrimaryButton
+                  title={__('sales_plan.publish_and_notify')}
+                  onClick={handlePublish}
+                />
+                <SecondaryButton
+                  title={__('sales_plan.save_as_draft')}
+                  onClick={handleSaveAsDraft}
+                />
               </div>
             </div>
           </div>

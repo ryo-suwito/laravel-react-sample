@@ -1,3 +1,5 @@
+import PrimaryButton from "@/components/PrimaryButton"
+import SecondaryButton from "@/components/SecondaryButton"
 import { __ } from "@/locale"
 import { TemplateData } from "@/types"
 import { Errors, Inertia, Page } from "@inertiajs/inertia"
@@ -69,13 +71,11 @@ const AddStep0SelectTemplate = () =>  {
                         {row.name}
                       </div>
                       <div className="flex items-center justify-end space-x-4">
-                        <button
-                          className="w-36 bg-primary rounded-lg px-4 py-2 text-white text-center transition duration-150 ease-in-out opacity-90 hover:bg-primary hover:opacity-100 disabled:cursor-disabled"
-                          disabled={processing}
+                        <PrimaryButton
+                          title={__('sales_plan.use_template')}
                           onClick={() => handleUseTemplate(row)}
-                        >
-                          {__('sales_plan.use_template')}
-                        </button>
+                          disabled={processing}
+                        />
                       </div>
                     </div>
                   </Grid>
@@ -83,13 +83,10 @@ const AddStep0SelectTemplate = () =>  {
               </Grid>
             </div>
             <div className="text-center">
-              <button
-                className="w-28 text-center bg-main-bg text-secondary py-3 px-6 rounded-lg border border-secondary hover:bg-main-bg hover:text-secondary"
-                disabled={processing}
+              <SecondaryButton
+                title={__('general.cancel')}
                 onClick={() => Inertia.visit(route('plans.index'))}
-              >
-                {__('general.cancel')}
-              </button>
+              />
             </div>
           </div>
         </div>
