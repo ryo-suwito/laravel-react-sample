@@ -4,7 +4,7 @@ import { SharedProps } from "@/types"
 import { Errors, Page } from "@inertiajs/inertia"
 import { useForm, usePage } from "@inertiajs/inertia-react"
 import { HighlightOff } from "@mui/icons-material"
-import { IconButton, Tooltip } from "@mui/material"
+import { IconButton } from "@mui/material"
 import { useEffect, useState } from "react"
 import toast from "react-hot-toast"
 
@@ -151,17 +151,15 @@ const AddStep1SegmentationWizard = (props: Props) => {
                           {columns.map((_col, colIndex) => (
                             <th key={colIndex} className="w-40 bg-gray-200 border-2 border-gray-200 border-r-0 last:border-r-2 border-b-main-bg first:rounded-tl-xl last:rounded-tr-xl truncate text-ellipsis overflow-hidden text-center font-normal p-2">
                               <div className="flex items-center justify-center space-x-1">
-                                <Tooltip title={errors[`primary.${colIndex}`] ?? `${columns[colIndex] ? 'Edit' : 'Type'} primary segment`}>
-                                  <input
-                                    className={[
-                                      'w-full bg-gray-200 rounded text-center px-1 placeholder:text-sm',
-                                      errors[`primary.${colIndex}`] ? 'border border-error focus:outline-error' : 'focus:outline-primary',
-                                    ].join(' ')}
-                                    placeholder="Primary segment"
-                                    value={columns[colIndex]}
-                                    onChange={(e) => updateColumn(e.target.value, colIndex)}
-                                  />
-                                </Tooltip>
+                                <input
+                                  className={[
+                                    'w-full bg-gray-200 rounded text-center px-1 placeholder:text-sm',
+                                    errors[`primary.${colIndex}`] ? 'border border-error focus:outline-error' : 'focus:outline-primary',
+                                  ].join(' ')}
+                                  placeholder="Primary segment"
+                                  value={columns[colIndex]}
+                                  onChange={(e) => updateColumn(e.target.value, colIndex)}
+                                />
                                 <IconButton size="small" tabIndex={-1} onClick={() => removeColumn(colIndex)}><HighlightOff /></IconButton>
                               </div>
                             </th>
@@ -175,17 +173,15 @@ const AddStep1SegmentationWizard = (props: Props) => {
                             rowIndex == (rows.length-1) ? 'first:rounded-bl-xl last:rounded-br-xl' : '',
                           ].join(' ')}>
                             <div className="flex items-center justify-center space-x-1">
-                              <Tooltip title={errors[`secondary.${rowIndex}`] ?? `${rows[rowIndex] ? 'Edit' : 'Type'} secondary segment`}>
-                                <input
-                                  className={[
-                                    'w-full rounded text-center px-1 focus:outline-primary placeholder:text-sm',
-                                    errors[`secondary.${rowIndex}`] ? 'border border-error focus:outline-error' : 'focus:outline-primary',
-                                  ].join(' ')}
-                                  placeholder="Secondary segment"
-                                  value={rows[rowIndex]}
-                                  onChange={(e) => updateRow(e.target.value, rowIndex)}
-                                />
-                              </Tooltip>
+                              <input
+                                className={[
+                                  'w-full rounded text-center px-1 focus:outline-primary placeholder:text-sm',
+                                  errors[`secondary.${rowIndex}`] ? 'border border-error focus:outline-error' : 'focus:outline-primary',
+                                ].join(' ')}
+                                placeholder="Secondary segment"
+                                value={rows[rowIndex]}
+                                onChange={(e) => updateRow(e.target.value, rowIndex)}
+                              />
                               <IconButton size="small" tabIndex={-1} onClick={() => removeRow(rowIndex)}><HighlightOff /></IconButton>
                             </div>
                           </td>
