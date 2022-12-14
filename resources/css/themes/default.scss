@@ -1,7 +1,7 @@
 :root {
     --color-bg: #ffffff;
     --color-fg: #000000;
-    --color-primary: #57849c;
+    --color-primary: #3678D9; /*#3E66FB;*/
     --color-secondary: #4d4d4d;
     --color-success: #94bfb5;
     --color-info: #afc2c8;
@@ -21,4 +21,8 @@
     --color-purple-light: #c1b8cb;
     --color-neutral: #4d4d4d;
     --color-neutral-light: #f5f6f1;
+
+    /* from figma screens */
+    --color-dark-1: #1F252F;
+    --color-grey-menu: #97A9C7;
 }

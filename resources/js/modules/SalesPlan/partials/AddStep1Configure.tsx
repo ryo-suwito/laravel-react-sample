@@ -1,6 +1,6 @@
 import FormField from "@/components/FormField"
 import { __ } from "@/locale"
-import { Errors, Inertia, Page } from "@inertiajs/inertia"
+import { Inertia, Page } from "@inertiajs/inertia"
 import { useForm, usePage } from "@inertiajs/inertia-react"
 import FormControlLabel from "@mui/material/FormControlLabel"
 import FormLabel from "@mui/material/FormLabel"

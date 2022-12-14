@@ -34,6 +34,10 @@ module.exports = {
         'brand-purple-light': "var(--color-purple-light)",
         'brand-neutral': "var(--color-neutral)",
         'brand-neutral-light': "var(--color-neutral-light)",
+
+        // from figma screens
+        'brand-dark-1': "var(--color-dark-1)",
+        'brand-grey-menu': "var(--color-grey-menu)",
       },
       fontFamily: {
         sans: [
