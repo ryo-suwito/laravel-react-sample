@@ -38,6 +38,7 @@ module.exports = {
         // from figma screens
         'brand-dark-1': "var(--color-dark-1)",
         'brand-grey-menu': "var(--color-grey-menu)",
+        'brand-box-stroke-1': "var(--color-box-stroke-1)",
       },
       fontFamily: {
         sans: [

@@ -13,6 +13,8 @@ import { ChangeEvent, useState } from "react"
 import FormDatePicker from "@/components/FormDatePicker"
 import route from "ziggy-js"
 import PrimaryButton from "@/components/PrimaryButton"
+import DefaultLayout from "@/layouts/DefaultLayout"
+import Header from "@/components/Header"
 
 interface PageProps extends Props {
   plan_types: SelectOption[],
@@ -38,82 +40,104 @@ const AddStep1Configure = () => {
 
   const form = useForm()
   const { errors } = form
+  const handleBack = () => Inertia.visit(route('plans.create.step0'))
 
   return (
-    <div className="flex min-h-screen p-8 bg-gray-300">
-      <div className="m-auto bg-white w-8/12 lg:w-9/12 md:w-11/12 sm:w-full xs:w-full h-[702px] shadow-xl rounded-3xl overflow-hidden">
-        <div className="w-full h-full relative px-[37px] py-16">
-          <div className="space-y-10">
-            <div className="space-y-1">
-              <div className="text-h1 font-semibold leading-[47px] text-center">{__('sales_plan.sales_plan_configuration')}</div>
-              <div className="text-center">{__('sales_plan.configure_salesplan_note')}</div>
-            </div>
-            <div className="mx-auto w-1/4">
-              <Grid container spacing={1.5}>
-                <Grid item md={12}>
-                  <FormField
-                    label={__('sales_plan.sales_plan_name')}
-                    placeholder={__('sales_plan.sales_plan_name')}
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    error={errors?.name ?? undefined}
+    <DefaultLayout theme={pageProps.theme}>
+      <>
+        <Header
+          title={__('sales_plan.sales_plan_template_configuration')}
+          cbBack={handleBack}
+        />
+        <div className="mt-8 border-t border-gray-200 flex">
+          <div className="min-h-[calc(100vh-150px)] w-80 px-11 py-9">
+            <ul className="space-y-4">
+              <li className="flex items-center space-x-4">
+                <div className="w-[26px] h-[26px] border-4 border-primary rounded-full"></div>
+                <div className="text-h3 text-primary font-medium">{__('sales_plan.configuration')}</div>
+              </li>
+              <li className="flex items-center space-x-4">
+                <div className="ml-[2px] w-5 h-5 border-4 border-[#A5C3F0] rounded-full"></div>
+                <div className="pl-1 text-h3 text-brand-grey-menu font-normal">{__('sales_plan.detail_planning')}</div>
+              </li>
+            </ul>
+          </div>
+          <div className="min-h-[calc(100vh-150px)] grow bg-[#F3F6FD] border-l border-gray-200 grid grid-cols-1 place-content-between">
+            <div>
+              <div className="space-y-1 bg-white border-b border-gray-200 p-9">
+                <div className="text-h3 text-primary uppercase">{__('sales_plan.step1')}</div>
+                <div className="text-h1 font-semibold leading-[47px]">{__('sales_plan.sales_plan_configuration')}</div>
+                <div className="text-gray-600">{__('sales_plan.configure_salesplan_note')}</div>
+              </div>
+              <div className="w-full h-[620px] p-9 grid grid-cols-1 place-content-between">
+                <div className="bg-white rounded-lg border-box-stroke-1 p-9">
+                  <Grid container spacing={1.5} className="w-1/3">
+                    <Grid item md={12}>
+                      <FormField
+                        label={__('sales_plan.sales_plan_name')}
+                        placeholder={__('sales_plan.sales_plan_name')}
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        error={errors?.name ?? undefined}
+                      />
+                    </Grid>
+                    <Grid item md={12}>
+                      <FormDatePicker
+                        label={__('sales_plan.completion_deadline')}
+                        value={dueDate}
+                        onChange={(e) => setDueDate(e)}
+                        error={errors?.name ?? undefined}
+                      />
+                    </Grid>
+                    <Grid item md={6}>
+                      <FormDatePicker
+                        label ={__('sales_plan.start_date')}
+                        value={startDate}
+                        onChange={(e) => setStartDate(e)}
+                        error={errors?.name ?? undefined}
+                      />
+                    </Grid>
+                    <Grid item md={6}>
+                      <FormDatePicker
+                        label ={__('sales_plan.end_date')}
+                        value={endDate}
+                        onChange={(e) => setEndDate(e)}
+                        error={errors?.name ?? undefined}
+                      />
+                    </Grid>
+                    <Grid item md={12}>
+                      <div className="flex flex-col space-y-2">
+                        <FormLabel>{__('sales_plan.plan_type')}</FormLabel>
+                        <RadioGroup
+                          row
+                          value={planType}
+                          onChange={(e: ChangeEvent<HTMLInputElement>) => setPlanType(e.target.value)}
+                        >
+                          {pageProps.plan_types?.map(type => (
+                            <FormControlLabel key={type.value}
+                              value={type.value}
+                              disabled={type.value == 'top-down'}
+                              control={<Radio />}
+                              label={type.label}
+                            />
+                          ))}
+                        </RadioGroup>
+                      </div>
+                    </Grid>
+                  </Grid>
+                </div>
+                <div>
+                  <PrimaryButton
+                    title={__('general.next')}
+                    onClick={() => Inertia.visit(route('plans.create.step2', 1))} // NOTE: still pure navigation, TODO: need to submit to create plan
                   />
-                </Grid>
-                <Grid item md={12}>
-                  <FormDatePicker
-                    label={__('sales_plan.completion_deadline')}
-                    value={dueDate}
-                    onChange={(e) => setDueDate(e)}
-                    error={errors?.name ?? undefined}
-                  />
-                </Grid>
-                <Grid item md={6}>
-                  <FormDatePicker
-                    label ={__('sales_plan.start_date')}
-                    value={startDate}
-                    onChange={(e) => setStartDate(e)}
-                    error={errors?.name ?? undefined}
-                  />
-                </Grid>
-                <Grid item md={6}>
-                  <FormDatePicker
-                    label ={__('sales_plan.end_date')}
-                    value={endDate}
-                    onChange={(e) => setEndDate(e)}
-                    error={errors?.name ?? undefined}
-                  />
-                </Grid>
-                <Grid item md={12}>
-                  <div className="flex flex-col space-y-2">
-                    <FormLabel>{__('sales_plan.plan_type')}</FormLabel>
-                    <RadioGroup
-                      row
-                      value={planType}
-                      onChange={(e: ChangeEvent<HTMLInputElement>) => setPlanType(e.target.value)}
-                    >
-                      {pageProps.plan_types?.map(type => (
-                        <FormControlLabel key={type.value}
-                          value={type.value}
-                          disabled={type.value == 'top-down'}
-                          control={<Radio />}
-                          label={type.label}
-                        />
-                      ))}
-                    </RadioGroup>
-                  </div>
-                </Grid>
-              </Grid>
-            </div>
-            <div className="text-center pt-10">
-              <PrimaryButton
-                title={__('general.next')}
-                onClick={() => Inertia.visit(route('plans.create.step2', 1))} // NOTE: still pure navigation, TODO: need to submit to create plan
-              />
+                </div>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </div>
+      </>
+    </DefaultLayout>
   )
 }
 

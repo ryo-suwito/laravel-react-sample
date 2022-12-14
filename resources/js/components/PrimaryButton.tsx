@@ -11,7 +11,8 @@ const PrimaryButton = (props: Props) => {
     <button
       className={[
         'px-6 py-2.5 rounded-lg',
-        props.className ?? 'bg-primary text-main-bg font-medium hover:shadow-md'
+        props.className ?? 'bg-primary text-main-bg font-medium hover:shadow-md',
+        'disabled:bg-[#E9ECF5] disabled:text-brand-grey-menu disabled:shadow-none disabled:cursor-disabled'
       ].join(' ')}
       disabled={props.disabled}
       onClick={props.onClick}
