@@ -18,9 +18,9 @@ class TemplateSeeder extends Seeder
             return;
         }
 
-        Template::factory()
-            ->count(3)
-            ->sequence(fn ($sequence) => ['name' => 'Sales Plan Template ' . $sequence->index + 1])
-            ->create();
+        // Template::factory()
+        //     ->count(3)
+        //     ->sequence(fn ($sequence) => ['name' => 'Sales Plan Template ' . $sequence->index + 1])
+        //     ->create();
     }
 }

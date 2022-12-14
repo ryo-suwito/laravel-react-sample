@@ -24,7 +24,7 @@ class UserSeeder extends Seeder
         // Sales Director
         $salesDirectorRole = Role::whereName(Role::SALES_DIRECTOR)->first();
         $salesDirectors = User::factory()
-            ->count(5)
+            ->count(1)
             ->state(['tenant_id' => $tenant->id])
             ->hasAttached($salesDirectorRole)
             ->create();
@@ -33,7 +33,7 @@ class UserSeeder extends Seeder
         foreach ($salesDirectors as $salesDirector) {
             // Sales Managers
             User::factory()
-                ->count(5)
+                ->count(3)
                 ->state(['tenant_id' => $tenant->id])
                 ->hasAttached($salesManagerRole)
                 ->for($salesDirector, 'parent')

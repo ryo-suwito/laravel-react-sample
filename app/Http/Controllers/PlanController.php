@@ -29,8 +29,10 @@ class PlanController extends Controller
      */
     public function index(Request $request)
     {
+
         try {
             $sales_plan = Plan::whereStatus(PlanStatus::ACTIVE)->first();
+
             $active = (new SalesPlanResource($sales_plan))->toArray($request);
             $active['steps'] = [
                 // color = background if completed, else default gray
@@ -50,7 +52,6 @@ class PlanController extends Controller
             return inertia('SalesPlan/Index', $data);
         } catch (\Throwable $th) {
             report($th);
-
             return back()->with('error', config('system-text.error'));
         }
     }
@@ -112,7 +113,7 @@ class PlanController extends Controller
             return inertia('SalesPlan/SalesPlanAdd', $data);
         } catch (\Throwable $th) {
             report($th);
-            return back()->with('error'. config('system-text.error'));
+            return back()->with('error' . config('system-text.error'));
         }
     }
 
@@ -152,8 +153,8 @@ class PlanController extends Controller
                 'name' => $plan->template->name,
                 'energy' => $plan->template->energy,
                 'competence' => $plan->template->competence,
-                'primary_segments' => $plan->template->primarySegments->map(fn($row) => $row->name),
-                'secondary_segments' => $plan->template->secondarySegments->map(fn($row) => $row->name),
+                'primary_segments' => $plan->template->primarySegments->map(fn ($row) => $row->name),
+                'secondary_segments' => $plan->template->secondarySegments->map(fn ($row) => $row->name),
             ];
 
             return inertia('SalesPlan/SalesPlanAdd', $data);

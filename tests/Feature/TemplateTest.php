@@ -19,7 +19,7 @@ test('Sales director can create/update/delete sales template.', function () {
         'name' => 'New Sales Plan Template',
     ];
 
-    post(route('templates.store', $payload))->assertCreated();
+    post(route('templates.store', $payload))->assertRedirect();
 
     assertDatabaseHas('templates', $payload);
 
@@ -33,7 +33,7 @@ test('Sales director can create/update/delete sales template.', function () {
 
     get(route('templates.index'))->assertOk();
 
-    delete(route('templates.destroy', $Template))->assertOk();
+    delete(route('templates.destroy', $Template))->assertRedirect();
 });
 
 test('Staff can create/update/delete sales template.', function () {
@@ -44,7 +44,7 @@ test('Staff can create/update/delete sales template.', function () {
         'name' => 'New Sales Plan Template',
     ];
 
-    post(route('templates.store', $payload))->assertCreated();
+    post(route('templates.store', $payload))->assertRedirect();
 
     assertDatabaseHas('templates', $payload);
 
@@ -58,7 +58,7 @@ test('Staff can create/update/delete sales template.', function () {
 
     get(route('templates.index'))->assertOk();
 
-    delete(route('templates.destroy', $Template))->assertOk();
+    delete(route('templates.destroy', $Template))->assertRedirect();
 });
 
 
@@ -105,4 +105,4 @@ test('Update Step 1 Segmentation.', function () {
     assertDatabaseHas('segments', ['name' => 'Secondary 1 updated', 'type' => Segment::SECONDARY, 'template_id' => $template->id]);
     assertDatabaseMissing('segments', ['name' => 'Secondary 1', 'type' => Segment::SECONDARY, 'template_id' => $template->id]);
     assertDatabaseCount('segments', 5);
-})->only();
+});

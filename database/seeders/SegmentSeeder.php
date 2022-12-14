@@ -18,44 +18,44 @@ class SegmentSeeder extends Seeder
         if (!app()->environment('local')) {
             return;
         }
-        foreach (Template::get() as $Template) {
-            Segment::create([
-                'template_id' => $Template->id,
-                'name' => 'Building',
-                'vertical' => 1,
-                'horizontal' => 0,
-            ]);
-            Segment::create([
-                'template_id' => $Template->id,
-                'name' => 'Shipping',
-                'vertical' => 1,
-                'horizontal' => 0,
-            ]);
-            Segment::create([
-                'template_id' => $Template->id,
-                'name' => 'Automotive',
-                'vertical' => 1,
-                'horizontal' => 0,
-            ]);
+        // foreach (Template::get() as $Template) {
+        //     Segment::create([
+        //         'template_id' => $Template->id,
+        //         'name' => 'Building',
+        //         'vertical' => 1,
+        //         'horizontal' => 0,
+        //     ]);
+        //     Segment::create([
+        //         'template_id' => $Template->id,
+        //         'name' => 'Shipping',
+        //         'vertical' => 1,
+        //         'horizontal' => 0,
+        //     ]);
+        //     Segment::create([
+        //         'template_id' => $Template->id,
+        //         'name' => 'Automotive',
+        //         'vertical' => 1,
+        //         'horizontal' => 0,
+        //     ]);
 
-            Segment::create([
-                'template_id' => $Template->id,
-                'name' => 'Satisfy',
-                'vertical' => 0,
-                'horizontal' => 1,
-            ]);
-            Segment::create([
-                'template_id' => $Template->id,
-                'name' => 'Grow',
-                'vertical' => 0,
-                'horizontal' => 1,
-            ]);
-            Segment::create([
-                'template_id' => $Template->id,
-                'name' => 'New',
-                'vertical' => 0,
-                'horizontal' => 1,
-            ]);
-        }
+        //     Segment::create([
+        //         'template_id' => $Template->id,
+        //         'name' => 'Satisfy',
+        //         'vertical' => 0,
+        //         'horizontal' => 1,
+        //     ]);
+        //     Segment::create([
+        //         'template_id' => $Template->id,
+        //         'name' => 'Grow',
+        //         'vertical' => 0,
+        //         'horizontal' => 1,
+        //     ]);
+        //     Segment::create([
+        //         'template_id' => $Template->id,
+        //         'name' => 'New',
+        //         'vertical' => 0,
+        //         'horizontal' => 1,
+        //     ]);
+        // }
     }
 }

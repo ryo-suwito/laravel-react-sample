@@ -77,7 +77,7 @@ class User extends Authenticatable
             get: fn () => $this->hasRole(Role::STAFF),
         );
     }
-    
+
     public function isSalesDirector(): Attribute
     {
         return new Attribute(
@@ -140,7 +140,7 @@ class User extends Authenticatable
         ];
     }
 
-    public function Plan()
+    public function plan()
     {
         return $this->hasOneThrough(Plan::class, PlanUser::class, 'user_id', 'id');
     }

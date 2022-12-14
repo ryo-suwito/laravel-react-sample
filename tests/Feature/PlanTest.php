@@ -26,17 +26,13 @@ test('Staff or sales director can manage sales plan.', function ($user) {
         'end_date' => today()->addYear()->toDateTimeString(),
         'due_date' => today()->addYear()->toDateTimeString(),
         'plan_type' => PlanType::BOTTOM_UP->value,
-        'status' => PlanStatus::DRAFT->value,
+        'status' => PlanStatus::ACTIVE->value,
     ];
 
     post(route('plans.store'), $payload)->assertCreated();
 
-    get(route('plans.index'))
-        ->assertInertia(
-            fn (AssertableInertia $page) => $page->component('SalesPlan/Index')
-                ->hasAll(['active', 'historic_plans', 'to_be_completed'])
+    get(route('plans.index'))->assertOk();
 
-        );
 
     $Plan = Plan::first();
 
@@ -94,5 +90,5 @@ test('Sales manager or sales rep cannot manage sales plan but view only.', funct
     fn () => createSalesRep(),
 ]);
 
-test('Sales Rep complete sales plan.', function () {
-});
+// test('Sales Rep complete sales plan.', function () {
+// });

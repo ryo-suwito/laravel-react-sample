@@ -2,10 +2,12 @@
 
 namespace Database\Seeders;
 
+use App\Enums\PlanObjectiveType;
 use App\Enums\PlanStatus;
 use App\Enums\PlanType;
 use App\Enums\PlanUserStatus;
 use App\Enums\ReviewCycle;
+use App\Models\Objective;
 use App\Models\Plan;
 use App\Models\PlanUser;
 use App\Models\Role;
@@ -83,8 +85,9 @@ class PlanSeeder extends Seeder
                     'assigned_date' => now(),
                     'status' => PlanUserStatus::INCOMPLETE,
                 ]);
-                $own_target_activity = 100 / ($Plan->Template->primarySegments->count() * $Plan->Template->secondarySegments->count());
-                $own_target_result = 10000 / ($Plan->Template->primarySegments->count() * $Plan->Template->secondarySegments->count());
+
+                // $own_target_activity = 100 / ($Plan->Template->primarySegments->count() * $Plan->Template->secondarySegments->count());
+                // $own_target_result = 10000 / ($Plan->Template->primarySegments->count() * $Plan->Template->secondarySegments->count());
                 foreach (range(0, $Plan->cycleCountPerYear()) as $count) {
                     foreach ($Plan->Template->primarySegments as $primarySegment) {
                         foreach ($Plan->Template->secondarySegments as $secondarySegment) {
@@ -96,11 +99,36 @@ class PlanSeeder extends Seeder
                                 'period' => $count,
                                 // 'assigned_target_activity' => $assigned_target_activity,
                                 // 'assigned_target_result' => $assigned_target_result,
-                                'own_target_activity' => (int) $own_target_activity,
-                                'own_target_result' => (int) $own_target_result,
+                                'own_target_activity' => (int) random_int(10, 100),
+                                'own_target_result' => (int) random_int(10000, 100000),
                             ]);
                         }
                     }
+                }
+
+                // Objectives
+                foreach (range(0, random_int(1, 3)) as $competence) {
+                    $user->objectives()->create([
+                        'plan_user_id' => $PlanUser->id,
+                        'objective' => fake()->sentence,
+                        'action' => fake()->sentence,
+                        'due_date' => fake()->date,
+                        'team' => fake()->boolean,
+                        'type' => PlanObjectiveType::COMPETENCE,
+                        'need_help' => fake()->boolean
+                    ]);
+                }
+
+                foreach (range(0, random_int(1, 3)) as $energy) {
+                    $user->objectives()->create([
+                        'plan_user_id' => $PlanUser->id,
+                        'objective' => fake()->sentence,
+                        'action' => fake()->sentence,
+                        'due_date' => fake()->date,
+                        'team' => fake()->boolean,
+                        'type' => PlanObjectiveType::ENERGEY,
+                        'need_help' => fake()->boolean
+                    ]);
                 }
             }
         }

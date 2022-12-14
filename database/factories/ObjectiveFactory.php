@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Enums\PlanObjectiveType;
 use App\Models\PlanUser;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -23,8 +24,7 @@ class ObjectiveFactory extends Factory
             'action' => fake()->text(),
             'due_date' => fake()->dateTime(),
             'team' => fake()->boolean(),
-            'energy' => fake()->boolean(),
-            'competence' => fake()->boolean(),
+            'type' => [PlanObjectiveType::COMPETENCE, PlanObjectiveType::ENERGEY][random_int(0, 1)],
             'need_help' => fake()->boolean(),
         ];
     }
