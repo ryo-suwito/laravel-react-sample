@@ -40,7 +40,7 @@ const AddStep1Configure = () => {
 
   const form = useForm()
   const { errors } = form
-  const handleBack = () => Inertia.visit(route('plans.create.step0'))
+  const handleBack = () => Inertia.visit(route('plans.create'))
 
   return (
     <DefaultLayout theme={pageProps.theme}>

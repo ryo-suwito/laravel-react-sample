@@ -54,10 +54,6 @@ import DefaultLayout from './layouts/DefaultLayout';
 
 const appName = window.document.getElementsByTagName('title')[0]?.innerText || 'SMT';
 
-interface BackendInertiaProps extends PageProps {
-  color_themes?: Record<string, string>,
-}
-
 InertiaProgress.init({
   delay: 0,
   color: 'var(--color-warning)', //'#4B5563',
@@ -86,8 +82,6 @@ createInertiaApp({
   }),
   setup({ el: rootElement, App, props }) {
     const root = createRoot(rootElement);
-    const _props: BackendInertiaProps = props.initialPage.props
-
     const theme = createTheme({
       breakpoints: {
         values: { // follow tailwind breakpoints
@@ -99,12 +93,12 @@ createInertiaApp({
         },
       },
       palette: {
-        primary: { main: _props.color_themes?.primary ?? '#57849c' },
-        secondary: { main: _props.color_themes?.secondary ?? '#94bfb5' },
-        success: { main: _props.color_themes?.success ?? '#94bfb5' },
-        info: { main: _props.color_themes?.info ?? '#afc2c8' },
-        error: { main: _props.color_themes?.error ?? '#b16160' },
-        warning: { main: _props.color_themes?.warning ?? '#ebb636' },
+        primary: { main: '#3678D9' },
+        secondary: { main: '#94bfb5' },
+        success: { main: '#94bfb5' },
+        info: { main: '#afc2c8' },
+        error: { main: '#b16160' },
+        warning: { main: '#ebb636' },
       },
       components: {
         MuiPopover: {

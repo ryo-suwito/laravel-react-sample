@@ -3,7 +3,7 @@ import { SharedProps } from "@/types"
 import AddReview from "./partials/AddReview"
 import AddStep0SelectTemplate from "./partials/AddStep0SelectTemplate"
 import AddStep1Configure from "./partials/AddStep1Configure"
-import AddStep2TemplateConfigure from "./partials/AddStep2TemplateConfigure"
+import AddStep2DetailPlanning from "./partials/AddStep2DetailPlanning"
 import AddSuccess from "./partials/AddSuccess"
 
 export interface Props extends SharedProps {
@@ -14,7 +14,7 @@ const SalesPlanAdd = (props) => {
   const steps = {
     step0: <AddStep0SelectTemplate />,
     step1: <AddStep1Configure />,
-    step2: <AddStep2TemplateConfigure />,
+    step2: <AddStep2DetailPlanning />,
     review: <AddReview />,
     success: <AddSuccess />
   }

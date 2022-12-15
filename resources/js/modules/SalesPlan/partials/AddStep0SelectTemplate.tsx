@@ -19,9 +19,11 @@ const AddStep0SelectTemplate = () =>  {
 
   // Template name
   const [submit, setSubmit] = useState(false)
+  const [templateId, setTemplateId] = useState(null)
   const form = useForm()
   const { processing } = form
   const handleUseTemplate = (template) => {
+    setTemplateId(template.id)
     form.setData({
       template_id: template.id,
     })
@@ -74,7 +76,7 @@ const AddStep0SelectTemplate = () =>  {
                         <PrimaryButton
                           title={__('sales_plan.use_template')}
                           onClick={() => handleUseTemplate(row)}
-                          disabled={processing}
+                          disabled={templateId == row.id && processing}
                         />
                       </div>
                     </div>
