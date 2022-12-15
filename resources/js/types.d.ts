@@ -2,7 +2,7 @@ import { ErrorBag, PageProps } from "@inertiajs/inertia";
 
 export type SharedProps = PageProps & {
   errors?: Errors & ErrorBag,
-  auth: Auth,
+  auth_user: AuthUser,
   flash: Flash,
   theme: string|null,
 }

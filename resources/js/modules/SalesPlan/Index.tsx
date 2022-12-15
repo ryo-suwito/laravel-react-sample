@@ -3,13 +3,16 @@ import route from "ziggy-js"
 import Grid from "@mui/material/Grid"
 import ExpandMore from "@mui/icons-material/ExpandMore"
 import Visibility from "@mui/icons-material/Visibility"
+import Edit from "@mui/icons-material/Edit"
 import Header from "@/components/Header"
 import TemplateTabs from "../SalesTemplate/partials/TemplateTabs"
 import { useState } from "react"
 import { __ } from "@/locale"
 import PrimaryButton from "@/components/PrimaryButton"
+import { Permission } from "@/enums"
 
 const Index = (props) => {
+  const { auth_user } = props
   const [toggle, setToggle] = useState(false)
   return (
     <>
@@ -17,13 +20,17 @@ const Index = (props) => {
         title={__('sales_plan.screen_title')}
       />
       <div className="w-full">
-        <TemplateTabs active="plans" />
+        {(auth_user.is_sd || auth_user.is_sm) ? <TemplateTabs active="plans" /> : undefined}
+
         <div className="px-8 py-6 bg-gray-100 min-h-[calc(100vh-150px)]">
-          <div className="mb-6">
-            <PrimaryButton
-              title={__('sales_plan.new_sales_plan')}
-              onClick={() => Inertia.visit(route('plans.create'))}
-            />
+          <div className="mb-2">
+            {auth_user.can[Permission.PUBLISH_SALES_PLAN] ? (<div className="mb-4">
+              <PrimaryButton
+                title={__('sales_plan.new_sales_plan')}
+                onClick={() => Inertia.visit(route('plans.create'))}
+              />
+            </div>) : undefined}
+            {auth_user.is_sr ? <div className="text-h4 text-brand-dark-1 font-medium">{__('sales_plan.active_plan')}</div> : undefined}
           </div>
           <Grid container spacing={1}>
             <Grid item md={12}>
@@ -35,12 +42,22 @@ const Index = (props) => {
                     <div className="text-gray-600">{props.active.start_date} - {props.active.end_date}</div>
                   </div>
                   <div className="w-3/5 flex items-center justify-end space-x-4">
-                    <div className="w-60">
-                      <button className="bg-blue-200 w-full px-6 py-2.5 rounded-lg text-blue-500 font-medium whitespace-nowrap flex items-center justify-center space-x-3 hover:shadow-md">
-                        <Visibility className="w-5 h-5" />
-                        <div>{__('sales_plan.view_plan')}</div>
-                      </button>
-                    </div>
+                    {(auth_user.is_sd || auth_user.is_sm) ? ( // TODO-JOSEPH: need to review if need auth_user.can[Permission.VIEW_ORG_SALES_PLAN]
+                      <div className="w-60">
+                        <button className="bg-blue-200 w-full px-6 py-2.5 rounded-lg text-blue-500 font-medium whitespace-nowrap flex items-center justify-center space-x-3 hover:shadow-md">
+                          <Visibility className="w-5 h-5" />
+                          <div>{__('sales_plan.view_plan')}</div>
+                        </button>
+                      </div>
+                    ) : undefined}
+                    {auth_user.is_sr ? (
+                      <div className="w-60">
+                        <button className="bg-blue-200 w-full px-6 py-2.5 rounded-lg text-blue-500 font-medium whitespace-nowrap flex items-center justify-center space-x-3 hover:shadow-md">
+                          <Edit className="w-5 h-5" />
+                          <div>{__('sales_plan.fill_sales_plan')}</div>
+                        </button>
+                      </div>
+                    ) : undefined}
                     <div className="text-gray-400">
                       <ExpandMore fontSize="large" />
                     </div>

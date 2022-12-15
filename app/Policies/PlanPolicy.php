@@ -27,7 +27,8 @@ class PlanPolicy
      */
     public function viewAny(User $user)
     {
-        return $user->can(Permission::PUBLISH_PLAN);
+        return true; // TODO: need to also allow SR to view sales plan list
+        // return $user->can(Permission::PUBLISH_PLAN);
     }
 
     /**

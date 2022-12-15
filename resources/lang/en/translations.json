@@ -29,7 +29,9 @@
     "sales_plan": {
         "screen_title": "Sales Plan",
         "new_sales_plan": "New Sales Plan",
+        "active_plan": "Active Plan",
         "view_plan": "View Plan",
+        "fill_sales_plan": "Fill Sales Plan",
         "sales_plan": "Sales Plan",
         "historic_plan": "Historic Plan",
         "templates": "Templates",

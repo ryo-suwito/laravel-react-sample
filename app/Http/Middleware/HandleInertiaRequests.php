@@ -47,6 +47,11 @@ class HandleInertiaRequests extends Middleware
                         return [$permission->name => $request->user()->can($permission->name)];
                     })->toArray();
 
+                    $return['is_sd'] = $request->user()->isSalesDirector;
+                    $return['is_sm'] = $request->user()->isSalesManager;
+                    $return['is_sr'] = $request->user()->isSalesRep;
+                    $return['is_staff'] = $request->user()->isStaff;
+
                     return $return;
                 }
 
