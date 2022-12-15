@@ -30,12 +30,12 @@ class StorePlanRequest extends FormRequest
         return [
             'name' => 'required|string',
             'template' => 'required|integer',
-            'review_cycle' => ['required', new Enum(ReviewCycle::class)],
+            'review_cycle' => ['nullable', new Enum(ReviewCycle::class)],
             'plan_type' => ['required', new Enum(PlanType::class)],
             'start_date' => 'required|date:Y-m-d',
             'end_date' => 'required|date:Y-m-d',
             'due_date' => 'required|date:Y-m-d',
-            'status' => ['required', new Enum(PlanStatus::class)],
+            'status' => ['nullable', new Enum(PlanStatus::class)],
         ];
     }
 }

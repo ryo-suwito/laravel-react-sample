@@ -70,6 +70,9 @@ Route::group(['middleware' => 'auth'], function () {
             Route::get('review/{plan}', [PlanController::class, 'createReview'])->name('review');
             Route::get('success/{plan}', [PlanController::class, 'createSuccess'])->name('success');
             Route::post('step0/save', [PlanController::class, 'updateStep0Template'])->name('step0.save');
+
+            Route::put('step2/{plan}/save', [PlanController::class, 'updateStep2ReviewCycle'])->name('step2.save');
+            Route::put('review/{plan}/save', [PlanController::class, 'updateReviewStatus'])->name('review.save');
         });
     });
 

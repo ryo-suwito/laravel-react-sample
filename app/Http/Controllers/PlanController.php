@@ -11,6 +11,8 @@ use App\Http\Resources\SalesPlanResource;
 use App\Models\Plan;
 use App\Models\Template;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rules\Enum;
+
 
 class PlanController extends Controller
 {
@@ -196,6 +198,42 @@ class PlanController extends Controller
         }
     }
 
+    public function updateStep2ReviewCycle(Request $request, Plan $plan)
+    {
+        $data = $request->validate([
+            'review_cycle' => ['required', new Enum(ReviewCycle::class)]
+        ]);
+
+        try {
+            $plan->review_cycle = $data['review_cycle'];
+            $plan->save();
+            $plan->refresh();
+            return redirect()->route('plans.create.review', $plan);
+        } catch (\Throwable $th) {
+            report($th);
+            return back()->with('error', config('system-text.error'));
+        }
+    }
+    
+    public function updateReviewStatus(Request $request, Plan $plan)
+    {
+        $data = $request->validate([
+            'status' => ['required', new Enum(PlanStatus::class)]
+        ]);
+
+        try {
+            $plan->status = $data['status'];
+            $plan->save();
+            $plan->refresh();
+            if ($data['status'] == PlanStatus::PUBLISH->value) {
+                return redirect()->route('plans.create.success', $plan);
+            }
+            return redirect()->route('plans.index');
+        } catch (\Throwable $th) {
+            report($th);
+            return back()->with('error', config('system-text.error'));
+        }
+    }
     /**
      * Store a newly created resource in storage.
      *
@@ -207,17 +245,21 @@ class PlanController extends Controller
         $data = $request->validated();
 
         try {
-            $plan = new Plan();
-            $plan->name = $data['name'];
-            $plan->tenant_id = getTenantId();
-            $plan->template_id = $data['template'];
-            $plan->review_cycle = $data['review_cycle'];
-            $plan->plan_type = $data['plan_type'];
-            $plan->start_date = $data['start_date'];
-            $plan->end_date = $data['end_date'];
-            $plan->due_date = $data['due_date'];
-            $plan->status = $data['status'];
-            $plan->save();
+            //When integrated with frontend this data is not available during creation step
+            //but data is provided on unit test
+            if(!isset($data['review_cycle'])) {
+                $data['review_cycle'] = ReviewCycle::QUARTERLY->value;
+            }
+            if(!isset($data['status'])) {
+                $data['review_cycle'] = PlanStatus::ACTIVE->value;
+            }
+            $data['template_id'] = $data['template'];
+            unset($data['template']);
+            $plan = Plan::create([
+                ...$data,
+                'tenant_id' => getTenantId()
+            ]);
+            $plan->refresh();
 
             return response()->created();
         } catch (\Throwable $th) {

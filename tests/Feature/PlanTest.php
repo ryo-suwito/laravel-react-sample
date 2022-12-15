@@ -46,6 +46,24 @@ test('Staff or sales director can manage sales plan.', function ($user) {
 
     put(route('plans.update', $Plan), $payload)->assertOk();
 
+    // Updating review cycle on step 2
+    $payload = [
+        'review_cycle' => ReviewCycle::MONTHLY->value,
+    ];
+    put(route('plans.create.step2.save', $Plan), $payload)->assertRedirect(route('plans.create.review', $Plan));
+
+    // Updating plan status on review step :: Case published
+    $payload = [
+        'status' => PlanStatus::PUBLISH->value,
+    ];
+    put(route('plans.create.review.save', $Plan), $payload)->assertRedirect(route('plans.create.success', $Plan));
+
+    // Updating plan status on review step :: Case draft
+    $payload = [
+        'status' => PlanStatus::DRAFT->value,
+    ];
+    put(route('plans.create.review.save', $Plan), $payload)->assertRedirect(route('plans.index'));
+
     assertDatabaseHas('plans', $payload);
 
     delete(route('plans.destroy', $Plan))->assertOk();
