@@ -22,7 +22,8 @@ use Illuminate\Support\Facades\Route;
 | contains the "web" middleware group. Now create something great!
 |
 */
-Route::get('testing', function() {
+
+Route::get('testing', function () {
     $dd = \App\Models\Plan::find(1);
     dd($dd->plan_type);
 });
@@ -62,9 +63,9 @@ Route::group(['middleware' => 'auth'], function () {
         });
     });
 
-    Route::group(['prefix' => 'plans', 'as' => 'plans.'], function() {
+    Route::group(['prefix' => 'plans', 'as' => 'plans.'], function () {
         Route::get('historic', [PlanController::class, 'historic'])->name('historic');
-        Route::group(['prefix' => 'create', 'as' => 'create.'], function() {
+        Route::group(['prefix' => 'create', 'as' => 'create.'], function () {
             Route::get('step1', [PlanController::class, 'createStep1'])->name('step1');
             Route::get('step2/{plan}', [PlanController::class, 'createStep2'])->name('step2');
             Route::get('review/{plan}', [PlanController::class, 'createReview'])->name('review');
@@ -74,6 +75,9 @@ Route::group(['middleware' => 'auth'], function () {
             Route::put('step2/{plan}/save', [PlanController::class, 'updateStep2ReviewCycle'])->name('step2.save');
             Route::put('review/{plan}/save', [PlanController::class, 'updateReviewStatus'])->name('review.save');
         });
+
+        // TODO: Joseph to review the route and the flow of filling sales plan.
+        Route::get('fill/{plan}', [PlanController::class, 'fill'])->name('fill');
     });
 
     Route::resource('templates', TemplateController::class)->parameter('templates', 'template');

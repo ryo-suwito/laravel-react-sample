@@ -59,4 +59,9 @@ class Plan extends Model
     {
         return $this->hasManyThrough(User::class, PlanUser::class, 'user_id', 'id');
     }
+
+    public function publisher()
+    {
+        return $this->belongsTo(User::class, 'published_by');
+    }
 }

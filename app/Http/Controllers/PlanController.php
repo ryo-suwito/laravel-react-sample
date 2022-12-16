@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\PlanStatus;
 use App\Enums\PlanType;
 use App\Enums\ReviewCycle;
+use App\Events\SalesPlanPublished;
 use App\Http\Requests\StorePlanRequest;
 use App\Http\Requests\UpdatePlanRequest;
 use App\Http\Resources\SalesPlanResource;
@@ -214,7 +215,7 @@ class PlanController extends Controller
             return back()->with('error', config('system-text.error'));
         }
     }
-    
+
     public function updateReviewStatus(Request $request, Plan $plan)
     {
         $data = $request->validate([
@@ -222,11 +223,19 @@ class PlanController extends Controller
         ]);
 
         try {
-            $plan->status = $data['status'];
-            $plan->save();
-            $plan->refresh();
             if ($data['status'] == PlanStatus::PUBLISH->value) {
+                $plan->status = $data['status'];
+                $plan->published_at = now();
+                $plan->published_by = auth()->user()->id;
+                $plan->save();
+                event(new SalesPlanPublished($plan));
+
                 return redirect()->route('plans.create.success', $plan);
+            } elseif ($data['status'] == PlanStatus::DRAFT->value) {
+                $plan->status = $data['status'];
+                $plan->published_at = null;
+                $plan->published_by = null;
+                $plan->save();
             }
             return redirect()->route('plans.index');
         } catch (\Throwable $th) {
@@ -247,10 +256,10 @@ class PlanController extends Controller
         try {
             //When integrated with frontend this data is not available during creation step
             //but data is provided on unit test
-            if(!isset($data['review_cycle'])) {
+            if (!isset($data['review_cycle'])) {
                 $data['review_cycle'] = ReviewCycle::QUARTERLY->value;
             }
-            if(!isset($data['status'])) {
+            if (!isset($data['status'])) {
                 $data['review_cycle'] = PlanStatus::ACTIVE->value;
             }
             $data['template_id'] = $data['template'];
