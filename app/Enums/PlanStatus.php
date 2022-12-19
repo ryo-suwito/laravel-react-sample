@@ -9,4 +9,6 @@ enum PlanStatus: string
     case ACTIVE = 'active';
 
     case PUBLISH = 'publish';
+
+    case ARCHIVED = 'archived';
 }
