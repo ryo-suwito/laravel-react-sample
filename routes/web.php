@@ -7,6 +7,7 @@ use App\Http\Controllers\PlanController;
 use App\Http\Controllers\PlanUserController;
 use App\Http\Controllers\PlanUserObjectiveController;
 use App\Http\Controllers\PlanUserTargetController;
+use App\Http\Controllers\SalesPlanCompletionController;
 use App\Http\Controllers\TemplateController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TenantController;
@@ -78,6 +79,11 @@ Route::group(['middleware' => 'auth'], function () {
 
         // TODO: Joseph to review the route and the flow of filling sales plan.
         Route::get('fill/{plan}', [PlanController::class, 'fill'])->name('fill');
+
+        Route::group(['prefix' => '{plan}/completion', 'as' => 'plans.completion.'], function() {
+            Route::get('/', [SalesPlanCompletionController::class, 'index'])->name('index'); // entrypoint
+            Route::get('step1', [SalesPlanCompletionController::class, 'fillStep1'])->name('fill.step1');
+        });
     });
 
     Route::resource('templates', TemplateController::class)->parameter('templates', 'template');
