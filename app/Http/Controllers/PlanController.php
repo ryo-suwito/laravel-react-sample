@@ -17,9 +17,9 @@ use Illuminate\Validation\Rules\Enum;
 
 class PlanController extends Controller
 {
-    private $default_review_cycle = ReviewCycle::QUARTERLY;
-    private $default_plan_type = PlanType::BOTTOM_UP;
-    private $default_plan_status = PlanStatus::DRAFT;
+    const DEFAULT_REVIEW_CYCLE = ReviewCycle::QUARTERLY;
+    const DEFAULT_PLAN_TYPE = PlanType::BOTTOM_UP;
+    const DEFAULT_PLAN_STATUS = PlanStatus::DRAFT;
 
     public function __construct()
     {
