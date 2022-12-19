@@ -1,6 +1,6 @@
 import FormField from "@/components/FormField"
 import { __ } from "@/locale"
-import { Inertia, Page } from "@inertiajs/inertia"
+import { Errors, Inertia, Page } from "@inertiajs/inertia"
 import { useForm, usePage } from "@inertiajs/inertia-react"
 import FormControlLabel from "@mui/material/FormControlLabel"
 import FormLabel from "@mui/material/FormLabel"
@@ -9,16 +9,18 @@ import RadioGroup from "@mui/material/RadioGroup"
 import Grid from "@mui/material/Grid"
 import { Props } from "../SalesPlanAdd"
 import { SelectOption } from "@/types"
-import { ChangeEvent, useState } from "react"
+import { ChangeEvent, useEffect, useState } from "react"
 import FormDatePicker from "@/components/FormDatePicker"
 import route from "ziggy-js"
 import PrimaryButton from "@/components/PrimaryButton"
 import DefaultLayout from "@/layouts/DefaultLayout"
 import Header from "@/components/Header"
+import { toast } from "react-hot-toast"
 
 interface PageProps extends Props {
   plan_types: SelectOption[],
   data: {
+    id: number|null,
     template_id: number,
     name: string|null,
     plan_type: string,
@@ -38,9 +40,52 @@ const AddStep1Configure = () => {
   const [startDate, setStartDate] = useState(data.start_date ? new Date(data.start_date) : null)
   const [endDate, setEndDate] = useState(data.end_date ? new Date(data.end_date) : null)
 
+  const [submit, setSubmit] = useState(false)
   const form = useForm()
-  const { errors } = form
+  const { processing, errors } = form
+  const handleSubmit = () => {
+    const formData = {
+      template: data.template_id,
+      name: name,
+      plan_type: planType,
+      due_date: dueDate,
+      start_date: startDate,
+      end_date: endDate,
+    }
+    form.setData(formData)
+    setSubmit(true)
+  }
   const handleBack = () => Inertia.visit(route('plans.create'))
+
+  useEffect(() => {
+    if (!submit) {
+      return
+    }
+
+    const onError = (_errors: Errors) => {
+      if (_errors != null) {
+        toast.error(__('text.review_validation_errors'))
+      }
+    }
+    const onSuccess = (page) => {
+      if (page.props?.flash?.message) {
+        toast.success(page.props?.flash?.message)
+      } else if (page.props?.flash?.error) {
+        toast.error(page.props?.flash?.error)
+      }
+    }
+    const options = {
+      preserveScroll: true,
+      onError: onError,
+      onSuccess: onSuccess,
+    }
+    if (data.id != null) {
+      form.put(route('plans.update', data.id ?? 0), options)
+    } else {
+      form.post(route('plans.store'), options)
+    }
+    setSubmit(false)
+  }, [form, submit])
 
   return (
     <DefaultLayout theme={pageProps.theme}>
@@ -77,7 +122,7 @@ const AddStep1Configure = () => {
                         label={__('sales_plan.sales_plan_name')}
                         placeholder={__('sales_plan.sales_plan_name')}
                         value={name}
-                        onChange={(e) => setName(e.target.value)}
+                        onChange={setName}
                         error={errors?.name ?? undefined}
                       />
                     </Grid>
@@ -85,7 +130,7 @@ const AddStep1Configure = () => {
                       <FormDatePicker
                         label={__('sales_plan.completion_deadline')}
                         value={dueDate}
-                        onChange={(e) => setDueDate(e)}
+                        onChange={setDueDate}
                         error={errors?.name ?? undefined}
                       />
                     </Grid>
@@ -93,7 +138,7 @@ const AddStep1Configure = () => {
                       <FormDatePicker
                         label ={__('sales_plan.start_date')}
                         value={startDate}
-                        onChange={(e) => setStartDate(e)}
+                        onChange={setStartDate}
                         error={errors?.name ?? undefined}
                       />
                     </Grid>
@@ -101,7 +146,7 @@ const AddStep1Configure = () => {
                       <FormDatePicker
                         label ={__('sales_plan.end_date')}
                         value={endDate}
-                        onChange={(e) => setEndDate(e)}
+                        onChange={setEndDate}
                         error={errors?.name ?? undefined}
                       />
                     </Grid>
@@ -129,7 +174,8 @@ const AddStep1Configure = () => {
                 <div>
                   <PrimaryButton
                     title={__('general.next')}
-                    onClick={() => Inertia.visit(route('plans.create.step2', 1))} // NOTE: still pure navigation, TODO: need to submit to create plan
+                    disabled={processing}
+                    onClick={handleSubmit}
                   />
                 </div>
               </div>
