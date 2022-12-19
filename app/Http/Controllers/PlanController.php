@@ -104,6 +104,7 @@ class PlanController extends Controller
             // can be used to prepopulate sales plan details if applies (saved from step0)
             $selected_template = session()->get('selected_template');
             $data['data'] = [
+                'id' => $plan?->id ?? null,
                 'template_id' => $plan?->template_id ?? $selected_template,
                 'review_cycle' => $plan?->review_cycle ?? self::DEFAULT_REVIEW_CYCLE,
                 'name' => $plan?->name,
@@ -259,10 +260,10 @@ class PlanController extends Controller
             //When integrated with frontend this data is not available during creation step
             //but data is provided on unit test
             if (!isset($data['review_cycle'])) {
-                $data['review_cycle'] =  $this->default_review_cycle;
+                $data['review_cycle'] =  self::DEFAULT_REVIEW_CYCLE;
             }
             if (!isset($data['status'])) {
-                $data['status'] = $this->default_plan_status;
+                $data['status'] = self::DEFAULT_PLAN_STATUS;
             }
             $data['template_id'] = $data['template'];
             unset($data['template']);
@@ -270,7 +271,7 @@ class PlanController extends Controller
                 ...$data,
                 'tenant_id' => getTenantId()
             ]);
-            return redirect()->route('plans.create.step2', $plan);
+            return redirect()->route('plans.create.step2', $plan)->with('message', __('sales_plan.sales_plan_created'));
         } catch (\Throwable $th) {
             report($th);
 

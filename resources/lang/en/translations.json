@@ -62,7 +62,9 @@
         "save_as_draft": "Save as Draft",
         "edit": "Edit",
         "print": "Print",
-        "sales_plan_published_success": "Great, {{name}} is Published!"
+        "sales_plan_published_success": "Great, {{name}} is Published!",
+        "sales_plan_created": "Sales plan created",
+        "sales_plan_updated": "Sales plan updated"
     },
     "text": {
         "no_records": "No records available",
