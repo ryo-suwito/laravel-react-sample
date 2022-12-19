@@ -19,6 +19,7 @@ class PlanController extends Controller
 {
     private $default_review_cycle = ReviewCycle::QUARTERLY;
     private $default_plan_type = PlanType::BOTTOM_UP;
+    private $default_plan_status = PlanStatus::DRAFT;
 
     public function __construct()
     {
@@ -257,9 +258,11 @@ class PlanController extends Controller
             //When integrated with frontend this data is not available during creation step
             //but data is provided on unit test
             if (!isset($data['review_cycle'])) {
+                // TODO-RYO: please use $this->default_review_cycle as it is also used in createStep1
                 $data['review_cycle'] = ReviewCycle::QUARTERLY->value;
             }
             if (!isset($data['status'])) {
+                // TODO-RYO: please use $this->default_plan_status, also variable is wrong, should be $data['status']
                 $data['review_cycle'] = PlanStatus::ACTIVE->value;
             }
             $data['template_id'] = $data['template'];
@@ -270,6 +273,7 @@ class PlanController extends Controller
             ]);
             $plan->refresh();
 
+            // TODO-RYO: must redirect to createStep2 with the newly created plan with message (see TemplateController@updateStep0Name as reference)
             return response()->created();
         } catch (\Throwable $th) {
             report($th);
