@@ -138,7 +138,7 @@ test('Notify descendants of publisher.', function () {
     $listener->handle($publishEvent);
 
     Notification::assertSentTo($sd->descendants, SalesPlanPublishedNotification::class);
-});
+})->skip('For release 1.4');
 
 // test('Sales Rep complete sales plan.', function () {
 // });

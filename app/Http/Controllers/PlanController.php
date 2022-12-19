@@ -228,7 +228,9 @@ class PlanController extends Controller
                 $plan->published_at = now();
                 $plan->published_by = auth()->user()->id;
                 $plan->save();
-                event(new SalesPlanPublished($plan));
+
+                // Release 1.4
+                // event(new SalesPlanPublished($plan));
 
                 return redirect()->route('plans.create.success', $plan);
             } elseif ($data['status'] == PlanStatus::DRAFT->value) {
