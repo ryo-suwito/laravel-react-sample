@@ -83,6 +83,20 @@ Route::group(['middleware' => 'auth'], function () {
         Route::group(['prefix' => '{plan}/completion', 'as' => 'plans.completion.'], function() {
             Route::get('/', [SalesPlanCompletionController::class, 'index'])->name('index'); // entrypoint
             Route::get('step1', [SalesPlanCompletionController::class, 'fillStep1'])->name('fill.step1');
+            Route::get('step2', [SalesPlanCompletionController::class, 'fillStep2'])->name('fill.step2');
+            Route::get('step3', [SalesPlanCompletionController::class, 'fillStep3'])->name('fill.step3');
+            Route::get('step4', [SalesPlanCompletionController::class, 'fillStep4'])->name('fill.step4');
+            
+            Route::get('objectives', [SalesPlanCompletionController::class, 'getObjectives '])->name('objectives');
+            Route::post('objectives', [SalesPlanCompletionController::class, 'storeObjectives '])->name('objective.store');
+            Route::put('objectives/{objective}', [SalesPlanCompletionController::class, 'updateObjective  '])->name('objective.save');
+            Route::delete('objectives/{objective}', [SalesPlanCompletionController::class, 'deleteObjectives '])->name('objective.delete');
+
+            Route::put('step1/save', [SalesPlanCompletionController::class, 'saveStep1'])->name('fill.step1.save');
+            Route::put('step2/save', [SalesPlanCompletionController::class, 'saveStep2'])->name('fill.step2.save');
+            Route::put('step3/save', [SalesPlanCompletionController::class, 'saveStep3'])->name('fill.step3.save');
+            Route::put('step4/save', [SalesPlanCompletionController::class, 'saveStep4'])->name('fill.step4.save');
+
         });
     });
 

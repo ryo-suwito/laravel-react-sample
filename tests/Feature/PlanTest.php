@@ -51,7 +51,7 @@ test('Staff or sales director can manage sales plan.', function ($user) {
         'name' => 'Sales Plan 2022 Updated',
     ];
 
-    put(route('plans.update', $Plan), $payload)->assertOk();
+    put(route('plans.update', $Plan), $payload)->assertRedirect()->assertSessionHasNoErrors();
 
     // Updating review cycle on step 2
     $payload = [
@@ -74,7 +74,7 @@ test('Staff or sales director can manage sales plan.', function ($user) {
 
     assertDatabaseHas('plans', $payload);
 
-    delete(route('plans.destroy', $Plan))->assertOk();
+    delete(route('plans.destroy', $Plan))->assertRedirect()->assertSessionHasNoErrors();
 })->with([
     fn () => createSalesDirector(),
     fn () => createStaff(),

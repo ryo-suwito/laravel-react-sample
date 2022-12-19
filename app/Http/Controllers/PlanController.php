@@ -179,7 +179,7 @@ class PlanController extends Controller
             $data['plan'] = (new SalesPlanResource($plan))->toArray($request, 'm/d/Y');
             $data['plan']['plan_type_label'] = $plan->plan_type->label();
 
-            return inertia('SalesPlan/SalesPlanAdd', $data);
+            return inertia('SalesPlan/SalesPlanAdd', $data)->with('success', config('system-text.success'));
         } catch (\Throwable $th) {
             report($th);
             return back()->with('error', config('system-text.error'));
@@ -194,7 +194,7 @@ class PlanController extends Controller
 
         try {
             session()->put('selected_template', $request->template_id);
-            return redirect()->route('plans.create.step1');
+            return redirect()->route('plans.create.step1')->with('success', config('system-text.success'));
         } catch (\Throwable $th) {
             report($th);
             return back()->with('error', config('system-text.error'));
@@ -210,7 +210,7 @@ class PlanController extends Controller
         try {
             $plan->review_cycle = $data['review_cycle'];
             $plan->save();
-            return redirect()->route('plans.create.review', $plan);
+            return redirect()->route('plans.create.review', $plan)->with('success', config('system-text.success'));
         } catch (\Throwable $th) {
             report($th);
             return back()->with('error', config('system-text.error'));
@@ -240,7 +240,7 @@ class PlanController extends Controller
                 $plan->published_by = null;
                 $plan->save();
             }
-            return redirect()->route('plans.index');
+            return redirect()->route('plans.index')->with('success', config('system-text.success'));
         } catch (\Throwable $th) {
             report($th);
             return back()->with('error', config('system-text.error'));
@@ -333,6 +333,7 @@ class PlanController extends Controller
 
         try {
             $Plan->update($data);
+            return back()->with('success', config('system-text.success'));
         } catch (\Throwable $th) {
             report($th);
 
@@ -351,6 +352,7 @@ class PlanController extends Controller
         try {
             // TODO: to be reviewed.
             $Plan->delete();
+            return back()->with('success', config('system-text.success'));
         } catch (\Throwable $th) {
             report($th);
 
