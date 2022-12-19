@@ -36,7 +36,7 @@ test('Staff or sales director can manage sales plan.', function ($user) {
         'status' => PlanStatus::ACTIVE->value,
     ];
 
-    post(route('plans.store'), $payload)->assertCreated();
+    post(route('plans.store'), $payload)->assertRedirect(route('plans.create.step2', Plan::first()));
 
     get(route('plans.index'))->assertOk();
 

@@ -209,7 +209,6 @@ class PlanController extends Controller
         try {
             $plan->review_cycle = $data['review_cycle'];
             $plan->save();
-            $plan->refresh();
             return redirect()->route('plans.create.review', $plan);
         } catch (\Throwable $th) {
             report($th);
@@ -258,12 +257,10 @@ class PlanController extends Controller
             //When integrated with frontend this data is not available during creation step
             //but data is provided on unit test
             if (!isset($data['review_cycle'])) {
-                // TODO-RYO: please use $this->default_review_cycle as it is also used in createStep1
-                $data['review_cycle'] = ReviewCycle::QUARTERLY->value;
+                $data['review_cycle'] =  $this->default_review_cycle;
             }
             if (!isset($data['status'])) {
-                // TODO-RYO: please use $this->default_plan_status, also variable is wrong, should be $data['status']
-                $data['review_cycle'] = PlanStatus::ACTIVE->value;
+                $data['status'] = $this->default_plan_status;
             }
             $data['template_id'] = $data['template'];
             unset($data['template']);
@@ -271,10 +268,7 @@ class PlanController extends Controller
                 ...$data,
                 'tenant_id' => getTenantId()
             ]);
-            $plan->refresh();
-
-            // TODO-RYO: must redirect to createStep2 with the newly created plan with message (see TemplateController@updateStep0Name as reference)
-            return response()->created();
+            return redirect()->route('plans.create.step2', $plan);
         } catch (\Throwable $th) {
             report($th);
 
