@@ -95,7 +95,7 @@ class PlanController extends Controller
     /**
      * Add plan - Step 1 (Sales Plan Configuration)
      */
-    public function createStep1()
+    public function createStep1(?Plan $plan = null)
     {
         try {
             $data['step'] = 'step1';
@@ -104,14 +104,14 @@ class PlanController extends Controller
             // can be used to prepopulate sales plan details if applies (saved from step0)
             $selected_template = session()->get('selected_template');
             $data['data'] = [
-                'template_id' => $selected_template,
-                'review_cycle' => $this->default_review_cycle,
-                'name' => '',
-                'plan_type' => $this->default_plan_type,
-                'due_date' => null,
-                'start_date' => null,
-                'end_date' => null,
-                'status' => PlanStatus::DRAFT,
+                'template_id' => $plan?->template_id ?? $selected_template,
+                'review_cycle' => $plan?->review_cycle ?? self::DEFAULT_REVIEW_CYCLE,
+                'name' => $plan?->name,
+                'plan_type' => $plan?->plan_type ?? self::DEFAULT_PLAN_TYPE,
+                'due_date' => $plan?->due_date?->format('Y-m-d'),
+                'start_date' => $plan?->start_date?->format('Y-m-d'),
+                'end_date' => $plan?->end_date?->format('Y-m-d'),
+                'status' => $plan?->status ?? self::DEFAULT_PLAN_STATUS,
             ];
 
             return inertia('SalesPlan/SalesPlanAdd', $data);

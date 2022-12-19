@@ -67,7 +67,7 @@ Route::group(['middleware' => 'auth'], function () {
     Route::group(['prefix' => 'plans', 'as' => 'plans.'], function () {
         Route::get('historic', [PlanController::class, 'historic'])->name('historic');
         Route::group(['prefix' => 'create', 'as' => 'create.'], function () {
-            Route::get('step1', [PlanController::class, 'createStep1'])->name('step1');
+            Route::get('step1/{plan?}', [PlanController::class, 'createStep1'])->name('step1');
             Route::get('step2/{plan}', [PlanController::class, 'createStep2'])->name('step2');
             Route::get('review/{plan}', [PlanController::class, 'createReview'])->name('review');
             Route::get('success/{plan}', [PlanController::class, 'createSuccess'])->name('success');
