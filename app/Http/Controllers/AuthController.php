@@ -21,10 +21,17 @@ class AuthController extends Controller
             abort(500);
         }
     }
-
     public function loginBySSO()
     {
         try {
+            // Development bypass for Microsoft SSO
+            if (app()->environment('local', 'testing')) {
+                // Get first user or create a test user for development
+                $user = User::first();
+                auth()->login($user);
+                return redirect()->route('dashboard.index');
+            }
+            
             return Socialite::driver('azure')->redirect();
         } catch (\Throwable $th) {
             report($th);

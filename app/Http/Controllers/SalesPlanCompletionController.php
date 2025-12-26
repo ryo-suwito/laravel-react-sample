@@ -10,6 +10,7 @@ use App\Http\Requests\Objectives\StoreObjectiveRequest;
 use App\Http\Requests\Objectives\UpdateObjectiveRequest;
 use App\Http\Requests\Objectives\DeleteObjectiveRequest;
 use App\Models\Plan;
+use App\Models\Objective;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
@@ -45,7 +46,7 @@ class SalesPlanCompletionController extends Controller
         $objective->update($request->validated());
         return response()->updated();
     }
-    public function deleteObjectives(DeleteObjectiveRequest $request, Objective $objective)
+    public function deleteObjectives(Objective $objective)
     {
         $objective->delete();
         return response()->deleted();
